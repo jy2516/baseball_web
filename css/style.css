@@ -96,11 +96,6 @@ body.team .chip.on{background:var(--team);border-color:var(--team)}
 .tlogo{width:22px;height:16px;object-fit:contain;flex:none}
 
 /* 홈: 관심 구단 미설정 시 크게 안내 (색 대신 굵은 테두리·그림자) */
-.onboard{display:flex;flex-direction:column;gap:6px;margin:6px 0 22px;padding:20px 18px;border:2px solid #111;border-radius:14px;background:#fff}
-.onboard b{font-size:20px}
-.onboard span{font-size:14px;color:#555;line-height:1.5}
-.onboard em{font-style:normal;align-self:flex-start;margin-top:8px;padding:9px 14px;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:14px}
-.onboard:active{background:#f2f0ea}
 
 /* 관심 설정 확인 버튼 */
 .btn-ok{display:block;margin:22px 0 10px;padding:13px;border-radius:12px;background:#111;color:#fff;text-align:center;font-weight:700;font-size:16px}
@@ -111,21 +106,8 @@ a.tn{color:inherit}
 .game .tm{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 
 /* [HOME-02] 관심 보드 */
-.h-edit{float:right;font-size:13px;font-weight:400;color:var(--sub)}
-.fav-board{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
-.fb-row{display:grid;grid-template-columns:1fr 1fr;border:2px solid #111;border-radius:14px;overflow:hidden;background:#fff}
-.fb-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px;border-right:1px solid var(--line);background:var(--soft);text-align:center}
-.fb-team img{width:64px;height:54px;object-fit:contain}
-.fb-team b{font-size:16px}.fb-team span{font-size:12px;color:var(--sub)}
-.fb-team em{font-style:normal;font-size:var(--fs-tag);color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:#fff}
-.fb-team:active{background:#ebebeb}
 /* 관심 카드: 테두리는 구단 상징색, 왼쪽 구단 칸은 아주 연한 구단색 (두산·롯데·KT처럼 어두운 색도 구분되게) */
-.fb-row.tc{border-color:var(--tc)}
-.fb-row.tc .fb-team{background:color-mix(in srgb,var(--tc) 9%,#fff)}
-.fb-row.tc .fb-team:active{background:color-mix(in srgb,var(--tc) 16%,#fff)}
 /* [HOME-09] 관심 구단 카드 아래 칸: 비시즌(개막·캠프·스토브리그) / 시즌 중(오늘 경기) */
-.fb-off{grid-column:1/-1;display:block;border-top:1px solid var(--line);padding:10px 12px 12px;background:#fff}
-.fb-row.tc .fb-off{border-top-color:color-mix(in srgb,var(--tc) 35%,#fff)}
 .fo-lbl{display:inline-block;font-size:var(--fs-tag);font-weight:700;color:var(--tc,#111);border:1px solid var(--tc,#111);border-radius:999px;padding:0 7px;margin-bottom:8px}
 .fo-top{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fo-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
@@ -181,7 +163,7 @@ a.tn{color:inherit}
 :root{--bg:#F7F5EF;--cream:#F7F5EF}
 #topbar,#tabbar{background:var(--cream)}
 body.team #topbar{background:var(--team)}
-.card,.tgrid a,.fb-row{background:#fff}
+.card,.tgrid a{background:#fff}
 #brand{background:var(--cream)}
 /* 플레이북 첫 화면: 볼만한 자료를 기사 카드처럼 */
 .pb-art{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -487,10 +469,6 @@ body.team #topbar h1{color:#111}
 .st-row td{padding-top:9px;padding-bottom:9px}
 /* [UX-07] 회색 글자 대비: #999(2.6:1)·#888(3.3:1)·#777(4.1:1) → --sub2 #707070 (크림 바탕 4.5:1, 흰 바탕 4.9:1). WCAG AA 본문 기준 4.5:1 */
 /* [UX-08] 선택 표시 규칙: 글자 탭은 밑줄+굵게, 칩·묶음 버튼은 채움. 색은 구단 화면이면 구단색, 그 밖엔 검정 */
-.ob2{cursor:default}.ob2 b{font-size:16px}.ob2 span{font-size:13px}.ob2:active{background:#fff}
-.ob-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-.ob-g button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit;cursor:pointer}
-.ob-g button:active{background:#f2f0ea}.ob-g img{width:32px;height:32px;object-fit:contain}.ob-g i{font-style:normal;font-size:12px;font-weight:600}
 
 /* [PB-06] 위치별 버튼과 펼침 목록 */
 /* 버튼: 흰 바탕·네이비 글씨, 누르는 순간 네이비 */
@@ -598,19 +576,17 @@ a.fo-box,.fo-link{display:block;color:inherit}
 /* [COMMON] 누르는 느낌. 누를 수 있는 카드만: 마우스를 올리면 2px 떠오르고, 누르면 살짝 눌림.
    관심으로 고른 칸은 누른 자리(--ix,--iy)에서 구단 색이 한 번 퍼짐 (js/app.js data-ink). '움직임 줄이기' 설정이면 모두 꺼짐 */
 @media (prefers-reduced-motion:no-preference){
-  .an,.news-card,.tgrid a,.ob-g button,.tp-item:not(.off),.pb-art.big{transition:transform .16s ease-out,box-shadow .16s ease-out}
+  .an,.news-card,.tgrid a,.tp-item:not(.off),.pb-art.big{transition:transform .16s ease-out,box-shadow .16s ease-out}
   .chip{transition:transform .12s ease-out}
   .an:active,.news-card:active,.pb-art.big:active{transform:scale(.985)}
-  .tgrid a:active,.ob-g button:active,.tp-item:not(.off):active,.chip:active{transform:scale(.96)}
+  .tgrid a:active,.tp-item:not(.off):active,.chip:active{transform:scale(.96)}
   .chip.ink{position:relative;isolation:isolate;overflow:hidden;--ik:var(--c);animation:inktx .38s ease-out}
   body .chip.tc.on.ink{background:#fff}
   .chip.ink:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ik);animation:inkgo .38s ease-out both}
-  .fb-row.ink{position:relative}
-  .fb-row.ink:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--tc);animation:inkgo .6s ease-out both,inkfade .6s ease-out both}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
   .news-track{padding:4px 0 16px;margin:-4px 0 -16px} /* 떠오른 카드 윗변과 그림자가 잘리지 않게 */
-  .an:hover:not(:active),.news-card:hover:not(:active),.tgrid a:hover:not(:active),.ob-g button:hover:not(:active),.tp-item:not(.off):hover:not(:active),.pb-art.big:hover:not(:active){transform:translateY(-2px);box-shadow:0 4px 12px rgba(18,34,74,.12)}
+  .an:hover:not(:active),.news-card:hover:not(:active),.tgrid a:hover:not(:active),.tp-item:not(.off):hover:not(:active),.pb-art.big:hover:not(:active){transform:translateY(-2px);box-shadow:0 4px 12px rgba(18,34,74,.12)}
 }
 @keyframes inkgo{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(150% at var(--ix) var(--iy))}}
 @keyframes inktx{from{color:var(--ik)}40%{color:#fff}}
@@ -647,9 +623,6 @@ a.fo-box,.fo-link{display:block;color:inherit}
 /* [PC-08] PC 화면이 준비될 때까지 휴대폰 화면 가리기 (index.html 맨 위). 휴대폰에는 이 이름이 안 붙음 */
 body.pc-wait #app{visibility:hidden}
 /* [HOME-02] 관심 구단 칸: 구단 한 줄 + 아래 소식 */
-.fb-row.solo{grid-template-columns:1fr}
-.fb-row.solo .fb-team{flex-direction:row;gap:10px;padding:8px 12px;border-right:0}
-.fb-row.solo .fb-team img{width:44px;height:38px}
 .st-row{cursor:default}.st-row:active,.fo-r:active{background:none}
 /* [LAB-01] 구종 실험실 (js/lab.js). 색은 플레이북 야구장 그림과 같은 것만 */
 .lab-types{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:2px 14px 10px;scrollbar-width:none}
@@ -682,3 +655,108 @@ body.pc-wait #app{visibility:hidden}
 .lab-card b{display:block;font-size:16px}.lab-card small{display:block;margin-top:2px;font-size:13px;opacity:.85}.lab-card svg{flex:none;width:128px;height:72px}
 .lab-go{display:flex;align-items:center;min-height:44px;margin:4px 0 -10px;font-size:13px;font-weight:600;color:#2E4A8C}
 @media (max-height:699px){.lab-view{position:static}}
+/* [HOME-02] 홈 맨 위 야구장 배경 + 전광판 (js/board.js). 먼저 PC 크기, 그 아래 body:not(.pc)는 휴대폰에서 바뀌는 것만 */
+#view .pch-scene{position:relative;height:620px;overflow:hidden;background:#E8EDF3}
+#view .pch-art{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(2880px,100%);height:620px}
+#view .pch-board{position:absolute;left:50%;top:44px;transform:translateX(-50%);box-sizing:border-box;width:880px;height:350px;padding:26px 24px 14px;display:flex;flex-direction:column;background:#FBF9F3;color:#12224A;border:4px solid #12224A;border-radius:14px}
+#view .pch-clock{position:absolute;top:-30px;left:50%;transform:translateX(-50%);box-sizing:border-box;height:50px;padding:0 14px;display:flex;align-items:center;background:#FBF9F3;border:4px solid #12224A;border-radius:10px}
+#view .pch-flip{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px;perspective:200px}
+#view .pch-flip i{position:relative;width:24px;border-radius:4px;background:#12224A;color:#fff;font-style:normal;font-size:22px;font-weight:800;line-height:32px;text-align:center;font-variant-numeric:tabular-nums}
+#view .pch-flip i:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#FBF9F3;opacity:.35}
+#view .pch-flip .dot{width:9px;background:none;color:#12224A;line-height:28px}
+#view .pch-flip .dot:after{display:none}
+#view .pch-clock .pch-flip{gap:3px;margin:0}
+#view .pch-h{display:flex;justify-content:space-between;align-items:center;min-height:34px;margin-bottom:10px}
+#view .pch-h>b{font-size:18px}
+#view .pch-dd{font-size:14px;color:#4a5266}
+#view .pch-tabs{display:flex;align-items:center;gap:8px;max-width:330px;overflow-x:auto;scrollbar-width:none} /* 구단이 많으면 시계에 닿기 전에 옆으로 넘김 */
+#view .pch-tabs button{flex:none;padding:5px 16px;border:1px solid #b9bfcc;border-radius:18px;background:#fff;color:#12224A;font-size:14px;cursor:pointer}
+#view .pch-tabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;font-weight:700}
+#view .pch-tabs a{flex:none;margin-left:8px;font-size:14px;color:#4a5266;text-decoration:underline;text-underline-offset:3px}
+#view .pch-main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;flex:1;min-height:0}
+#view .pch-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:1.5px solid #d9d5c8;border-radius:12px}
+#view .pch-team img{width:92px;height:76px;object-fit:contain}
+#view .pch-team b{font-size:18px}
+#view .pch-team span{font-size:14px;color:#555}
+#view .pch-side{position:relative;min-height:0}
+#view .pch-list{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(56px,1fr);gap:8px 12px;overflow-y:auto;scrollbar-width:none}
+#view .pch-list.mv{grid-auto-rows:56px}
+#view .pch-list>*{text-align:left;display:flex;align-items:center;gap:10px;min-width:0;margin:0;padding:0 14px 0 10px;background:#fff;border:1.5px solid #d9d5c8;border-radius:10px;color:#12224A}
+#view .pch-list>a:hover,#view .pch-team[href]:hover,#view .pch-pick button:hover{border-color:#12224A}
+#view .pch-list b{display:block;font-size:16px;line-height:1.25}
+#view .pch-list small{display:block;font-size:12px;font-weight:400;line-height:1.25;color:#5b6274}
+#view .pch-list em{margin-left:auto;font-style:normal;font-size:22px;font-weight:700;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums}
+#view .pch-list .add{justify-content:center;padding:0;background:none;border-style:dashed;border-color:#9aa3b5;color:#4a5266;font-size:14px}
+#view .pch-list .tx{min-width:0}
+#view .pch-list .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .pch-list .fo-t{background:none;color:#12224A;border:1px solid #9aa3b5}
+#view .pch-list .fo-t.in{background:#12224A;color:#fff;border-color:#12224A}
+#view .pch-more{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);padding:3px 12px;border:1.5px solid #12224A;border-radius:14px;background:#fff;color:#12224A;font-size:12px;font-weight:700;cursor:pointer}
+#view .pch-more[hidden]{display:none}
+#view .pch-ft{display:flex;gap:40px;margin-top:12px;padding-top:9px;border-top:1px solid #cfcabb;font-size:14px;white-space:nowrap}
+#view .pch-ft>div:first-child{min-width:214px}
+#view .pch-ft small{display:block;font-size:12px;color:#5b6274}
+#view .pch-g span{margin-left:2px;font-size:13px;font-weight:700;color:#5b6274}
+#view .pch-g img{width:22px;height:22px;margin-right:6px;object-fit:contain;vertical-align:-6px}
+#view .pch-st{display:flex;gap:8px;margin-top:3px}
+#view .pch-st button{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 12px;border:1.5px solid #12224A;border-radius:8px;background:#fff;color:#12224A;font-size:14px;font-weight:600;cursor:pointer}
+#view .pch-st b{font-size:14px;color:#D7263D}
+#view .pch-st i{font-style:normal;font-size:16px;line-height:1;color:#6b7690}
+#view .pch-st button:not(:disabled):hover,#view .pch-st .on{background:#12224A;color:#fff}
+#view .pch-st button:not(:disabled):hover :is(b,i),#view .pch-st .on :is(b,i){color:#fff}
+#view .pch-st button:disabled{opacity:.4;cursor:default}
+#view .pch-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1}
+#view .pch-pick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid #d9d5c8;border-radius:12px;background:#fff;color:#12224A;cursor:pointer}
+#view .pch-pick img{width:60px;height:50px;object-fit:contain}
+#view .pch-pick i{font-style:normal;font-size:14px;font-weight:700}
+#view .pch-note{margin:8px 0 0;text-align:center;font-size:14px;color:#4a5266}
+body:not(.pc) #view .pch-scene{height:auto;margin:0 -14px 20px;padding:40px 12px 104px}
+body:not(.pc) #view :is(.pch-scene:first-child,.pcqr:first-child+.pch-scene){margin-top:-14px}
+body:not(.pc) #view .pch-art{width:1440px;height:310px}
+body:not(.pc) #view .pch-board{position:relative;left:0;top:0;transform:none;width:100%;height:auto;padding:24px 12px 12px;border-width:3px}
+body:not(.pc) #view .pch-clock{top:-24px;height:38px;padding:0 10px;border-width:3px}
+body:not(.pc) #view .pch-flip i{width:18px;font-size:16px;line-height:24px}
+body:not(.pc) #view .pch-flip .dot{width:7px;line-height:22px}
+body:not(.pc) #view .pch-h{gap:10px;margin-bottom:8px}
+body:not(.pc) #view .pch-h>b{font-size:16px}
+body:not(.pc) #view .pch-dd{flex:none;font-size:12px;white-space:nowrap}
+body:not(.pc) #view .pch-tabs{flex:1;min-width:0;max-width:none;gap:6px}
+body:not(.pc) #view .pch-tabs button{min-height:34px;padding:4px 12px;font-size:13px}
+body:not(.pc) #view .pch-tabs a{position:sticky;right:0;display:flex;align-items:center;min-height:34px;margin:0;padding:0 4px;background:#FBF9F3;font-size:12px}
+body:not(.pc) #view .pch-main{display:block}
+body:not(.pc) #view .pch-team{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px}
+body:not(.pc) #view .pch-team img{width:44px;height:38px}
+body:not(.pc) #view .pch-team b{font-size:16px}
+body:not(.pc) #view .pch-team span{margin-left:auto;font-size:12px}
+body:not(.pc) #view .pch-sl{margin-top:10px}
+body:not(.pc) #view .pch-sl small{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+body:not(.pc) #view .pch-sl small i{font-size:11px;font-style:normal;font-weight:400;color:#5b6274}
+body:not(.pc) #view .pch-st{gap:6px;margin-top:4px}
+body:not(.pc) #view .pch-st button{flex:1 1 auto;justify-content:center;min-height:38px;padding:4px 6px;font-size:13px;white-space:nowrap}
+body:not(.pc) #view .pch-side{margin-top:8px}
+body:not(.pc) #view .pch-list{position:relative;inset:auto;max-height:110px;gap:6px}
+body:not(.pc) #view .pch-list.mv{grid-auto-rows:52px}
+body:not(.pc) #view .pch-list>*{gap:6px;padding:0 8px}
+body:not(.pc) #view .pch-list b{font-size:13px}
+body:not(.pc) #view .pch-list small{font-size:11px}
+body:not(.pc) #view .pch-list .tx{flex:1}
+body:not(.pc) #view .pch-list .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.pc) #view .pch-list .fo-t{min-width:36px;padding:1px 4px}
+body:not(.pc) #view .pch-list img{width:24px;height:24px;object-fit:contain}
+body:not(.pc) #view .pch-ft{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px;white-space:normal;word-break:keep-all}
+body:not(.pc) #view .pch-ft>div:first-child{min-width:0}
+body:not(.pc) #view .pch-ft small{font-size:11px}
+body:not(.pc) #view .pch-ft b{font-size:14px}
+body:not(.pc) #view .pch-ft span{display:block;margin:0;font-size:12px;font-weight:400;color:#5b6274}
+body:not(.pc) #view .pch-g{display:block}
+body:not(.pc) #view .pch-g img{width:20px;height:20px;margin-right:4px;vertical-align:-5px}
+body:not(.pc) #view .pch-pick{gap:6px}
+body:not(.pc) #view .pch-pick button{min-height:62px;padding:6px 0;gap:2px;border-radius:10px}
+body:not(.pc) #view .pch-pick img{width:34px;height:32px}
+body:not(.pc) #view .pch-pick i{font-size:12px}
+body:not(.pc) #view .pch-note{font-size:12px}
+@media (max-width:359px){body:not(.pc) #view .pch-tabs{gap:4px}body:not(.pc) #view .pch-tabs button{padding:4px 8px}body:not(.pc) #view .pch-dd{font-size:11px}body:not(.pc) #view .pch-h{gap:4px}}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.pc) .pch-flip .turn{animation:pch-flip .3s ease-out}
+  @keyframes pch-flip{from{transform:rotateX(90deg)}to{transform:none}}
+}
