@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-23T23:11+09:00",
+ "updated": "2026-12-24T08:01+09:00",
  "source": "GDELT Project",
- "read_to": "2026-12-23T14:15:00+00:00",
+ "read_to": "2026-12-23T23:00:00+00:00",
  "items": [
+  {
+   "title": "Orioles Make Multiple Player Development Hires",
+   "press": "MLB Trade Rumors",
+   "url": "https://www.mlbtraderumors.com/2026/12/orioles-hire-devin-rose-red-sox-steven-pollakov-cubs.html",
+   "time": "2026-12-24T04:00+09:00",
+   "topic": "리그"
+  },
+  {
+   "title": "The Yankees' Four Pitcher Signings Point to an Evolving Strategy",
+   "press": "Sports Illustrated",
+   "url": "https://www.si.com/mlb/yankees/yankees-four-pitcher-signings-point-to-evolving-strategy",
+   "time": "2026-12-23T23:30+09:00",
+   "topic": "선수"
+  },
   {
    "title": "MLB teams whose farm systems improved most in 2026",
    "press": "MLB.com",
@@ -39,13 +53,6 @@
    "topic": "이적·계약"
   },
   {
-   "title": "Phillies Hire Joey Wendle For Player Development Role",
-   "press": "MLB Trade Rumors",
-   "url": "https://www.mlbtraderumors.com/2026/12/phillies-hire-joey-wendle-for-player-development-role.html",
-   "time": "2026-12-23T09:30+09:00",
-   "topic": "리그"
-  },
-  {
    "title": "Marlins' 2027 Rotation Projections Reveal an Alarming Trend",
    "press": "Sports Illustrated",
    "url": "https://www.si.com/mlb/marlins/onsi/marlins-2027-rotation-projections-reveal-alarming-trend",
@@ -79,13 +86,6 @@
    "url": "https://www.mlbtraderumors.com/2026/12/tyler-zuber-discusses-recovery-from-internal-brace-surgery.html",
    "time": "2026-12-22T10:15+09:00",
    "topic": "선수"
-  },
-  {
-   "title": "MLB and Marvel bring Ebbets Field to life in 'Avengers: Doomsday'",
-   "press": "MLB.com",
-   "url": "https://www.mlb.com/news/mlb-and-marvel-bring-ebbets-field-to-life-in-avengers-doomsday",
-   "time": "2026-12-22T06:00+09:00",
-   "topic": null
   }
  ]
 }
