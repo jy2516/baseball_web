@@ -70,6 +70,7 @@ MLB는 Baseball Savant에서 Statcast 기록을 CSV로 내려받을 수 있고, 
 ### 참고자료
 - [구글의 첫 韓 스포츠 픽은 '프로야구'…내년 AI검색 등판 (지디넷코리아, 2026.11.25)](https://zdnet.co.kr/view/?no=20261125133939)
 - ["오늘 선발 누구야?" 구글 AI로 찾는다… KBO, 내년 시즌 검색 협력 (디지털데일리, 2026.11.25)](https://www.ddaily.co.kr/page/view/2026112513581747275)
+- ['왜' KBO는 꽁꽁 싸매나, MLB는 무료로 다 푸는데... 역대급 '1277만 흥행' 뛰어넘을 '韓 야구' 다음 단계는 [류선규의 비즈볼] (스타뉴스, 2026.12.20)](https://www.starnewskorea.com/sports/2026/12/20/2026121620251267678)
 - [KBO에게: 팬들에게 야구 데이터의 길을 열어주세요](https://yagongso.com/baseball-data-to-the-fans/)
 - [[안내] KBO 홈페이지 이용약관 개정 사전 고지 (KBO, 2026.09.15)](https://www.koreabaseball.com/Kbo/Board/Notice/View.aspx?boardSe=12148)
 :::
