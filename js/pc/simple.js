@@ -1,4 +1,4 @@
-/* [PC-07] PC 플레이북·더보기: 휴대폰 화면(playbook, more)이 그린 내용을 넓은 화면에 맞게 나누어 놓기만 해요. 모양은 css/pc.css [PC-07]
+/* [PC-07] PC 플레이북·게임·더보기: 휴대폰 화면(playbook, play, more)이 그린 내용을 넓은 화면에 맞게 나누어 놓기만 해요. 모양은 css/pc.css [PC-07]
    디자인을 새로 넣을 때는 화면별 파일로 나눠서 여기서 빼면 돼요 */
 (()=>{
   const el=(cls,...kids)=>{const e=document.createElement('div');e.className=cls;e.append(...kids.filter(Boolean));return e};
@@ -25,6 +25,8 @@
     if(s==='at'&&item==='park'){const g=split();return dress('pcx-park',...g)}
     dress('pcx-cols');toItem(s==='at'?null:item);
   };
+
+  PC_PAGES['play']=()=>{play();dress('pcx-play')};
 
   const MORE={avatar:null,fav:'pcx-fav',homepages:'pcx-home',about:'pcx-read',log:'pcx-log'};
   const base=more;

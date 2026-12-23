@@ -43,7 +43,8 @@ if(pcMq.matches){document.body.classList.add('pc','pc-wait');pcCss();setTimeout(
   <nav id="tabbar">
     <a href="#/home" data-tab="home"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></span>홈</a>
     <a href="#/games" data-tab="games"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.8 1l10-6.4a1.2 1.2 0 0 0 0-2l-10-6.4A1.2 1.2 0 0 0 8 5.6z"/></svg></span>경기</a>
-    <a href="#/playbook" data-tab="playbook"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg></span>플레이북</a>
+    <a href="#/playbook" data-tab="playbook" class="tab-main"><span class="ic ball"><svg viewBox="41 31 138 138" aria-hidden="true"><defs><radialGradient id="ball-sh" cx="40%" cy="38%" r="62%"><stop offset=".75" stop-color="#12224A" stop-opacity="0"/><stop offset="1" stop-color="#12224A" stop-opacity=".3"/></radialGradient></defs><circle cx="110" cy="100" r="62" fill="#fff" stroke="#12224A" stroke-width="14"/><path d="M75.68,59.44 Q103.76,100 75.68,140.56" fill="none" stroke="#D7263D" stroke-width="2.4"/><path d="M75.68,59.44 Q103.76,100 75.68,140.56" fill="none" stroke="#D7263D" stroke-width="8.16" stroke-dasharray="2.16 6"/><path d="M144.32,59.44 Q116.24,100 144.32,140.56" fill="none" stroke="#D7263D" stroke-width="2.4"/><path d="M144.32,59.44 Q116.24,100 144.32,140.56" fill="none" stroke="#D7263D" stroke-width="8.16" stroke-dasharray="2.16 6"/><circle cx="110" cy="100" r="56" fill="url(#ball-sh)"/><path d="M 64.12 91.32 A 47.12 47.12 0 0 1 101.32 54.12" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span>플레이북</a>
+    <a href="#/play" data-tab="play"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5h8a5 5 0 0 1 4.9 4l.9 4.3a2.4 2.4 0 0 1-4.2 2L15.4 15H8.6l-2.2 2.8a2.4 2.4 0 0 1-4.2-2l.9-4.3a5 5 0 0 1 4.9-4z"/><path d="M8 9.8v3M6.5 11.3h3"/><circle cx="15.8" cy="11.3" r=".7"/></svg></span>게임</a>
     <a href="#/more" data-tab="more"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg></span>더보기</a>
   </nav>
 </div>
@@ -54,6 +55,6 @@ if(pcMq.matches){document.body.classList.add('pc','pc-wait');pcCss();setTimeout(
 <script src="js/app.js"></script>
 <script src="js/real.js"></script>
 <script src="js/pc.js"></script> <!-- PC 전용 화면 바탕: 이 줄과 맨 위 [PC-08]을 함께 지우면 PC에서도 지금 화면만 나와요 -->
-<script src="js/minigame.js"></script> <!-- 플레이북 이번주 미니게임: 이 줄을 지우면 기능이 빠져요 -->
+<script src="js/minigame.js"></script> <!-- 게임 탭의 타이밍 타격 -->
 </body>
 </html>

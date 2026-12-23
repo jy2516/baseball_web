@@ -664,6 +664,10 @@ function shareHere(){
 function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=document.createElement('div');el.id='share-toast';document.body.appendChild(el)}
   el.textContent=t;el.classList.add('on');clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 
+/* ---------- 게임 ---------- */
+// [PLAY-01] 게임 탭. 게임은 js/minigame.js가 #play 안에 그림 (경기 일정은 games)
+function play(){page('게임','<div id="play"></div>',{tab:'play'});window.mountMinigame?.()}
+
 /* ---------- 더보기 ---------- */
 // [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.
 // 같은 탭에서 새로고침하거나 화면을 옮겨 다니는 건 다시 세지 않아요(탭을 새로 열면 1회). 초기화 없이 계속 쌓여요.
@@ -919,6 +923,7 @@ function route(){
   else if(a==='home') home();
   else if(a==='games') b==='team'?teamSched(c,d):b?notFound():games();
   else if(a==='playbook') (b==='analysis'?!ANALYSES.length||c&&!ANALYSES.some(x=>x.id===c):b&&b!=='at'&&!PLAYBOOK[b])?notFound():playbook(b,c);
+  else if(a==='play') b?notFound():play();
   else if(a==='more') more(b,c);
   else notFound();
   }catch(err){console.error(err);notFound()}
