@@ -26,7 +26,7 @@
     dress('pcx-cols');toItem(s==='at'?null:item);
   };
 
-  const MORE={avatar:null,fav:'pcx-fav',homepages:'pcx-home',about:'pcx-read',notice:'pcx-read',log:'pcx-log'};
+  const MORE={avatar:null,fav:'pcx-fav',homepages:'pcx-home',about:'pcx-read',log:'pcx-log'};
   const base=more;
   more=function(sub,arg){ // 관심 고르기처럼 화면 안에서 다시 그릴 때도 PC 모양이 남게 more 자체를 감쌈
     base(sub,arg);

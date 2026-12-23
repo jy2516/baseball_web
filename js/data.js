@@ -135,7 +135,7 @@ const PLAYBOOK = {
     {id:'pf',    name:'파크팩터 (Park Factor)', formula:'(이 구장 경기의 경기당 양 팀 득점) ÷ (이 구장 홈팀의 원정경기 경기당 양 팀 득점) × 100', tip:'구장이 점수를 얼마나 잘 나게 하는지. 100이 리그 평균이고, 크면 타자에게, 작으면 투수에게 유리한 구장이다.', body:'같은 팀이 홈과 원정에서 낸 점수(실점 포함)를 견줘 구장 효과만 남긴 값. 100이 평균이고, 110이면 그 구장에서 평균보다 점수가 10% 더 난다는 뜻이다. 한 시즌만 보면 크게 흔들려서 최근 3시즌을 합쳐 계산한다. 구장을 새로 짓거나 담장을 바꾼 해부터만 센다. 큐런 계산값이라 스탯티즈 등 보정식을 쓰는 곳과 조금 다를 수 있다.'},
   ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
     {name:'Baseball Savant 일러스트레이터 (Savant Illustrator)', head:'MLB 공식 데이터로 나만의 야구 차트 만들기', src:'Baseball Savant', ic:'◎', rank:6, url:'https://baseballsavant.mlb.com/illustrator', desc:'30여 가지 차트 틀에 Statcast 데이터를 넣어 직접 시각화하고 무료로 내보낼 수 있는 도구 (영문)'},
-    // 2026-12-18 추가: 규정 미달 선수를 어떻게 비교하나 (선수 화면 백분위 막대 기준을 정할 때 참고한 글). 링크를 열어 내용 확인함
+    // 규정 미달 선수를 어떻게 비교하나. 링크를 열어 내용 확인함
     {name:'FanGraphs 표본 크기 (Sample Size)', head:'기록은 몇 타석부터 믿을 만할까', src:'FanGraphs', ic:'∑', rank:2, url:'https://library.fangraphs.com/principles/sample-size', desc:'삼진 비율은 60타석, 볼넷 비율은 120타석, 출루율은 460타석쯤 지나야 안정된다는 기준과, 표본이 쌓일수록 조금씩 믿을 만해진다는 설명 (영문)'},
     {name:'무작위성·안정화·회귀 (Randomness, Stabilization, & Regression)', head:'표본이 적은 선수의 기록은 리그 평균 쪽으로 보정해서 읽기', src:'FanGraphs · 2013', ic:'≈', rank:3, url:'https://blogs.fangraphs.com/randomness-stabilization-regression', desc:'기록이 안정되는 타석 수를 세 가지 방법으로 구해 비교하고, 적은 표본을 평균 쪽으로 당겨 읽는 회귀를 설명한 글 (영문)'},
     {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 순위표와 들어가는 기준', src:'Baseball Savant', ic:'▮', rank:1, url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 팀 경기 수 × 2.1타석(투수는 1.25타자) 이상이면 들어감 (영문)'},

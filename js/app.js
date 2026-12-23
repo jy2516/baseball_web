@@ -1,4 +1,4 @@
-/* ===== 야구웹 데모: 해시 라우터 + 화면 렌더링 =====
+/* ===== 큐런: 해시 라우터 + 화면 렌더링 =====
  * 화면ID는 사이트맵.xlsx와 같아요 (주석 [HOME-01] 등).
  */
 const $view=document.getElementById('view'), $title=document.getElementById('title'), $back=document.getElementById('back'), $menu=document.getElementById('menu');
@@ -6,12 +6,12 @@ const $view=document.getElementById('view'), $title=document.getElementById('tit
 let REAL=null; // {schedule, standings}
 const team=c=>TEAMS.find(t=>t.code===c);
 /* [DATA-00] 실제 데이터가 없을 때 빈 칸에 쓰는 안내 (가짜 값은 절대 채우지 않음). DATA_STATE는 real.js */
-// [UX-11] 불러오지 못함: 문구는 가운데, 그 아래에 '다시 불러오기' · '홈으로 가기' 두 버튼 (2026-12-19 정연)
+// [UX-11] 불러오지 못함: 문구는 가운데, 그 아래에 '다시 불러오기' · '홈으로 가기' 두 버튼
 // inline = 홈 화면 안의 한 칸(순위). 칸마다 같은 버튼이 되풀이되지 않게 문구만 (맨 위 배지가 '불러오기 실패'를 알려요)
 const failMsg=(what,inline)=>inline?`<p class="muted data-msg inline">${what}</p>`:`<div class="data-msg fail"><p class="muted">${what}</p><div class="fail-act"><button type="button" class="btn-retry" onclick="location.reload()">다시 불러오기</button><a class="btn-home" href="#/home">홈으로 가기</a></div></div>`;
 const dataMsg=(what,inline)=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?failMsg(what+' 불러오지 못함',inline):`<p class="muted data-msg${inline?' inline':''}">${what} 불러오는 중…</p>`;
 const dataOk=()=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='ok';
-const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
+const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[]}}catch(e){return{teams:[]}}},
   set(v){localStorage.setItem('fav',JSON.stringify(v))},
   toggle(kind,id){const f=fav.get();const a=f[kind];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);fav.set(f)}};
 /* [COMMON] 누르는 느낌: 관심 구단으로 고르면 누른 자리에서 구단 색이 퍼짐 (끌 때는 효과 없음).
@@ -36,8 +36,7 @@ for(const k in EMBLEM) EMBLEM[k]=EMBLEM_BASE+EMBLEM[k]+'.png';
 const IS_PHONE=/iphone|android/i.test(navigator.userAgent)&&/mobile/i.test(navigator.userAgent);
 const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}" onclick="return termTip(event,this,'concept','${id}')">${label}</a>`;
 const sterm=(id,label)=>`<a class="term" href="#/playbook/saber/${id}" onclick="return termTip(event,this,'saber','${id}')">${label}</a>`; // 세이버메트릭스 용어
-const pitchTerm=(id,label)=>`<a class="term" href="#/playbook/pitch/${id}" onclick="return termTip(event,this,'pitch','${id}')">${label}</a>`;
-// 기록 화면의 ⓘ 용어: 플레이북으로 넘어가지 않고 그 자리에 짧은 설명을 띄워요(tip이 있으면 tip, 3줄 이내). 자세히 보기만 플레이북으로 가요.
+// ⓘ 용어: 플레이북으로 넘어가지 않고 그 자리에 짧은 설명을 띄워요(tip이 있으면 tip, 3줄 이내). 자세히 보기만 플레이북으로 가요.
 function termTip(ev,el,sec,id){
   ev.preventDefault();ev.stopPropagation();
   const old=document.getElementById('termtip');if(old){const same=old.dataset.k===sec+id;old.remove();if(same)return false}
@@ -730,40 +729,26 @@ function mdFold(t,unit){
   const cnt=b=>(b.match(/^- /gm)||[]).length;
   return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${typeof unit==='function'?(unit(x.h)?`<span>${unit(x.h)}</span>`:''):unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
 }
-// [MORE-12] 개발 기록 맨 위: 첫날부터 마지막 기록 날까지 날짜별 PR 머지 횟수 막대그래프 (왼쪽이 오래된 날)
-// 기록 없는 날도 0회로 자리를 둬요. 날짜는 첫날·중간·마지막 날만, 나머지는 막대를 누르면 떠요 (lineChart의 compact)
-function prChart(t){
-  const n={};let d='';
-  for(const l of t.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){d=m[1];n[d]=n[d]||0}else if(d&&/^- \*\*PR /.test(l))n[d]++}
-  const ds=Object.keys(n).sort();if(!ds.length)return'';
-  const pts=[];
-  for(let c=Date.parse(ds[0]),end=Date.parse(ds.at(-1));c<=end;c+=864e5){const k=new Date(c).toISOString().slice(0,10);pts.push({x:`${+k.slice(5,7)}/${+k.slice(8)}`,v:n[k]||0})}
-  return `<div class="prc"><div class="prc-h"><b>날짜별 PR 머지 횟수</b><span>지금까지 ${pts.reduce((a,p)=>a+p.v,0)}회</span></div>${lineChart(pts,{bar:true,compact:true,min:0,max:Math.max(1,...pts.map(p=>p.v)),fmt:v=>v+'회'})}</div>`;
+// [MORE-12] 개발 기록 맨 위: 날짜별 PR 횟수 막대그래프. n = {'2026-12-23': 3, …} (null이면 불러오지 못함)
+// 첫 기록 날부터 오늘까지, 기록 없는 날도 0회로 자리를 둠
+function prChart(n){
+  const head=s=>`<div class="prc"><div class="prc-h"><b>날짜별 PR 횟수</b><span>${s}</span></div>`;
+  if(!n) return head('불러오지 못함')+'</div>';
+  const ds=Object.keys(n).sort();if(!ds.length) return head('아직 기록 없음')+'</div>';
+  const pts=[],last=[ds.at(-1),kstToday()].sort().at(-1);
+  for(let c=Date.parse(ds[0]),end=Date.parse(last);c<=end;c+=864e5){const k=new Date(c).toISOString().slice(0,10);pts.push({x:`${+k.slice(5,7)}/${+k.slice(8)}`,v:n[k]||0})}
+  return `${head(`지금까지 ${pts.reduce((a,p)=>a+p.v,0)}회`)}${lineChart(pts,{bar:true,compact:true,min:0,max:Math.max(1,...pts.map(p=>p.v)),fmt:v=>v+'회'})}</div>`;
 }
-// 마크다운 파일을 불러와 접는 목록으로 그려요 (개발 기록·공지사항)
-function mdPage(title,file,unit,empty,chart){
-  page(title,'<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
-  fetch(file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
-    box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
-}
-// [MORE-07] 개발 기록 화면: 맨 위 그래프는 CHANGELOG.md(PR마다 자동으로 붙는 줄)로 날짜별 업데이트 수를 세고,
-// 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요
-// 개발 기록 맨 아래: README.md의 '데이터 수집'·'연결된 서비스' 두 묶음을 그대로 (README를 고치면 여기도 같이 바뀜)
-function readmeInfo(t){
-  return ['데이터 수집','연결된 서비스'].map(h=>{const m=t.match(new RegExp('^## '+h+'\\s*\\n([\\s\\S]*?)(?=^#{1,2} |$(?![\\s\\S]))','m'));
-    return m?`<h2 class="log-info">${h}</h2>${mdHtml(m[1].trim())}`:''}).join('');
-}
+// [MORE-07] 개발 기록 화면: 그래프는 pr_counts.json(배포할 때 scripts/pr_counts.py가 날짜와 횟수만 셈), 목록은 UPDATE.md(날짜별 주요 업데이트)
 function logPage(){
   page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
-  const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
-  Promise.all([get('CHANGELOG.md'),get('UPDATE.md'),get('README.md').catch(()=>'')]).then(([log,up,rd])=>{
+  const get=(f,as)=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r[as]()});
+  Promise.all([get('pr_counts.json','json').catch(()=>null),get('UPDATE.md','text')]).then(([n,up])=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
-    box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
+    box.innerHTML=prChart(n)+'<h2 class="log-info">주요 업데이트</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>');
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
-// [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
+// [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요. 저장소에서 파일을 고치면 바로 반영돼요
 function aboutPage(){
   page('서비스 소개','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
@@ -903,7 +888,7 @@ function more(sub,arg){
         <a class="fb-btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><b>피드백 구글폼(익명)</b></a> <!-- [MORE-08] -->
         <p id="view-count" class="view-count">${viewCount!=null?`누적 조회수 ${viewCount.toLocaleString('ko-KR')}`:''}</p>
       </footer>`,{tab:'more'});
-  }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
+  }else if(sub==='avatar'){ // [MORE-02] 아바타 화면을 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
   }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로
     const f=fav.get();
@@ -912,11 +897,11 @@ function more(sub,arg){
       <div class="note">이 브라우저에만 저장(로그인 없음). 홈 화면 맨 위에 표시</div>`,{tab:'more',back:true});
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>`,{tab:'more',back:true});
-  }else if(sub==='about'||sub==='notice'){ // [MORE-11] 서비스 소개(NOTICES.md). 예전 공지사항 주소(#/more/notice/…)도 여기로
+  }else if(sub==='about'){ // [MORE-11] 서비스 소개(NOTICES.md)
     aboutPage();
-  }else if(sub==='log'){ // [MORE-07] 개발 기록: 그래프는 CHANGELOG.md(PR마다 자동), 목록은 UPDATE.md(주요 업데이트, 직접 적음), 맨 아래는 README의 데이터 수집·연결된 서비스 [MORE-10]
+  }else if(sub==='log'){ // [MORE-07]
     logPage();
-  }else notFound(); // 예전 '관련 사이트' 단독 화면은 더보기에 바로 펼쳐 보여서 뺐어요
+  }else notFound();
 }
 
 /* [UX-11] 찾는 화면 없음: 없는 주소, 화면 오류, 사이트 밖 없는 파일(404.html이 이리로 보냄) 모두 이 화면 하나.
