@@ -627,11 +627,11 @@ body.pc-wait #app{visibility:hidden}
 /* [PB-11] [LAB-01] 구종 화면과 직접 던져 보기 (js/app.js pitchPage, js/lab.js). 색은 플레이북 야구장 그림과 같은 것만 */
 .lab-types{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:2px 14px 10px;scrollbar-width:none}
 .lab-types .chip{flex:none;min-height:40px;border-radius:20px;border-color:#12224A;color:#12224A;padding:4px 14px}.lab-types .chip.on{background:#12224A;color:#fff}
-.lab-view{position:sticky;top:52px;z-index:2;margin:0 -14px 12px;background:#fff}
-.lab-scene{position:relative}.lab-front,.lab-side{display:block;width:100%}.lab-front{height:236px}.lab-side{height:72px;border-top:2px solid #12224A}
+.lab-view{position:sticky;top:52px;z-index:2;margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lab-scene{position:relative}.lab-front,.lab-side{display:block;width:100%}.lab-front{height:206px}.lab-side{height:62px;border-top:2px solid #12224A}
 .lab-name{position:absolute;left:10px;bottom:10px;padding:4px 14px;border-radius:14px;background:#12224A;color:#fff;font-size:14px;white-space:nowrap;transition:opacity .15s}
 .lab.flying .lab-name{opacity:0}
-.lab-act{display:flex;gap:8px;padding:8px 14px;border-top:2px solid #12224A;border-bottom:1px solid var(--line)}
+.lab-act{display:flex;gap:8px;padding:8px 10px;border-top:2px solid #12224A}
 .lab-act button{height:46px;border:2px solid #12224A;border-radius:23px;background:#fff;color:#12224A;font-size:14px;font-weight:700;padding:0 16px;cursor:pointer;touch-action:manipulation}
 .lab-act .lab-throw{flex:1;background:#D7443E;border-color:#D7443E;color:#fff;font-size:16px;font-weight:800}.lab-act button:active{transform:translateY(1px)}
 .lab-slow[aria-pressed=true]{background:#e8edf3}
