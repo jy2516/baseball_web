@@ -1,6 +1,6 @@
 /* [MLB-07] MLB 화면의 낙서 디자인: 아이보리 바탕에 검정 손글씨. 흰 박스와 아이콘 없이, 칸과 구분선은 글씨 두께(2px)의 손으로 그린 검정 선.
    화면 구성은 mlb.js 그대로이고 여기서는 겉모습만 바꿈. style.css, pc.css 뒤에 불러오기
-   그대로 두는 것: 큐런 로고, KBO·MLB 전환 단추(.lg-sw), 지구본, 구단 동그라미(.mt-ab)
+   그대로 두는 것: 큐런 로고, KBO·MLB 전환 단추(.lg-sw), 구단 동그라미(.mt-ab)
    선은 삐뚤빼뚤하게, 글씨는 가지런하게: 크기는 아래 네 단계(--t1~--t4)만 쓰고 글줄은 기울이지 않음
    글꼴: 영어·숫자 Covered By Your Grace, 한글 East Sea Dokdo (둘 다 OFL). 글자가 작게 나오는 글꼴이라 보통 글꼴보다 크게 잡음 */
 :root{--plain:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
