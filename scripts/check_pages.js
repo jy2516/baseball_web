@@ -36,6 +36,9 @@ const shape = h => h.replace(/\/\d+/g, '/:n').replace(/(#\/games\/team\/)[^/]+/,
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const fails = [], seen = new Set(), perShape = {};
+  // 점검이 누적 조회수를 올리면 안 됨: 올리는 요청(hit)은 막고 실패로 침
+  let hits = 0;
+  await ctx.route('https://abacus.jasoncameron.dev/hit/**', r => { hits++; return r.abort(); });
   const queue = ['#/home', '#/games', '#/games/team/lg/2027', '#/playbook', '#/play', '#/more'];
   async function open(u) {
     const p = await ctx.newPage(), errs = [];
@@ -74,6 +77,7 @@ const shape = h => h.replace(/\/\d+/g, '/:n').replace(/(#\/games\/team\/)[^/]+/,
     if (r.title !== LOST) fails.push([u, [`없는 주소인데 '${LOST}'이 아님 (제목: ${r.title || '없음'})`]]);
     if (r.errs.length) fails.push([u, ['스크립트 오류: ' + r.errs.join(' / ')]]);
   }
+  if (hits) fails.push(['누적 조회수', [`점검인데 조회수를 올리려 함 (${hits}번, 막아서 실제로는 안 올라감)`]]);
   await browser.close(); srv.close();
   console.log(`화면 ${seen.size}개 + 없는 주소 ${BAD_URLS.length}개 점검, 주소 틀 ${Object.keys(perShape).length}개`);
   if (fails.length) {
