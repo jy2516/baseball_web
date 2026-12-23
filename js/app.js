@@ -661,11 +661,12 @@ function play(){page('게임','<div id="play"><section id="g-bat"></section><sec
 /* ---------- 더보기 ---------- */
 // [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.
 // 같은 탭에서 새로고침하거나 화면을 옮겨 다니는 건 다시 세지 않아요(탭을 새로 열면 1회). 초기화 없이 계속 쌓여요.
+// 실제 주소(qrunkbo.com)를 사람이 연 것만 세요. 내 컴퓨터·점검용 주소와 자동 브라우저(navigator.webdriver)는 숫자를 읽기만 해요.
 const VIEWS_API='https://abacus.jasoncameron.dev';
 let viewCount=null;
 function countView(){
-  const counted=sessionStorage.getItem('qrun-viewed');
-  fetch(`${VIEWS_API}/${counted?'get':'hit'}/qrunkbo.com/views`).then(r=>r.ok?r.json():null).then(j=>{
+  const readOnly=sessionStorage.getItem('qrun-viewed')||navigator.webdriver||location.hostname!=='qrunkbo.com';
+  fetch(`${VIEWS_API}/${readOnly?'get':'hit'}/qrunkbo.com/views`).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||typeof j.value!=='number')return;
     viewCount=j.value;sessionStorage.setItem('qrun-viewed','1');
     const el=document.getElementById('view-count');if(el)el.textContent=`누적 조회수 ${viewCount.toLocaleString('ko-KR')}`;
