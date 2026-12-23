@@ -391,35 +391,37 @@ i.tlogo{display:inline-block}
 .mg-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:13px}
 .mg-av{font-weight:700;font-size:13px}
 #play section+section{margin-top:22px}
+/* [PLAY-06] 게임 안 레트로 단추: 둥근 모서리 대신 네 방향 그림자로 모서리 한 칸이 빠진 픽셀 테두리. 제목·글꼴·카드 테두리는 사이트와 같음 */
+#play{--ink:#12224A;--edge:0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink)}
+#play :is(.mg-go,.g-btn,.nb-k){border:0;border-radius:0;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:var(--edge),inset 0 -4px 0 #c9d0de}
+#play .mg-go{padding-bottom:12px}
+#play .g-btn{height:50px;padding:0 4px 3px;font-weight:800;font-size:16px}
+#play :is(.g-btn.fill,.nb-k[aria-pressed=true]){background:#2b4a94;color:#fff;box-shadow:var(--edge),inset 0 -4px 0 #1b3270}
+#play :is(.mg-go,.g-btn,.nb-k):active,#play .nb-k[aria-pressed=true]{box-shadow:var(--edge),inset 0 4px 0 rgba(0,0,0,.22)}
+#play .g-btn[aria-disabled=true]{opacity:.35;cursor:default}
 /* [PLAY-04] 스트라이크? 볼? (js/umpire.js) */
-.um-cv{height:300px;cursor:default}
-.um-calls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
-.g-btn{height:48px;border-radius:12px;border:1.5px solid #12224A;background:#fff;color:#12224A;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.g-btn.fill{background:#12224A;color:#fff}
-.g-btn:active{transform:scale(.97)}
-.g-btn[aria-disabled=true]{opacity:.35;cursor:default;transform:none}
-/* [PLAY-05] 숫자야구 (js/numball.js): 전광판 */
+.um-cv{height:360px;cursor:default}
+.um-calls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 4px}
+/* [PLAY-05] 숫자야구 (js/numball.js): 전광판. 칸마다 꺼진 전구가 비치는 판 */
 .nb{padding:0;overflow:hidden}
-.nb-bd{background:#12224A;color:#fff;padding:12px 10px 10px}
-.nb-bd table{table-layout:fixed;font-size:16px;font-variant-numeric:tabular-nums}
-.nb-bd :is(th,td){border:0;padding:0;height:30px;text-align:center;color:#fff}
-.nb-bd thead th{height:22px;font-size:12px;color:#aeb8d0}
-.nb-bd tbody th{font-size:12px;color:#aeb8d0;font-weight:700}
-.nb-bd .now{background:rgba(255,255,255,.1)}
-.nb-bd thead .now{color:#fff;border-radius:8px 8px 0 0}.nb-bd tbody tr:last-child .now{border-radius:0 0 8px 8px}
-.nb-bd td{font-weight:800}
-.nb-bd .s td,.nb-bd .b td{font-size:14px}
-.nb-bd .s td{border-top:1px solid rgba(255,255,255,.22)}
-.nb-bd .s :is(th,td.hit){color:#ffd54a}.nb-bd .b :is(th,td.hit){color:#6fdc98}.nb-bd td.zero{color:#7f8bab;font-weight:500}
-.nb-bd .won{color:#ffd54a}
-.nb-msg{min-height:22px;margin:8px 0 0;text-align:center;font-size:14px;font-weight:700}
-.nb-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:12px 12px 0}
-.nb-k{height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#111;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.nb-k:active{background:#eef1f7}
-.nb-k[aria-pressed=true]{background:#12224A;border-color:#12224A;color:#fff}
-.nb-k.no{color:#a3a3a3;text-decoration:line-through;background:var(--soft)}
-.nb-go{grid-column:1/-1}
-.nb-rule{margin:0;padding:10px 12px 12px;font-size:12px;color:var(--sub);line-height:1.6;word-break:keep-all}
+.px{display:block;width:15px;height:21px;margin:0 auto;fill:currentColor;shape-rendering:crispEdges}
+.px-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nb-bd{background:#12224A;color:#fff;padding:10px 8px 12px}
+.nb-bd table{table-layout:fixed;border-collapse:separate;border-spacing:3px}
+.nb-bd :is(th,td){position:relative;border:0;padding:0;text-align:center;color:#fff}
+.nb-bd thead th{height:18px;font-size:12px;font-weight:700;color:#aeb8d0}.nb-bd thead .now{color:#ffd54a}
+.nb-bd td{height:36px;background:#081229 radial-gradient(#16264f 1px,transparent 1.3px) 0 0/4px 4px}
+.nb-bd td.now{background-color:#23407f;background-image:none}
+.nb-bd :is(.s th,.s td.hit,td.won){color:#ffd54a}.nb-bd :is(.b th,.b td.hit){color:#6fdc98}.nb-bd td.zero{color:#53618a}
+.nb-bd .cur{display:block;width:15px;height:3px;margin:15px auto 0;background:#ffd54a;animation:nb-cur 1s steps(1) infinite}
+@keyframes nb-cur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.nb-bd .cur{animation:none}}
+.nb-msg{min-height:20px;margin:8px 0 0;text-align:center;font-size:14px;font-weight:700}
+.nb-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px 14px 0}
+.nb-k{position:relative;height:46px;padding:0 0 3px;font-size:20px;font-weight:800}
+#play .nb-k.no{color:#b3bac8;background:#eceef2}
+.nb-go{grid-column:1/-1;margin-top:2px}
+.nb-rule{margin:0;padding:14px;font-size:12px;color:var(--sub);line-height:1.6;word-break:keep-all}
 /* [HOME-08] 주요 뉴스: 한 장씩 옆으로 넘기는 카드, 다음 장이 살짝 보이게 */
 .news-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .news-track::-webkit-scrollbar{display:none}

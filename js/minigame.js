@@ -5,11 +5,11 @@
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 구종 7개(커브 104 ~ 직구 최대 160km/h)를 섞어 던짐. 안타를 칠수록 직구가 많아지고 빨라짐.
  * - 타자 그림: 아바타 설정에서 고른 그림(localStorage 'qrun-avatar-png', 아바타/js/app.js가 저장).
  *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
- * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
+ * - 최고 기록은 이 브라우저에만 저장('mg-best'). 서버 없음. */
 (function(){
   const TEAMS10=['lg','doosan','kia','lotte','samsung','ssg','nc','kt','kiwoom','hanwha'];
   const DIST=18.44, W_MIN=0.7, W_MAX=1.6; // 투수판~홈 거리(m), 와인드업 시간(초)
-  const best=GameKit.weekBest('mg-best');
+  const best=GameKit.best('mg-best');
   function avatarSrc(){
     try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
     const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 게임 탭을 열 때마다 10개 구단 중 하나
@@ -22,7 +22,7 @@
     const av=avatarSrc();
     at.innerHTML=`<h2>타이밍 타격</h2>
       <div class="card mg" id="mg"><div class="mg-stage"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas><button type="button" class="mg-go">게임 시작</button></div>
-      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${best.get()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`;
+      <div class="mg-bar"><span class="muted" id="mg-best">최고 기록 ${best.get()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`;
     start(document.querySelector('#mg canvas'),document.querySelector('#mg .mg-go'),av.src);
   }
 
@@ -55,7 +55,7 @@
     function say(text,sub,good,now){S.msg={text,sub,good};S.msgAt=now}
     function strike(now,text,sub){
       S.strikes++;
-      if(S.strikes>=3){S.mode='over';btn.textContent='다시 하기';btn.hidden=false;best.save(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${best.get()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
+      if(S.strikes>=3){S.mode='over';btn.textContent='다시 하기';btn.hidden=false;best.save(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`최고 기록 ${best.get()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
       else{say(text,sub,false,now);S.mode='wait';S.next=now+900}
     }
     function judge(now){

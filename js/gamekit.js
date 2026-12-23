@@ -1,11 +1,11 @@
 /* [PLAY-03] 게임 탭 게임들이 같이 쓰는 도구 (minigame.js, umpire.js)
- * - weekBest(이름): 이번주 최고 기록. 이 브라우저에만 '이름-월요일날짜'로 저장. 서버 없음
+ * - best(이름): 최고 기록. 이 브라우저에만 저장. 서버 없음
  * - ball: 야구공, text: 캔버스 글자 */
 window.GameKit=(()=>{
-  function weekKey(){const d=new Date(Date.now()+9*36e5);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)} // 이번주 월요일(한국 날짜)
-  const weekBest=name=>({
-    get(){try{return +localStorage.getItem(name+'-'+weekKey())||0}catch(e){return 0}},
-    save(n){if(n>this.get())try{localStorage.setItem(name+'-'+weekKey(),n)}catch(e){}}});
+  const best=name=>({
+    // 예전에 '이름-월요일날짜'로 주마다 따로 저장한 기록이 있으면 그중 가장 좋은 것도 이어받음
+    get(){try{return Object.keys(localStorage).filter(k=>k===name||k.startsWith(name+'-')).reduce((m,k)=>Math.max(m,+localStorage.getItem(k)||0),0)}catch(e){return 0}},
+    save(n){if(n>this.get())try{localStorage.setItem(name,n)}catch(e){}}});
   // 야구공: 흰 공 + 양쪽 빨간 실밥 곡선(회전 없음). 작을 때는 실밥만 간단히
   function ball(ctx,x,y,r){
     ctx.fillStyle='#fbfaf5';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
@@ -18,5 +18,5 @@ window.GameKit=(()=>{
     ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
   }
   function text(ctx,t,x,y,{size=12,w=600,c='#fff',al='left',sh=true}={}){ctx.font=`${w} ${size}px "Pretendard Variable",Pretendard,sans-serif`;ctx.textAlign=al;ctx.textBaseline='alphabetic';if(sh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(t,x,y+1)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
-  return{weekBest,ball,text};
+  return{best,ball,text};
 })();
