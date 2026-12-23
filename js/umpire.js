@@ -2,6 +2,7 @@
  * - 존 크기는 플레이북 '내 키로 보는 스트라이크존'과 같은 값(js/app.js ABS_ZONE), 타자 키 175cm 기준.
  *   실제 ABS는 홈플레이트 중간면과 끝면 두 곳을 보지만, 게임은 한 면으로 단순하게 함
  * - 타자도 플레이북과 같은 그림(js/app.js batterParts)을 3칸짜리 픽셀로 옮긴 것. 무릎·허리 높이가 존과 맞게 같은 비율로 세움
+ * - 심판 마스크를 쓴 시야: 가장자리는 가죽 패드, 존 위아래로 쇠창살(mask). 공과 존은 가리지 않음
  * - 공이 존에 조금이라도 걸치면 스트라이크 (공식야구규칙의 스트라이크 정의)
  * - 존 네모는 공을 던지는 순간 사라지고, 판정하면 공 자리와 함께 다시 나옴
  * - 뒤로 갈수록 경계에 가까운 공(LEVELS). 공이 지나가고 2.5초 안에 판정하지 않으면 틀린 것으로 셈
@@ -83,9 +84,25 @@
     const pix=(rows,x,y,u)=>rows.forEach((r,j)=>{ctx.fillStyle='#f4f4f4';for(let i=0;i<r.length;i++)if(r[i]==='#'){ctx.fillRect(Math.round(x)+i*u,Math.round(y)+j*u,u,u)}});
     function box(){const z=zone(),[x0,y0]=px(-z.hw,z.top),[x1,y1]=px(z.hw,z.bot);ctx.fillStyle='rgba(255,255,255,.1)';ctx.fillRect(x0,y0,x1-x0,y1-y0);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x0,y0,x1-x0,y1-y0)}
 
+    // 심판 마스크: 3칸짜리 픽셀로 한 번만 그려 두고 화면 크기가 바뀔 때만 다시 그림
+    let maskImg=null;
+    function mask(){
+      if(maskImg?.wd!==Wd){
+        const U=3,w=Math.ceil(Wd/U),h=H/U,cx=CX()/U,c=document.createElement('canvas'),g=c.getContext('2d');c.width=w;c.height=h;
+        const dot=(x,y,a,b,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),a,b)};
+        const across=(y,bend)=>{for(let x=0;x<w;x++){const v=y+bend*((x-cx)/(w/2))**2;dot(x,v,1,4,'#20242f');dot(x,v,1,1,'#6b7489')}};
+        const down=(x,bend,y0,y1)=>{for(let y=y0;y<y1;y++){const v=x+bend*((y-h/2)/(h/2))**2;dot(v,y,3,1,'#20242f');dot(v,y,1,1,'#6b7489')}};
+        down(cx-17,3,0,h*.33);down(cx+15,-3,0,h*.33);down(cx-17,-3,h*.86,h);down(cx+15,3,h*.86,h);across(h*.33,5);across(h*.85,-4);
+        const open=(x,y,m)=>Math.abs((x-w/2)/(w*.475+m))**3.4+Math.abs((y-h*.54)/(h*.45+m))**3.4<1; // 가죽 패드 가운데의 트인 자리
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!open(x,y,0))dot(x,y,1,1,open(x,y,3)?'#3a2a22':open(x,y,6)&&(x+y)%6<1?'#8a6a50':'#17110f'); // 테두리, 바느질, 가죽
+        maskImg={c,wd:Wd,w:w*U};
+      }
+      ctx.drawImage(maskImg.c,0,0,maskImg.w,H);
+    }
+
     function draw(now){
       ctx.clearRect(0,0,Wd,H);
-      const hz=G-EYE*K,grass=px(0,0,1100)[1],navy={c:'#12224A',sh:false};
+      const hz=G-EYE*K,grass=px(0,0,1100)[1];
       ctx.fillStyle='#bfe0ee';ctx.fillRect(0,0,Wd,hz);ctx.fillStyle='#6fae84';ctx.fillRect(0,hz-48,Wd,H);ctx.fillStyle='#4a8a59';ctx.fillRect(0,hz-26,Wd,H); // 하늘, 담장, 잔디
       ctx.fillStyle='rgba(255,255,255,.06)';for(let x=0;x<Wd;x+=36)ctx.fillRect(x,hz-26,18,grass-hz+26);
       ctx.fillStyle='#c49766';ctx.fillRect(0,grass,Wd,H-grass);
@@ -102,16 +119,18 @@
         const p=S.p,t=Math.min(1,(now-S.at)/p.ms),b=t*t-t,[x,y]=px(-45+(p.x+45)*t+p.bx*b,175+(p.y-175)*t+p.by*b,1660*(1-t));
         GameKit.ball(ctx,x,y,Math.max(2,R*sc(1660*(1-t))));
       }
+      mask();
+      if(S.mode==='show'){ctx.fillStyle='#3a2a22';ctx.fillRect(Wd-207,0,207,81);ctx.fillStyle='#17110f';ctx.fillRect(Wd-204,0,204,78)} // 결과 글씨 자리: 패드가 내려온 모양
       if(S.mode!=='idle'&&S.mode!=='over'){
-        txt(`${S.i+1} / ${N}`,10,20,{w:700,...navy});
-        S.log.forEach((l,i)=>{ctx.fillStyle=l.ok?'#12224A':'#e2574c';ctx.beginPath();ctx.arc(Wd-12-(S.log.length-1-i)*13,16,4.2,0,7);ctx.fill()});
+        txt(`${S.i+1} / ${N}`,10,20,{w:700});
+        S.log.forEach((l,i)=>{ctx.fillStyle=l.ok?'#ffd54a':'#e2574c';ctx.beginPath();ctx.arc(Wd-12-(S.log.length-1-i)*13,16,4.2,0,7);ctx.fill()});
       }
-      if(S.mode==='judge')txt('스트라이크? 볼?',CX(),G-34,{size:20,w:800,al:'center'});
+      if(S.mode==='judge')txt('스트라이크? 볼?',CX(),G-50,{size:20,w:800,al:'center'});
       if(S.mode==='show'){
         const p=S.p,[x,y]=px(p.x,p.y),g=Math.abs(p.gap);
         GameKit.ball(ctx,x,y,R*K);ctx.strokeStyle=S.ok?'#ffd54a':'#e2574c';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,R*K+4,0,7);ctx.stroke();
-        txt(S.call===null?'판정 늦음':S.ok?'정확한 판정':'오심',Wd-12,50,{size:20,w:800,al:'right',c:S.ok?'#12224A':'#c0392b',sh:false});
-        txt(`${p.n} · ${p.strike?'스트라이크':'볼'}, ${p.strike?(g<R*K?`존에 ${g.toFixed(1)}cm 걸침`:'존 안'):`존에서 ${g.toFixed(1)}cm 빠짐`}`,Wd-12,68,{al:'right',...navy});
+        txt(S.call===null?'판정 늦음':S.ok?'정확한 판정':'오심',Wd-12,50,{size:20,w:800,al:'right',c:S.ok?'#ffe082':'#ff8a7d'});
+        txt(`${p.n} · ${p.strike?'스트라이크':'볼'}, ${p.strike?(g<R*K?`존에 ${g.toFixed(1)}cm 걸침`:'존 안'):`존에서 ${g.toFixed(1)}cm 빠짐`}`,Wd-12,68,{al:'right'});
       }
       if(S.mode==='idle'||S.mode==='over'){
         ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,Wd,H);
