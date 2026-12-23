@@ -624,7 +624,7 @@ a.fo-box,.fo-link{display:block;color:inherit}
 body.pc-wait #app{visibility:hidden}
 /* [HOME-02] 관심 구단 칸: 구단 한 줄 + 아래 소식 */
 .st-row{cursor:default}.st-row:active,.fo-r:active{background:none}
-/* [LAB-01] 구종 실험실 (js/lab.js). 색은 플레이북 야구장 그림과 같은 것만 */
+/* [PB-11] [LAB-01] 구종 화면과 직접 던져 보기 (js/app.js pitchPage, js/lab.js). 색은 플레이북 야구장 그림과 같은 것만 */
 .lab-types{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:2px 14px 10px;scrollbar-width:none}
 .lab-types .chip{flex:none;min-height:40px;border-radius:20px;border-color:#12224A;color:#12224A;padding:4px 14px}.lab-types .chip.on{background:#12224A;color:#fff}
 .lab-view{position:sticky;top:52px;z-index:2;margin:0 -14px 12px;background:#fff}
@@ -635,7 +635,7 @@ body.pc-wait #app{visibility:hidden}
 .lab-act button{height:46px;border:2px solid #12224A;border-radius:23px;background:#fff;color:#12224A;font-size:14px;font-weight:700;padding:0 16px;cursor:pointer;touch-action:manipulation}
 .lab-act .lab-throw{flex:1;background:#D7443E;border-color:#D7443E;color:#fff;font-size:16px;font-weight:800}.lab-act button:active{transform:translateY(1px)}
 .lab-slow[aria-pressed=true]{background:#e8edf3}
-.lab :is(button,input,.lab-dial,summary):focus-visible,.lab-card:focus-visible,.lab-go:focus-visible{outline:2px solid #12224A;outline-offset:2px}
+.lab :is(button,input,.lab-dial,summary):focus-visible,.lab-card:focus-visible{outline:2px solid #12224A;outline-offset:2px}
 .lab h2{display:flex;align-items:center;gap:8px;margin:0 0 8px}.lab h2 .muted{font-size:12px;font-weight:400}
 .lab-spin{display:flex;align-items:center;gap:12px}.lab-dial{flex:none;width:132px;height:132px;border-radius:50%;touch-action:none;cursor:grab}
 .lab-spin p{margin:0;font-size:12px;color:var(--sub);word-break:keep-all}.lab-spin b{display:block;margin-bottom:2px;font-size:16px;color:var(--fg)}
@@ -653,7 +653,9 @@ body.pc-wait #app{visibility:hidden}
 .lab-tb{overflow-x:auto;margin-bottom:10px}.lab-tb table{font-size:13px;white-space:nowrap}
 .lab-card{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:10px 12px 10px 16px;border-radius:14px;background:#12224A;color:#fff;word-break:keep-all}
 .lab-card b{display:block;font-size:16px}.lab-card small{display:block;margin-top:2px;font-size:13px;opacity:.85}.lab-card svg{flex:none;width:128px;height:72px}
-.lab-go{display:flex;align-items:center;min-height:44px;margin:4px 0 -10px;font-size:13px;font-weight:600;color:#2E4A8C}
+.lab-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.lab-reset{flex:none;min-height:36px;padding:0 12px;border:1.5px solid #12224A;border-radius:18px;background:#fff;color:#12224A;font-size:12px;font-weight:700;cursor:pointer}.lab-reset:disabled{visibility:hidden}
+.pt-card>b{font-size:16px}.pt-card>p{margin:6px 0 0;word-break:keep-all}#pt-throw{scroll-margin-top:62px}
 @media (max-height:699px){.lab-view{position:static}}
 /* [HOME-02] 홈 맨 위 야구장 배경 + 전광판 (js/board.js). 먼저 PC 크기, 그 아래 body:not(.pc)는 휴대폰에서 바뀌는 것만 */
 #view .pch-scene{position:relative;height:620px;overflow:hidden;background:#E8EDF3}

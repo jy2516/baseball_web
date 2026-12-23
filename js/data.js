@@ -53,7 +53,7 @@ const PARK_CHANGE = [
    f:'잠실에 돔구장을 짓는 2027~2031년에 쓰는 대체 구장. 올림픽주경기장을 고쳐 만들었다. 거리는 공사 중에 공개된 계획 값이다.', src:{n:'머니투데이 (2026.10)', url:'https://www.mt.co.kr/estate/2026/10/17/2026101613074765068'}},
 ];
 
-/* 구종 실험실(js/lab.js)의 구종별 출발 값: MLB 2026 시즌 오른손 투수 평균. Baseball Savant의 Pitch Movement·Spin Direction 표를 투구 수로 가중 평균함 (2026-12-24 확인)
+/* 직접 던져 보기(js/lab.js)의 구종별 출발 값: MLB 2026 시즌 오른손 투수 평균. Baseball Savant의 Pitch Movement·Spin Direction 표를 투구 수로 가중 평균함 (2026-12-24 확인)
    mph 구속, rpm 회전수, act 휘는 데 쓰이는 회전(active spin, %), dir 공이 휜 방향(도, 0 = 위, 90 = 1루 쪽), hb 옆 움직임·fall 중력까지 더한 낙하(인치) */
 const PITCH_AVG={base:'MLB 2026 시즌 오른손 투수 평균',types:[
   {id:'fastball', name:'직구',      mph:95.3, rpm:2332, act:91, dir:-28, hb:7.83,  fall:14.58},
