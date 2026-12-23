@@ -53,6 +53,18 @@ const PARK_CHANGE = [
    f:'잠실에 돔구장을 짓는 2027~2031년에 쓰는 대체 구장. 올림픽주경기장을 고쳐 만들었다. 거리는 공사 중에 공개된 계획 값이다.', src:{n:'머니투데이 (2026.10)', url:'https://www.mt.co.kr/estate/2026/10/17/2026101613074765068'}},
 ];
 
+/* 구종 실험실(js/lab.js)의 구종별 출발 값: MLB 2026 시즌 오른손 투수 평균. Baseball Savant의 Pitch Movement·Spin Direction 표를 투구 수로 가중 평균함 (2026-12-24 확인)
+   mph 구속, rpm 회전수, act 휘는 데 쓰이는 회전(active spin, %), dir 공이 휜 방향(도, 0 = 위, 90 = 1루 쪽), hb 옆 움직임·fall 중력까지 더한 낙하(인치) */
+const PITCH_AVG={base:'MLB 2026 시즌 오른손 투수 평균',types:[
+  {id:'fastball', name:'직구',      mph:95.3, rpm:2332, act:91, dir:-28, hb:7.83,  fall:14.58},
+  {id:'twoseam',  name:'투심',      mph:94.5, rpm:2214, act:85, dir:-68, hb:15.06, fall:23.17},
+  {id:'cutter',   name:'커터',      mph:90.4, rpm:2413, act:48, dir:22,  hb:2.55,  fall:25.35},
+  {id:'slider',   name:'슬라이더',   mph:87.0, rpm:2447, act:32, dir:88,  hb:3.79,  fall:34.8},
+  {id:'sweeper',  name:'스위퍼',    mph:83.6, rpm:2625, act:50, dir:92,  hb:13.49, fall:38.35},
+  {id:'curve',    name:'커브',      mph:81.2, rpm:2612, act:72, dir:144, hb:9.03,  fall:52.27},
+  {id:'changeup', name:'체인지업',   mph:86.8, rpm:1793, act:87, dir:-81, hb:14.19, fall:32.71},
+  {id:'fork',     name:'스플리터',   mph:86.9, rpm:1420, act:82, dir:-82, hb:11.21, fall:33.43}]};
+
 /* 플레이북 */
 const PLAYBOOK = {
   pitch: {title:'구종 분석', items:[

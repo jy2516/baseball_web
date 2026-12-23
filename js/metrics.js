@@ -3,6 +3,8 @@
  *   team(구단 지표)은 분석 글이 씀 (js/analysis.js의 window.LUCK)
  *   park·team은 KBO 공식 정규시즌 경기 결과로 큐런이 직접 계산한 값 (KBO 공식 발표 값 아님)
  *   pay(연봉·계약 지표)는 분석 글 '308억은 누구의 이야기일까'가 씀. 자료 출처는 글 맨 아래에 적음. 값은 저장하지 않고 식만 둠
+ *   pitch(공의 길)는 플레이북 '구종 실험실'(js/lab.js)이 씀. const는 kg·m·초 단위. 회전 힘 계수는 Alan Nathan의 Hawkeye Spin Analysis Part I,
+ *   저항 계수는 Kagan·Nathan의 Statcast and the Baseball Trajectory Calculator에 나온 두 값(1500rpm 0.316, 1860rpm 0.326)을 이은 직선
  * 순위의 승·패·무·승률(data/standings.json)은 KBO 공식 값 그대로라 여기에 없음.
  * scripts/check_site.py가 이 파일의 범위(range)로 저장된 값을 검사함. 아래 { } 안은 JSON 형식으로만 쓰기
  */
@@ -14,6 +16,14 @@ window.METRICS =
  "team": {
   "xw":     {"name": "계산 승수", "src": "calc", "formula": "득점^1.83 ÷ (득점^1.83 + 실점^1.83) × (승 + 패)", "digits": 1, "years": "recent3", "range": [20, 120]},
   "xwdiff": {"name": "계산과의 차이", "src": "calc", "formula": "실제 승수 − 계산 승수", "digits": 1, "years": "recent3", "range": [-20, 20]}
+ },
+ "pitch": {
+  "path":  {"name": "공의 길", "src": "calc", "formula": "중력, 공기 저항, 회전이 만드는 힘 세 가지로 0.002초마다 공의 위치를 계산함"},
+  "force": {"name": "회전이 만드는 힘", "src": "calc", "formula": "½ × 공기 밀도 × 공의 단면적 × 속력² × 0.336 × (1 − e^(−6.041 × 공 반지름 × 각속도 ÷ 속력)) × 휘는 데 쓰이는 회전 비율"},
+  "side":  {"name": "옆으로 휜 거리", "src": "calc", "formula": "같은 방향으로 던진 회전 없는 공과 홈플레이트에서 옆으로 벌어진 거리"},
+  "lift":  {"name": "회전으로 덜 떨어진 거리", "src": "calc", "formula": "같은 방향으로 던진 회전 없는 공과 홈플레이트에서 위아래로 벌어진 거리"},
+  "drop":  {"name": "모두 떨어진 거리", "src": "calc", "formula": "공을 놓은 방향 그대로 곧게 갔을 때와 홈플레이트에서 위아래로 벌어진 거리"},
+  "const": {"mass": 0.1451, "radius": 0.0366, "air": 1.2, "g": 9.8, "lift": 0.336, "liftRate": 6.041, "drag": 0.316, "dragPerRpm": 0.0000278}
  },
  "pay": {
   "total": {"name": "연봉 총액", "src": "calc", "formula": "KBO가 발표한 평균 연봉 × 인원 (2015년은 KBO가 발표한 총액 그대로)"},

@@ -18,7 +18,8 @@
     dress('pcx-pb pcx-2',el('pcx-col',field,zone),el('pcx-col',an,terms,...rest2,feed));
     pbZoneDraw();
   };
-  for(const s of [...Object.keys(PLAYBOOK),'at','analysis']) PC_PAGES['playbook/'+s]=item=>{
+  for(const s of [...Object.keys(PLAYBOOK),'at','analysis','lab']) PC_PAGES['playbook/'+s]=item=>{
+    if(s==='lab'){if(!Lab.has(item))return false;playbook(s,item);return dress('pcx-lab')} // [LAB-01] 배치는 css/pc.css
     playbook(s,item);
     if(!location.hash.startsWith('#/playbook/'+s)) return; // 없는 항목이라 다른 주소로 옮겨 가는 중
     if(s==='analysis') return dress(item?'pcx-read':'pcx-cards');
