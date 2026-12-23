@@ -80,11 +80,7 @@
 
     // 픽셀 그림: # 칸만 칠함
     const MAN=['..###..','..###..','...#...','.#####.','#..#..#','...#...','..#.#..','.#...#.','#.....#'], WIND=['#.###..','#.###..','.#.#...','..####.','...#..#','...#...','..#.#..','.#...#.','#.....#'];
-    // 심판: H 모자, M 마스크, N 옷, S 살, G 바지
-    const UMP=['..HHHHH....','..HHHHHH...','..MSMSM....','..SMSMS....','..MMMMM....','.NNNNNNN...','NNNNNNNNN..','NN.NNN.NN..','SS.NNN.SS..','...GGG.....','..GG.GG....','..GG.GG....'];
-    const UMP_K=['..HHHHH....','..HHHHHH...','..MSMSM....','..SMSMS....','..MMMMM....','.NNNNNNNNSS','NNNNNNNNNSS','NN.NNN.....','SS.NNN.....','...GGG.....','..GG.GG....','..GG.GG....'];
-    const COL={H:'#0c1733',M:'#8b93a7',N:'#1f3468',S:'#f0c39a',G:'#9aa0ad','#':'#f4f4f4'};
-    const pix=(rows,x,y,u)=>rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(COL[r[i]]){ctx.fillStyle=COL[r[i]];ctx.fillRect(Math.round(x)+i*u,Math.round(y)+j*u,u,u)}});
+    const pix=(rows,x,y,u)=>rows.forEach((r,j)=>{ctx.fillStyle='#f4f4f4';for(let i=0;i<r.length;i++)if(r[i]==='#'){ctx.fillRect(Math.round(x)+i*u,Math.round(y)+j*u,u,u)}});
     function box(){const z=zone(),[x0,y0]=px(-z.hw,z.top),[x1,y1]=px(z.hw,z.bot);ctx.fillStyle='rgba(255,255,255,.1)';ctx.fillRect(x0,y0,x1-x0,y1-y0);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x0,y0,x1-x0,y1-y0)}
 
     function draw(now){
@@ -100,9 +96,7 @@
       const pl=[[-21.59,43],[21.59,43],[21.59,21.6],[0,0],[-21.59,21.6]].map(([x,z])=>px(x,0,z));
       ctx.fillStyle='#fff';ctx.beginPath();pl.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
 
-      const big=S.mode==='show'&&S.call===1; // 스트라이크를 부르면 팔을 뻗음
       batter();
-      if(S.mode!=='idle'){const u=Wd<330?3:4;pix(big?UMP_K:UMP,Wd-8-11*u,H-10-12*u,u)}
       if(S.mode==='idle'||winding||S.mode==='show')box();
       if(S.mode==='pitch'&&!winding){ // 날아오는 공: 손끝(왼쪽 위)에서 목표까지, 휘는 만큼 옆으로·아래로
         const p=S.p,t=Math.min(1,(now-S.at)/p.ms),b=t*t-t,[x,y]=px(-45+(p.x+45)*t+p.bx*b,175+(p.y-175)*t+p.by*b,1660*(1-t));
