@@ -17,7 +17,7 @@ const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[]}}
 /* [COMMON] 누르는 느낌: 관심 구단으로 고르면 누른 자리에서 구단 색이 퍼짐 (끌 때는 효과 없음).
    누르면 화면을 다시 그리므로, 누른 자리를 적어 뒀다가 새로 그려진 같은 data-ink 칸에 효과를 붙여요. 모양은 css .ink */
 { let tap=null;
-  const inkOn=e=>e.matches('.on,.fb-row');
+  const inkOn=e=>e.matches('.on');
   document.addEventListener('click',e=>{const b=e.target.closest?.('button[data-ink]');
     tap=b&&!inkOn(b)?{key:b.dataset.ink,x:e.clientX,y:e.clientY,kb:!e.detail}:null},true);
   document.addEventListener('click',()=>{if(!tap) return;
@@ -91,33 +91,18 @@ function upHash(){ // 한 단계 위 화면
 $back.onclick=()=>navD>0?history.back():location.replace(upHash());
 
 /* ---------- 홈 ---------- */
-/* [UX-01] 첫 화면 설정 카드: 구단 엠블럼을 바로 깔아 두고, 누르면 페이지 이동 없이 그 자리에서 관심 보드로 바뀜. 순서는 ABC → 가나다 */
-function obPick(){
-  const ko=t=>/^[가-힣]/.test(t.name)?1:0;
-  const ts=TEAMS.filter(t=>EMBLEM[t.code]).sort((a,b)=>ko(a)-ko(b)||a.name.localeCompare(b.name,'ko'));
-  return `<div class="onboard ob2"><b>내 구단 고르기</b>
-    <div class="ob-g">${ts.map(t=>`<button type="button" data-ink="t:${t.code}" onclick="obSet('${t.code}')"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><i>${t.name}</i></button>`).join('')}</div></div>`;
-}
-function obSet(code){const f=fav.get();if(!f.teams.includes(code))f.teams.push(code);fav.set(f);home();scrollTo(0,0)}
 function home(){ // [HOME-01]
-  // [HOME-02] 관심 보드: 구단별 한 칸. 위는 구단(누르면 전체 일정), 아래는 비시즌 소식이나 다음 경기
-  const mine=fav.get().teams.filter(team);
-  const favHtml=mine.map(c=>`<div class="fb-row tc solo" data-ink="t:${c}" style="--tc:${team(c).color}">
-      <a class="fb-team" href="#/games/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b></a>
-      ${favSlotHtml(c)}
-    </div>`).join('');
   page('Qrun 홈',`
     ${pcQrHtml()}${a2hsHtml()}
-    ${mine.length?`<h2 id="sec-fav">내 관심 구단 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`:obPick()}
+    <div class="pch-scene"></div> <!-- [HOME-02] js/board.js -->
     <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
     <div class="news-sl">${newsCards()}</div>
-    <h2 id="sec-lab">플레이북에서 놀기</h2>${Lab.card()}
     ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
     ${standingsHtml()}
     <h2 id="sec-links">야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
-  newsSlider();
+  Board.mount(document.querySelector('.pch-scene'));newsSlider();
 }
 /* [HOME-12] KBO 최종 순위: 끝난 시즌의 공식 최종 순위 한 표 (data/standings.json, 자동으로 바뀌지 않음).
    KBO 최종 순위는 포스트시즌 결과를 반영해서(한국시리즈 우승팀 1위, 준우승팀 2위) 승률 순과 다를 수 있음 → 다시 정렬하지 않음 */
@@ -196,7 +181,7 @@ function faMarketHtml(){
   </div>`;
 }
 
-/* [HOME-09] 관심 구단 카드 아래 칸: 비시즌엔 개막 D-day·스프링캠프·스토브리그, 개막일부터는 오늘(다음) 경기.
+/* [HOME-09] 전광판(js/board.js)이 꺼내 쓰는 구단별 값: 비시즌엔 개막 D-day·스프링캠프·스토브리그, 개막일부터는 오늘(다음) 경기.
    data/offseason.json은 직접 적는 파일(캠프·보상선수·트레이드·입대·전역). FA 이적·잔류는 fa_market.json에서 가져옴.
    개막일·개막전 상대·구장은 schedule.json(KBO 발표 일정)에서 계산 */
 let OFFSEASON=null;
@@ -204,9 +189,6 @@ const regOpening=y=>Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.star
 const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const mdDot=d=>d.slice(5).split('-').map(Number).join('.');
 const FO_TABS=[['in','들어옴'],['out','나감'],['st','잔류·미계약']];
-function foTab(b,g){const box=b.closest('.fb-off');
-  box.querySelectorAll('.fo-tabs button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-  box.querySelectorAll('.fo-r').forEach(r=>r.hidden=r.dataset.g!==g);}
 function favSlotHtml(c){
   const g=REAL?.schedule?.games;if(!g)return'';
   const today=kstToday(),days=Object.keys(g).sort(),O=OFFSEASON;
@@ -259,7 +241,7 @@ function favSlotHtml(c){
   const tab=FO_TABS.map(x=>x[0]).find(g=>rows.some(r=>grp(r)===g))||'in';
   return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
     ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(stoveAsOf(O,M)||today)} 기준</span></div>
-    <div class="fo-tabs" role="tablist">${FO_TABS.map(([g,l])=>{const n=rows.filter(r=>grp(r)===g).length;return`<button type="button" role="tab" class="${g===tab?'on':''}" aria-selected="${g===tab}"${n?'':' disabled'} onclick="foTab(this,'${g}')">${l}<b>${n}</b></button>`}).join('')}</div>
+    <div class="fo-tabs" role="tablist">${FO_TABS.map(([g,l])=>{const n=rows.filter(r=>grp(r)===g).length;return`<button type="button" role="tab" class="${g===tab?'on':''}" aria-selected="${g===tab}"${n?'':' disabled'}>${l}<b>${n}</b></button>`}).join('')}</div>
     <div class="fo-list">${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span><span class="tx"><b>${esc(r.p.full||fullName(r.p.id,r.p.name))}</b><small>${r.sub}</small></span>`;
       const at=` data-g="${grp(r)}"${grp(r)===tab?'':' hidden'}`;
       return`<div class="fo-r"${at}>${inner}</div>`}).join('')}</div>`:''}
