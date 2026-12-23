@@ -1,7 +1,7 @@
 /* [PLAY-05] 숫자야구: 서로 다른 숫자 3개(1~9)를 9회 안에 맞히는 게임. 게임 탭의 #g-num 안에 카드 한 장
- * - 한 번 던질 때마다 전광판 한 회가 채워짐. S = 숫자와 자리 모두 맞음, B = 숫자만 맞음, 둘 다 0이면 아웃
+ * - '이닝교체'를 누를 때마다 전광판 한 회가 채워짐. S = 숫자와 자리 모두 맞음, B = 숫자만 맞음, 둘 다 0이면 아웃
  * - 끝나면 바로 새 숫자로 계속할 수 있음 (무작위, 직전 정답은 빼고 뽑음)
- * - 하던 판은 다른 탭에 다녀와도 그대로, 새로고침하면 새 판. 최고 기록(가장 빨리 잡은 회)만 이 브라우저에 저장('nb-best') */
+ * - 하던 판은 다른 탭에 다녀와도 그대로, 새로고침하면 새 판. 최고 기록(가장 빨리 맞힌 회)만 이 브라우저에 저장('nb-best') */
 (function(){
   const INN=9;
   // 픽셀 숫자(5×7칸): 줄마다 왼쪽부터 켜진 칸. 글꼴을 따로 받지 않고 직접 그림
@@ -35,12 +35,12 @@
         ${[0,1,2].map(k=>`<tr><th></th>${cols.map(i=>`<td class="${col(i)}${log[i]?.s===3?' won':''}">${digit(i,k)}</td>`).join('')}</tr>`).join('')}
         <tr class="s"><th scope="row">${px('S')}</th>${cols.map(i=>cell(i,'s')).join('')}</tr><tr class="b"><th scope="row">${px('B')}</th>${cols.map(i=>cell(i,'b')).join('')}</tr></tbody>`;
       const last=log.at(-1),n=log.length;
-      msg.textContent=!last?'숫자 3개 고르기':last.s===3?`${n}회에 삼진! 정답 ${answer}`:over?`경기 끝 · 정답 ${answer}`:
+      msg.textContent=!last?'숫자 3개 고르기':last.s===3?`${n}회에 정답! ${answer}`:over?`경기 끝 · 정답 ${answer}`:
         `${n}회 · `+(last.s||last.b?[last.s&&`${last.s}스트라이크`,last.b&&`${last.b}볼`].filter(Boolean).join(' '):'아웃! 셋 다 없는 숫자');
       const out=log.filter(l=>!l.s&&!l.b).map(l=>l.n).join(''); // 아웃으로 없는 게 확실해진 숫자
       at.querySelectorAll('[data-d]').forEach(b=>{b.setAttribute('aria-pressed',cur.includes(b.dataset.d));b.classList.toggle('no',out.includes(b.dataset.d)&&!cur.includes(b.dataset.d))});
-      go.textContent=over?'새 숫자로 다시 하기':'던지기';go.setAttribute('aria-disabled',!over&&cur.length<3);
-      $('.nb-best').textContent=best.get()?`최고 기록 ${best.get()}회 삼진`:`${INN}회 안에 맞히면 삼진`;
+      go.textContent=over?'새 숫자로 다시 하기':'이닝교체';go.setAttribute('aria-disabled',!over&&cur.length<3);
+      $('.nb-best').textContent=best.get()?`최고 기록 ${best.get()}회`:`${INN}회 안에 맞히기`;
     }
     function put(d){if(over)return;cur=cur.includes(d)?cur.replace(d,''):cur.length<3?cur+d:cur;draw()} // 고른 숫자를 다시 누르면 빠짐
     function del(){if(!over){cur=cur.slice(0,-1);draw()}}
