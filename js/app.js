@@ -565,6 +565,26 @@ function pbZone(){
     <p id="pbz-t" class="pbz-t"></p>
     <p class="muted pbz-src">${ABS_ZONE.base} · 위 키의 ${(ABS_ZONE.top*100).toFixed(2)}%, 아래 ${(ABS_ZONE.bot*100).toFixed(2)}% · 좌우 ${ABS_ZONE.w}cm</p></div>`;
 }
+/* 타자 픽토그램: 관절을 실제 3차원 위치(cm)로 잡고 존과 같은 시점(pr)으로 투영 → 몸·팔·배트의 앞뒤가 맞음. 플레이북 스트라이크존과 게임 '스트라이크? 볼?'(js/umpire.js)이 같이 씀
+   우타자: 홈플레이트 왼쪽 타석에서 플레이트(오른쪽)를 보고 섬. 오른쪽 어깨·뒷발이 포수 쪽(보는 사람 쪽), 왼발이 투수 쪽
+   돌려주는 값: 뒤에서 앞 순서로 그릴 조각. w가 있으면 그 굵기의 선, 없으면 채운 모양 */
+function batterParts(h,pr){
+  const f=n=>n.toFixed(1), sc=h/175, J=(x,yy,z)=>pr(-80+x*sc, yy*h, 20+z*sc).map(f).join(' ');  // x: 플레이트 쪽 +, yy: 키 비율, z: 투수 쪽 +
+  const seg=(w,...q)=>({w:w*sc,d:'M'+q.map(v=>J(...v)).join(' L')});
+  const [cx,cy]=pr(-80+7*sc,.885*h,20-1*sc), r=10.5*sc, R=r*1.08, yb=cy-r*.25;
+  return[
+    // 팔: 먼 쪽(왼)팔은 가슴 앞을 지나 팔꿈치가 플레이트 쪽으로, 가까운 쪽(오른)팔은 팔꿈치를 포수 쪽 뒤로 듦. 두 손은 오른쪽 어깨 위에서 배트를 잡음
+    seg(14,[-2,.47,9],[10,.265,22],[2,.035,27]),
+    seg(8.5,[5,.735,12],[20,.645,-2],[-3,.81,-20]),
+    seg(26,[-4,.48,1],[4,.735,0]),
+    {d:`M${f(cx-r)} ${f(cy)} A${f(r)} ${f(r)} 0 1 0 ${f(cx+r)} ${f(cy)} A${f(r)} ${f(r)} 0 1 0 ${f(cx-r)} ${f(cy)} Z`},
+    // 타자 헬멧: 머리를 덮는 둥근 윗부분 + 투수 쪽 챙, 경계는 흰 선
+    {d:`M${f(cx-R)} ${f(yb)} A${f(R)} ${f(R)} 0 0 1 ${f(cx+R)} ${f(yb)} L${f(cx+R+r*.75)} ${f(yb+r*.05)} Q${f(cx+R+r*.85)} ${f(yb+r*.32)} ${f(cx+R)} ${f(yb+r*.3)} L${f(cx-R)} ${f(yb+r*.3)} Z`},
+    {k:'pbz-helm-line',w:1.2,d:`M${f(cx-R)} ${f(yb+r*.32)} L${f(cx+R+r*.6)} ${f(yb+r*.32)}`},
+    seg(14,[-4,.47,-6],[8,.265,-20],[-2,.035,-26]),
+    seg(8.5,[2,.735,-12],[-8,.77,-40],[-3,.81,-20]),
+    {k:'pbz-bat',...seg(4,[-3,.81,-20],[-15,1.19,-42])}];
+}
 function pbZoneDraw(){
   const inp=document.getElementById('pbz-h');if(!inp)return;
   // 포수 뒤 왼쪽 위에서 비스듬히 본 입체 그림(우타자 기준). 1cm = 1칸, 투수 쪽(깊이)은 오른쪽 위로 비스듬히
@@ -575,24 +595,7 @@ function pbZoneDraw(){
   const plane=(Zd,cls)=>`<path class="${cls}" d="M${pt(-hw,bot,Zd)} L${pt(hw,bot,Zd)} L${pt(hw,top,Zd)} L${pt(-hw,top,Zd)} Z"/>`;
   const edge=(X,Y)=>`M${pt(X,Y,43.18)} L${pt(X,Y,0)}`;
   const plate=`<path class="pbz-plate3" d="M${pt(-21.59,0,43.18)} L${pt(21.59,0,43.18)} L${pt(21.59,0,21.59)} L${pt(0,0,0)} L${pt(-21.59,0,21.59)} Z"/>`;
-  // 타자 픽토그램: 관절을 실제 3차원 위치(cm)로 잡고 존과 같은 시점으로 투영 → 몸·팔·배트의 앞뒤가 맞음
-  // 우타자: 홈플레이트 왼쪽 타석에서 플레이트(오른쪽)를 보고 섬. 오른쪽 어깨·뒷발이 포수 쪽(보는 사람 쪽), 왼발이 투수 쪽
-  const sc=h/175, J=(x,yy,z)=>pt(-80+x*sc, yy*h, 20+z*sc);  // x: 플레이트 쪽 +, yy: 키 비율, z: 투수 쪽 +
-  const seg=(w,...q)=>`<path class="pbz-limb" style="stroke-width:${(w*sc).toFixed(1)}" d="M${q.map(v=>J(...v)).join(' L')}"/>`;
-  const hd=pr(-80+7*sc,.885*h,20-1*sc);
-  // 팔: 먼 쪽(왼)팔은 가슴 앞을 지나 팔꿈치가 플레이트 쪽으로, 가까운 쪽(오른)팔은 팔꿈치를 포수 쪽 뒤로 듦. 두 손은 오른쪽 어깨 위에서 배트를 잡음
-  const man=`<g class="pbz-man">
-    ${seg(14,[-2,.47,9],[10,.265,22],[2,.035,27])}
-    ${seg(8.5,[5,.735,12],[20,.645,-2],[-3,.81,-20])}
-    ${seg(26,[-4,.48,1],[4,.735,0])}
-    <circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="${(10.5*sc).toFixed(1)}"/>
-    ${(()=>{const r=10.5*sc,cx=hd[0],cy=hd[1],R=r*1.08,yb=cy-r*.25; // 타자 헬멧: 머리를 덮는 둥근 윗부분 + 투수 쪽 챙, 경계는 흰 선
-      return `<path d="M${(cx-R).toFixed(1)} ${yb.toFixed(1)} A${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${(cx+R).toFixed(1)} ${yb.toFixed(1)} L${(cx+R+r*.75).toFixed(1)} ${(yb+r*.05).toFixed(1)} Q${(cx+R+r*.85).toFixed(1)} ${(yb+r*.32).toFixed(1)} ${(cx+R).toFixed(1)} ${(yb+r*.3).toFixed(1)} L${(cx-R).toFixed(1)} ${(yb+r*.3).toFixed(1)} Z"/>
-      <path class="pbz-helm-line" d="M${(cx-R).toFixed(1)} ${(yb+r*.32).toFixed(1)} L${(cx+R+r*.6).toFixed(1)} ${(yb+r*.32).toFixed(1)}"/>`})()}
-    ${seg(14,[-4,.47,-6],[8,.265,-20],[-2,.035,-26])}
-    ${seg(8.5,[2,.735,-12],[-8,.77,-40],[-3,.81,-20])}
-    <path class="pbz-bat" style="stroke-width:${(4*sc).toFixed(1)}" d="M${J(-3,.81,-20)} L${J(-15,1.19,-42)}"/>
-  </g>`;
+  const man=`<g class="pbz-man">${batterParts(h,pr).map(p=>p.w?`<path class="${p.k||'pbz-limb'}" style="stroke-width:${p.w.toFixed(1)}" d="${p.d}"/>`:`<path d="${p.d}"/>`).join('')}</g>`;
   // 비교용 물건: 실제 크기의 보통 의자(좌판 높이 약 45cm, 등받이 위 약 85cm), 홈플레이트 오른쪽
   const cp=(X,Y,Zd)=>pt(X,Y,Zd), c0=50;
   const chair=`<g class="pbz-obj">
@@ -665,8 +668,9 @@ function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=
   el.textContent=t;el.classList.add('on');clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 
 /* ---------- 게임 ---------- */
-// [PLAY-01] 게임 탭. 게임은 js/minigame.js가 #play 안에 그림 (경기 일정은 games)
-function play(){page('게임','<div id="play"></div>',{tab:'play'});window.mountMinigame?.()}
+// [PLAY-01] 게임 탭. 칸마다 게임 하나: js/minigame.js(타이밍 타격), js/umpire.js(스트라이크? 볼?), js/numball.js(숫자야구). 경기 일정은 games
+function play(){page('게임','<div id="play"><section id="g-bat"></section><section id="g-ump"></section><section id="g-num"></section></div>',{tab:'play'});
+  window.mountMinigame?.();window.mountUmpire?.();window.mountNumball?.()}
 
 /* ---------- 더보기 ---------- */
 // [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.

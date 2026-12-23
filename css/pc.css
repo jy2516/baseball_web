@@ -213,7 +213,9 @@ body.pc .pcx-cards .an-list{display:grid;grid-template-columns:repeat(2,minmax(0
 body.pc .pcx-read>*{max-width:760px;margin-left:auto;margin-right:auto}
 body.pc .pcx-more .site-foot{margin-top:44px}
 body.pc .pcx-more .fb-btn{max-width:360px;margin-left:auto;margin-right:auto}
-body.pc .pcx-play>*{max-width:760px;margin:0 auto 36px}
+body.pc .pcx-play>*{max-width:860px;margin:0 auto 36px}
+body.pc #play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start}
+body.pc #play section{margin:0}body.pc #g-bat{grid-column:1/-1}
 body.pc .pcx-home .tp-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 body.pc .pcx-fav .fav-act{max-width:480px}
 body.pc .pcx-fav .chips+h2{margin-top:30px}
