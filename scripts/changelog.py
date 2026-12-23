@@ -1,4 +1,4 @@
-"""PR이 머지되면 CHANGELOG.md에 한 줄을 붙여요. (.github/workflows/changelog.yml 에서 실행)
+"""PR이 머지되면 CHANGELOG.md(업데이트 기록)에 한 줄을 붙여요. (.github/workflows/changelog.yml 에서 실행)
 
 - 날짜(한국 시간) 제목 아래에 "- **PR 번호** · PR 제목"
 - 되돌린 PR(제목이 Revert "…")은 "↩ 되돌림:"을 붙여서, 언제 넣고 언제 뺐는지 남겨요
@@ -15,7 +15,7 @@ title = os.environ["PR_TITLE"].strip()
 merged = datetime.fromisoformat(os.environ["PR_MERGED_AT"].replace("Z", "+00:00"))
 day = merged.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
 
-text = path.read_text(encoding="utf-8") if path.exists() else "# 개발 기록\n"
+text = path.read_text(encoding="utf-8") if path.exists() else "# 업데이트 기록\n"
 if f"**PR {num}**" in text:
     print(f"PR {num}은 이미 적혀 있어요")
     raise SystemExit(0)
