@@ -98,7 +98,7 @@
     document.body.classList.add('pc');
     const board=mk('pch-board'), sc=mk('pch-scene');
     sc.innerHTML=scene();sc.append(board);
-    $view.replaceChildren(sc,mk('pch-wrap',S['sec-news'],            // PC 배치로 옮겨 담음
+    $view.replaceChildren(sc,mk('pch-wrap',S['sec-news'],S['sec-lab'],            // PC 배치로 옮겨 담음
       mk('pch-cols'+(S['sec-fa']?'':' two'),mk('pch-col',S['sec-standings']),S['sec-fa']&&mk('pch-col',S['sec-fa']),mk('pch-col',S['sec-links']))));
     board.addEventListener('click',onClick);draw(board);
   };

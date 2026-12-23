@@ -204,7 +204,7 @@ body.pc .pcx-pb .pbf-tag{transform:scale(.62);transform-box:fill-box;transform-o
 body.pc .pcx-pb .pbf-ring{stroke-width:1.2}
 body.pc .pcx-pb .pbz-gt,body.pc .pcx-pb .pbz-tag3{font-size:7.6px}
 body.pc .pcx-cols{columns:3;column-gap:20px}
-body.pc .pcx-cols>.pb-intro,body.pc .pcx-cols>.pb-legend,body.pc .pcx-cols>h2{column-span:all}
+body.pc .pcx-cols>.pb-intro,body.pc .pcx-cols>.pb-legend,body.pc .pcx-cols>.lab-card,body.pc .pcx-cols>h2{column-span:all}
 body.pc .pcx-cols>.card{break-inside:avoid;margin:0 0 16px}
 body.pc .pcx-park{columns:2;column-gap:32px}
 body.pc .pcx-park>.pcx-s:first-child{column-span:all;margin-bottom:20px}
@@ -216,6 +216,15 @@ body.pc .pcx-more .fb-btn{max-width:360px;margin-left:auto;margin-right:auto}
 body.pc .pcx-play>*{max-width:860px;margin:0 auto 36px}
 body.pc #play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start}
 body.pc #play section{margin:0}body.pc #g-bat{grid-column:1/-1}
+/* [LAB-01] 구종 실험실: 왼쪽은 던지는 화면과 기록, 오른쪽은 공 만지기와 미션 */
+body.pc .pcx-lab .lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:16px 24px;align-items:start;max-width:1120px;margin:0 auto}
+body.pc .lab-types{grid-column:1/-1;margin:0;padding:0;flex-wrap:wrap}
+body.pc .lab-view{position:static;grid-column:1;grid-row:2/4;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}body.pc .lab-front{height:440px}body.pc .lab-side{height:110px}
+body.pc .lab-ctl{grid-column:2;grid-row:2;margin:0}body.pc .lab-res{grid-column:1;grid-row:4;margin:0}body.pc .lab-res dl{grid-template-columns:repeat(4,auto)}
+body.pc .lab-ms{grid-column:2;grid-row:3/5;margin:0}body.pc .lab-how{grid-column:1/-1;margin:0}
+body.pc .lab-res dt{font-size:13px}body.pc .lab-res dd{font-size:18px}
+body.pc .pcx-play>.lab-card{margin-bottom:36px}body.pc .pcx-play>h2{margin-bottom:10px}
+body.pc .pch-wrap>#sec-lab{margin-top:22px}body.pc .pch-wrap>.lab-card{margin-bottom:26px}
 body.pc .pcx-home .tp-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 body.pc .pcx-fav .fav-act{max-width:480px}
 body.pc .pcx-fav .chips+h2{margin-top:30px}

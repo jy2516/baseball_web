@@ -82,6 +82,7 @@ function navTrack(){
 }
 function upHash(){ // 한 단계 위 화면
   const [, a, b, c]=(location.hash||'#/home').split('/');
+  if(a==='playbook'&&b==='lab') return '#/playbook/pitch';
   if(a==='playbook') return b&&c&&b!=='at'?'#/playbook/'+b:'#/playbook';
   if(a==='games') return '#/games';
   if(a==='more') return '#/more';
@@ -110,6 +111,7 @@ function home(){ // [HOME-01]
     ${mine.length?`<h2 id="sec-fav">내 관심 구단 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`:obPick()}
     <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
     <div class="news-sl">${newsCards()}</div>
+    <h2 id="sec-lab">플레이북에서 놀기</h2>${Lab.card()}
     ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
     ${standingsHtml()}
     <h2 id="sec-links">야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->
@@ -397,7 +399,8 @@ const paSide=(u,y)=>[16+u*128,y+(1-u)*PA_SIDE_DROP]; // 옆 그림: 왼쪽 마�
 // 실밥: 테니스공 곡선(구면 위 8자), 회전축 둘레로 돌려 앞면만 그림
 const PA_SEAM=Array.from({length:96},(_,i)=>{const t=i/96*2*Math.PI,a=.7,b=.3;return [a*Math.cos(t)+b*Math.cos(3*t),a*Math.sin(t)-b*Math.sin(3*t),2*Math.sqrt(a*b)*Math.sin(2*t)]});
 function paSeam(m,ang,R,side){
-  const d=Math.hypot(...m.d)||1, w=[-m.d[1]/d*(1-m.g),m.d[0]/d*(1-m.g),m.g], n=Math.hypot(...w)||1, k=w.map(x=>x/n);
+  // m.spin3: 구종 실험실이 회전축 세 방향을 그대로 넘길 때 (js/lab.js)
+  const d=Math.hypot(...m.d)||1, w=m.spin3!=null?[-m.d[1],m.d[0],m.spin3]:[-m.d[1]/d*(1-m.g),m.d[0]/d*(1-m.g),m.g], n=Math.hypot(...w)||1, k=w.map(x=>x/n);
   const C=Math.cos(ang),S=Math.sin(ang);
   const rot=p0=>{const p=[p0[0]*.8-p0[2]*.6,p0[1],p0[0]*.6+p0[2]*.8]; // 보기 좋게 살짝 비튼 기본 자세
     const kp=k[0]*p[0]+k[1]*p[1]+k[2]*p[2],x=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];
@@ -636,6 +639,7 @@ function anPage(id){
 function playbook(sec,item){
   if(sec==='at') return pbSpotPage(item);
   if(sec==='analysis') return anPage(item);
+  if(sec==='lab'){page('구종 실험실',Lab.html(),{tab:'playbook',back:true});return Lab.mount(item)} // [LAB-01] js/lab.js
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title}))).sort((a,b)=>(a.rank??99)-(b.rank??99)); // [PB-05] rank: 사이트를 만들 때 참고한 중요도 순 (1이 맨 위 큰 글)
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
@@ -648,7 +652,7 @@ function playbook(sec,item){
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p></div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
+  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?Lab.card()+`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p>${sec==='pitch'?`<a class="lab-go" href="#/playbook/lab/${i.id}">실험실에서 직접 던져 보기 ›</a>`:''}</div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
     '',{tab:'playbook',back:true});
   if(sec==='pitch') pitchAnimStart();
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
@@ -669,7 +673,7 @@ function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=
 
 /* ---------- 게임 ---------- */
 // [PLAY-01] 게임 탭. 칸마다 게임 하나: js/minigame.js(타이밍 타격), js/umpire.js(스트라이크? 볼?), js/numball.js(숫자야구). 경기 일정은 games
-function play(){page('게임','<div id="play"><section id="g-bat"></section><section id="g-ump"></section><section id="g-num"></section></div>',{tab:'play'});
+function play(){page('게임','<div id="play"><section id="g-bat"></section><section id="g-ump"></section><section id="g-num"></section></div><h2>플레이북에서 놀기</h2>'+Lab.card(),{tab:'play'});
   window.mountMinigame?.();window.mountUmpire?.();window.mountNumball?.()}
 
 /* ---------- 더보기 ---------- */
@@ -926,7 +930,7 @@ function route(){
   if(window.pcPage&&pcPage(a||'home',b,c,d,e)); // [PC-01] PC 전용 화면이 있으면 그걸로, 없으면 아래 지금 화면
   else if(a==='home') home();
   else if(a==='games') b==='team'?teamSched(c,d):b?notFound():games();
-  else if(a==='playbook') (b==='analysis'?!ANALYSES.length||c&&!ANALYSES.some(x=>x.id===c):b&&b!=='at'&&!PLAYBOOK[b])?notFound():playbook(b,c);
+  else if(a==='playbook') (b==='analysis'?!ANALYSES.length||c&&!ANALYSES.some(x=>x.id===c):b==='lab'?!Lab.has(c):b&&b!=='at'&&!PLAYBOOK[b])?notFound():playbook(b,c);
   else if(a==='play') b?notFound():play();
   else if(a==='more') more(b,c);
   else notFound();
