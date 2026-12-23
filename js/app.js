@@ -665,8 +665,9 @@ function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=
   el.textContent=t;el.classList.add('on');clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 
 /* ---------- 게임 ---------- */
-// [PLAY-01] 게임 탭. 게임은 js/minigame.js가 #play 안에 그림 (경기 일정은 games)
-function play(){page('게임','<div id="play"></div>',{tab:'play'});window.mountMinigame?.()}
+// [PLAY-01] 게임 탭. 칸마다 게임 하나: js/minigame.js(타이밍 타격), js/umpire.js(스트라이크? 볼?), js/numball.js(숫자야구). 경기 일정은 games
+function play(){page('게임','<div id="play"><section id="g-bat"></section><section id="g-ump"></section><section id="g-num"></section></div>',{tab:'play'});
+  window.mountMinigame?.();window.mountUmpire?.();window.mountNumball?.()}
 
 /* ---------- 더보기 ---------- */
 // [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.

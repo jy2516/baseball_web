@@ -1,5 +1,5 @@
-/* [PLAY-02] 이번주 미니게임: 타이밍 타격
- * 게임 탭(js/app.js play)의 #play 안에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
+/* [PLAY-02] 타이밍 타격
+ * 게임 탭(js/app.js play)의 #g-bat 안에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
  * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 구종 7개(커브 104 ~ 직구 최대 160km/h)를 섞어 던짐. 안타를 칠수록 직구가 많아지고 빨라짐.
@@ -9,11 +9,7 @@
 (function(){
   const TEAMS10=['lg','doosan','kia','lotte','samsung','ssg','nc','kt','kiwoom','hanwha'];
   const DIST=18.44, W_MIN=0.7, W_MAX=1.6; // 투수판~홈 거리(m), 와인드업 시간(초)
-  const kst=()=>new Date(Date.now()+9*36e5);
-  function weekKey(){const d=kst();d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)} // 이번주 월요일(한국 날짜)
-  const bestKey=()=>'mg-best-'+weekKey();
-  const getBest=()=>{try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}};
-  const setBest=n=>{try{localStorage.setItem(bestKey(),n)}catch(e){}};
+  const best=GameKit.weekBest('mg-best');
   function avatarSrc(){
     try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
     const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 게임 탭을 열 때마다 10개 구단 중 하나
@@ -21,12 +17,12 @@
   }
 
   function mount(){
-    const at=document.getElementById('play');
+    const at=document.getElementById('g-bat');
     if(!at||document.getElementById('mg'))return;
     const av=avatarSrc();
-    at.innerHTML=`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
+    at.innerHTML=`<h2>타이밍 타격</h2>
       <div class="card mg" id="mg"><div class="mg-stage"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas><button type="button" class="mg-go">게임 시작</button></div>
-      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${getBest()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`;
+      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${best.get()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`;
     start(document.querySelector('#mg canvas'),document.querySelector('#mg .mg-go'),av.src);
   }
 
@@ -59,7 +55,7 @@
     function say(text,sub,good,now){S.msg={text,sub,good};S.msgAt=now}
     function strike(now,text,sub){
       S.strikes++;
-      if(S.strikes>=3){S.mode='over';btn.textContent='다시 하기';btn.hidden=false;if(S.hits>getBest())setBest(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${getBest()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
+      if(S.strikes>=3){S.mode='over';btn.textContent='다시 하기';btn.hidden=false;best.save(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${best.get()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
       else{say(text,sub,false,now);S.mode='wait';S.next=now+900}
     }
     function judge(now){
@@ -90,18 +86,7 @@
       if(S.mode==='wait'&&now>=S.next)newPitch(now);
       draw(now);if(S.mode!=='idle'&&S.mode!=='over'||now-S.msgAt<600)S.raf=requestAnimationFrame(f)};S.raf=requestAnimationFrame(f)}
 
-    function txt(t,x,y,{size=12,w=600,c='#fff',al='left',sh=true}={}){ctx.font=`${w} ${size}px "Pretendard Variable",Pretendard,sans-serif`;ctx.textAlign=al;ctx.textBaseline='alphabetic';if(sh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(t,x,y+1)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
-    // 야구공: 흰 공 + 양쪽 빨간 실밥 곡선(회전 없음). 작을 때는 실밥만 간단히
-    function ball(x,y,r){
-      ctx.fillStyle='#fbfaf5';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
-      if(r>=2.5){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.strokeStyle='#d6312b';
-        for(const d of[-1,1]){const cx=x+d*r*1.5,rr=r*1.08,a0=d<0?0:Math.PI;
-          ctx.lineWidth=Math.max(.7,r*.08);ctx.beginPath();ctx.arc(cx,y,rr,a0-0.75,a0+0.75);ctx.stroke();
-          if(r>=4){ctx.lineWidth=Math.max(.6,r*.06);for(const k of[-1.5,-.5,.5,1.5]){const t=a0+k*0.3,ux=Math.cos(t),uy=Math.sin(t),L=r*.13;
-            ctx.beginPath();ctx.moveTo(cx+ux*(rr-L),y+uy*(rr-L));ctx.lineTo(cx+ux*(rr+L),y+uy*(rr+L));ctx.stroke()}}}
-        ctx.restore()}
-      ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
-    }
+    const txt=(...a)=>GameKit.text(ctx,...a),ball=(...a)=>GameKit.ball(ctx,...a);
     // 픽셀로 대충 그린 졸라맨 투수(7×9칸, 1칸=2px). 0 = 서 있기, 1 = 와인드업(팔 위로), 2 = 던진 직후(팔 앞으로)
     const STICK=[
       ['..###..','..###..','...#...','.#####.','#..#..#','...#...','..#.#..','.#...#.','#.....#'],
