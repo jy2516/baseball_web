@@ -36,10 +36,9 @@ body.pc #title{flex:none}
 body.pc #asof{margin-left:auto}
 body.pc #menu{margin-left:12px} /* 공유 버튼. 기준 시각 옆 */
 body.pc #asof-pop{right:var(--side);top:62px}
-/* 홈·경기·플레이북·게임 | 맨 오른쪽 더보기 */
+/* 홈·경기·플레이북·게임·더보기: 같은 간격으로 */
 body.pc #tabbar{top:0;bottom:auto;left:calc(50% - 414px);transform:none;width:auto;max-width:none;height:68px;padding:0;border:0;background:none;z-index:6;pointer-events:none}
 body.pc #tabbar a{flex:none;flex-direction:row;height:68px;padding:0 14px;font-size:16px;pointer-events:auto}
-body.pc #tabbar a[data-tab="more"]{position:fixed;top:0;left:calc(50% + min(50vw - 32px,660px) - 176px);transform:translateX(-100%)} /* 오른쪽 끝, 기준 시각 배지 앞. 176 = 배지 + 공유 버튼 폭 */
 body.pc #tabbar a:not(.tab-main) .ic{display:none}
 body.pc #tabbar .tab-main .ball{height:auto;margin-right:7px}
 body.pc #tabbar .tab-main .ball svg{position:static;width:28px;height:28px;margin:0;filter:none}
