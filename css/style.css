@@ -223,7 +223,7 @@ body.team #topbar{background:var(--team)}
 .lk-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 10px}
 .lk-g{display:block;width:100%;height:auto}.lk-g text{font-size:12px;fill:#666}.lk-g .k{fill:#111}.lk-g .b{fill:#111;font-weight:700}
 .lk-g .gr{stroke:#ececec}.lk-g .ax{stroke:#b5b5b5}.lk-g .o{fill:#b9bdc6}.lk-g .h{fill:#C4512D}.lk-g .ol,.lk-g .hl{fill:none;stroke:#cfd2d9;stroke-width:1.5}.lk-g .hl{stroke:#C4512D;stroke-width:2}
-.lk-g circle{stroke:#fff;stroke-width:1.5}.an-post .lk-s{font-size:13px;color:#666;margin:0}
+.lk-g circle{stroke:#fff;stroke-width:1.5}.an-post .lk-s{font-size:13px;color:#666;margin:0}.an-post .lk-t{font-weight:700;margin:16px 0 0}.lk-g .w{fill:#fff;font-weight:700}
 .lk-src{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}.an-post .lk-src p{font-size:13px;line-height:1.55;color:#555;margin:4px 0}.lk-src b{display:block;font-size:13px;margin-top:10px}.lk-src a{text-decoration:underline}
 /* 용어 한 줄 설명 */
 #termtip{position:fixed;z-index:20;background:#12224A;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
