@@ -606,12 +606,12 @@ function pbZoneDraw(){
   const d=(top-bot);
   document.getElementById('pbz-t').innerHTML=`땅에서 <b>${bot.toFixed(1)}~${top.toFixed(1)}cm</b> 높이, 존 높이 <b>${(top-bot).toFixed(1)}cm</b>. 공이 <b>중간면과 끝면 두 곳 모두</b>에서 이 높이 안을 지나야 스트라이크`;
 }
-/* [PB-10] 분석 글 (글은 js/analysis.js). 첫 화면엔 최신 글 1개만 중간 크기 카드로, 2개부터 '전체 보기' */
+/* [PB-10] 분석 글 (글은 js/analysis.js). 첫 화면엔 최신 글 2개까지 최신순으로, 3개부터 '전체 보기' */
 const anSorted=()=>[...ANALYSES].sort((a,b)=>b.date.localeCompare(a.date));
 const anCard=a=>`<a class="an" href="#/playbook/analysis/${a.id}"><span class="an-tx"><span class="an-k">${a.season} 시즌 기준</span><b>${a.title}</b><span class="an-d">${a.lead}</span></span>${a.thumb?`<span class="an-th" aria-hidden="true">${a.thumb}</span>`:''}</a>`;
 function anSlot(){
   const l=anSorted();if(!l.length)return'';
-  return `<div class="an-h"><h2>큐런 분석</h2>${l.length>1?'<a href="#/playbook/analysis">전체 보기 ›</a>':''}</div>${anCard(l[0])}`;
+  return `<div class="an-h"><h2>큐런 분석</h2>${l.length>2?'<a href="#/playbook/analysis">전체 보기 ›</a>':''}</div><div class="an-list">${l.slice(0,2).map(anCard).join('')}</div>`;
 }
 function anPage(id){
   if(!id) return page('큐런 분석',`<div class="an-list">${anSorted().map(anCard).join('')}</div>`,{tab:'playbook',back:true});
