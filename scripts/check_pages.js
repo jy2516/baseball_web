@@ -10,7 +10,7 @@ const ROOT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const PER_SHAPE = 4;      // 주소 틀 하나에 열어 볼 화면 수 (예: #/games/team/:x 4개)
 const MAX_PAGES = 260;    // 한 번에 여는 화면 수 상한 (시간 제한)
 const LOST = '찾는 화면 없음';
-const BAD_URLS = ['#/nope', '#/nope/1', '#/games/nope/2026', '#/games/team/zzz', '#/playbook/zzz', '#/playbook/analysis/zzz', '#/more/zzz', 'no-such-file.html'];
+const BAD_URLS = ['#/nope', '#/nope/1', '#/games/nope/2026', '#/games/team/zzz', '#/playbook/zzz', '#/playbook/analysis/zzz', '#/play/zzz', '#/more/zzz', 'no-such-file.html'];
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/markdown', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 function serve() { // GitHub Pages처럼: 없는 파일은 404.html
@@ -36,7 +36,7 @@ const shape = h => h.replace(/\/\d+/g, '/:n').replace(/(#\/games\/team\/)[^/]+/,
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const fails = [], seen = new Set(), perShape = {};
-  const queue = ['#/home', '#/games', '#/games/team/lg/2027', '#/playbook', '#/more'];
+  const queue = ['#/home', '#/games', '#/games/team/lg/2027', '#/playbook', '#/play', '#/more'];
   async function open(u) {
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));

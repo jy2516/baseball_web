@@ -1,5 +1,5 @@
-/* [PB-05] 이번주 미니게임: 타이밍 타격 — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
- * 플레이북 첫 화면, 터치 야구장 그림 바로 아래('볼만한 자료' 위)에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
+/* [PLAY-02] 이번주 미니게임: 타이밍 타격
+ * 게임 탭(js/app.js play)의 #play 안에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
  * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 구종 7개(커브 104 ~ 직구 최대 160km/h)를 섞어 던짐. 안타를 칠수록 직구가 많아지고 빨라짐.
@@ -7,7 +7,6 @@
  *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
  * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
 (function(){
-  if(typeof playbook!=='function')return;
   const TEAMS10=['lg','doosan','kia','lotte','samsung','ssg','nc','kt','kiwoom','hanwha'];
   const DIST=18.44, W_MIN=0.7, W_MAX=1.6; // 투수판~홈 거리(m), 와인드업 시간(초)
   const kst=()=>new Date(Date.now()+9*36e5);
@@ -17,29 +16,26 @@
   const setBest=n=>{try{localStorage.setItem(bestKey(),n)}catch(e){}};
   function avatarSrc(){
     try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
-    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 플레이북을 열 때마다 10개 구단 중 하나
+    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 게임 탭을 열 때마다 10개 구단 중 하나
     return{src:'assets/minigame/batter-'+t+'.png',mine:false};
   }
 
-  const orig=playbook;
-  playbook=function(sec){orig.apply(this,arguments);if(!sec)try{mount()}catch(e){console.warn('minigame',e)}}; // 첫 화면(구장 그림 있는 곳)에서만
-
   function mount(){
-    const at=[...document.querySelectorAll('#view h2')].find(h=>h.textContent.trim().startsWith('볼만한 자료'));
+    const at=document.getElementById('play');
     if(!at||document.getElementById('mg'))return;
     const av=avatarSrc();
-    at.insertAdjacentHTML('beforebegin',`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
+    at.innerHTML=`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
       <div class="card mg" id="mg"><div class="mg-stage"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas><button type="button" class="mg-go">게임 시작</button></div>
-      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${getBest()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`);
+      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${getBest()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`;
     start(document.querySelector('#mg canvas'),document.querySelector('#mg .mg-go'),av.src);
   }
 
   function start(cv,btn,src){
     const ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,3);
-    const H=170;let Wd=0;
+    const H=170;let Wd=0,cw=0; // Wd = 그림 안 폭, cw = 실제 폭. 420px보다 넓으면 그림째 키움
     const img=new Image();img.onload=()=>draw(performance.now());img.src=src;
     const S={mode:'idle',hits:0,hr:0,strikes:0,kmh:125,flight:0,release:0,swingAt:-1,msg:null,msgAt:0,raf:0};
-    function size(){Wd=cv.clientWidth||330;cv.width=Wd*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false}
+    function size(){cw=cv.clientWidth||330;const k=Math.max(1,cw/420);Wd=cw/k;cv.width=cw*dpr;cv.height=H*k*dpr;cv.style.height=H*k+'px';ctx.setTransform(dpr*k,0,0,dpr*k,0,0);ctx.imageSmoothingEnabled=false}
     size();
     // 화면 배치: 타자(왼쪽), 스트라이크 존(타자 오른쪽), 마운드(오른쪽 위)
     const L=()=>{const bx=Math.round(Wd*0.16),by=H-146;return{bx,by,hx:bx+81,hy:by+94,zx:bx+104,zy:by+70,zs:44,mx:Math.round(Wd*0.78),my:40}};
@@ -86,9 +82,9 @@
     cv.addEventListener('pointerdown',e=>{if(S.mode==='idle'||S.mode==='over')return;e.preventDefault();tap(e)});
     btn.addEventListener('click',()=>{S.hits=0;S.hr=0;S.strikes=0;S.msg=null;btn.hidden=true;newPitch(performance.now());loop()});
 
-    if(window.ResizeObserver) new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!==Wd){size();draw(performance.now())}}).observe(cv); // 화면 폭이 바뀌면 그림이 늘어나 보이지 않게 다시 그림
+    if(window.ResizeObserver) new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!==cw){size();draw(performance.now())}}).observe(cv); // 화면 폭이 바뀌면 그림이 늘어나 보이지 않게 다시 그림
     function loop(){cancelAnimationFrame(S.raf);const f=now=>{if(!cv.isConnected)return;
-      if(cv.clientWidth&&cv.clientWidth!==Wd)size();
+      if(cv.clientWidth&&cv.clientWidth!==cw)size();
       const arrive=S.release+S.flight*1000;
       if(S.mode==='pitch'){if(S.swingAt>=0&&now>=Math.max(S.swingAt,S.release)+40)judge(now);else if(now>arrive+150)judge(now)}
       if(S.mode==='wait'&&now>=S.next)newPitch(now);
@@ -151,5 +147,6 @@
     draw(performance.now());
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.mode==='idle'||S.mode==='over')draw(performance.now())});
   }
-  if(document.getElementById('view')&&/^#\/playbook\/?$/.test(location.hash))try{mount()}catch(e){}
+  window.mountMinigame=mount;
+  mount(); // 게임 탭 주소로 바로 들어오면 이 파일보다 화면이 먼저 그려져 있음
 })();
