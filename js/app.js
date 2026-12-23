@@ -82,7 +82,7 @@ function navTrack(){
 }
 function upHash(){ // 한 단계 위 화면
   const [, a, b, c]=(location.hash||'#/home').split('/');
-  if(a==='playbook'&&b==='lab') return '#/playbook/pitch';
+  if(a==='playbook'&&b==='pitch') return '#/playbook'; // 구종은 한 화면 안의 탭이라 바로 플레이북으로
   if(a==='playbook') return b&&c&&b!=='at'?'#/playbook/'+b:'#/playbook';
   if(a==='games') return '#/games';
   if(a==='more') return '#/more';
@@ -373,7 +373,7 @@ const PITCH_MOVE={
   sweeper: {c:[64,50,86,90,123,104],t:.9, d:[1,.05],g:.2,r:.9,spin:'옆회전 · 옆으로 크게 쓸고 감'},
   curve:   {c:[60,-4,84,56,90,132],t:1.12,d:[.3,1],g:.15,r:1,spin:'앞으로 구르는 회전(탑스핀) · 위에서 크게 떨어짐'},
   changeup:{c:[70,52,78,90,69,121],t:.95,d:[-.8,-.4],g:.2,r:.55,spin:'느린 역회전 · 직구처럼 오다 가라앉음'},
-  fork:    {c:[69,26,79,36,80,133],t:.86,d:[0,-1],g:.3,r:.12,spin:'회전 거의 없음 · 앞에서 뚝 떨어짐'}};
+  fork:    {c:[69,26,79,36,80,133],t:.86,d:[0,-1],g:.3,r:.12,spin:'회전이 적음 · 앞에서 뚝 떨어짐'}};
 const PA_HOLD=1.4, PA_N=60;
 function paPt(c,u){const v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;return [a*64+b*c[0]+d*c[2]+e*c[4],a*22+b*c[1]+d*c[3]+e*c[5]]}
 const PA_SIDE_DROP=30; // 옆 그림의 릴리스 높이를 낮추는 값 (가로를 압축해서 그대로 두면 너무 높아 보임)
@@ -381,7 +381,7 @@ const paSide=(u,y)=>[16+u*128,y+(1-u)*PA_SIDE_DROP]; // 옆 그림: 왼쪽 마�
 // 실밥: 테니스공 곡선(구면 위 8자), 회전축 둘레로 돌려 앞면만 그림
 const PA_SEAM=Array.from({length:96},(_,i)=>{const t=i/96*2*Math.PI,a=.7,b=.3;return [a*Math.cos(t)+b*Math.cos(3*t),a*Math.sin(t)-b*Math.sin(3*t),2*Math.sqrt(a*b)*Math.sin(2*t)]});
 function paSeam(m,ang,R,side){
-  // m.spin3: 구종 실험실이 회전축 세 방향을 그대로 넘길 때 (js/lab.js)
+  // m.spin3: 직접 던져 보기이 회전축 세 방향을 그대로 넘길 때 (js/lab.js)
   const d=Math.hypot(...m.d)||1, w=m.spin3!=null?[-m.d[1],m.d[0],m.spin3]:[-m.d[1]/d*(1-m.g),m.d[0]/d*(1-m.g),m.g], n=Math.hypot(...w)||1, k=w.map(x=>x/n);
   const C=Math.cos(ang),S=Math.sin(ang);
   const rot=p0=>{const p=[p0[0]*.8-p0[2]*.6,p0[1],p0[0]*.6+p0[2]*.8]; // 보기 좋게 살짝 비튼 기본 자세
@@ -618,10 +618,27 @@ function anPage(id){
   const a=ANALYSES.find(x=>x.id===id);
   page('큐런 분석',`<article class="an-post"><span class="an-k">${a.season} 시즌 기준 · ${a.date.replaceAll('-','.')}</span><h2>${a.title}</h2><p class="an-lead">${a.lead}</p>${a.body}</article>`,{tab:'playbook',back:true});
 }
+/* [PB-11] 구종 화면 (#/playbook/pitch, #/playbook/pitch/구종): 구종별 탭 하나에 궤적 애니메이션과 설명, 그 아래 직접 던져 보기(js/lab.js)
+   탭을 누르면 설명과 던져 보기의 공이 함께 바뀜. 예전 실험실 주소(#/playbook/lab)로 들어오면 같은 화면을 열고 던져 보기 자리로 내려 줌 */
+function pitchPage(id,toLab){
+  const items=PLAYBOOK.pitch.items;let cur=items.find(i=>i.id===id)||items[0];
+  page(PLAYBOOK.pitch.title,`<div class="pt"><div class="lab-types" role="group" aria-label="구종 고르기">${items.map(i=>`<button type="button" class="chip" data-pt="${i.id}">${i.name.split(' (')[0]}</button>`).join('')}</div>
+    <div class="card pt-card"></div><h2 id="pt-throw">직접 던져 보기</h2>${Lab.html()}</div>`,{tab:'playbook',back:true});
+  const box=$view.querySelector('.pt'),card=box.querySelector('.pt-card'),lab=Lab.mount(cur.id);
+  const show=()=>{
+    card.innerHTML=`<b>${cur.name}</b><div class="pt-anim">${pitchAnim(cur.id,cur.name)}<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div></div><p>${cur.body}</p>`;
+    pitchAnimStart();
+    box.querySelectorAll('[data-pt]').forEach(b=>{const on=b.dataset.pt===cur.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+      if(on){const row=b.parentNode;row.scrollLeft=b.offsetLeft-(row.clientWidth-b.offsetWidth)/2}})};
+  const keep=()=>history.replaceState(history.state,'','#/playbook/pitch/'+cur.id); // 새로고침·공유해도 고른 구종 그대로
+  box.querySelector('.lab-types').onclick=e=>{const b=e.target.closest('[data-pt]');if(!b)return;cur=items.find(i=>i.id===b.dataset.pt);show();lab.pick(cur.id);keep()};
+  show();
+  if(toLab){keep();requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('pt-throw')?.scrollIntoView()))}
+}
 function playbook(sec,item){
   if(sec==='at') return pbSpotPage(item);
   if(sec==='analysis') return anPage(item);
-  if(sec==='lab'){page('구종 실험실',Lab.html(),{tab:'playbook',back:true});return Lab.mount(item)} // [LAB-01] js/lab.js
+  if(sec==='pitch'||sec==='lab') return pitchPage(item,sec==='lab');
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title}))).sort((a,b)=>(a.rank??99)-(b.rank??99)); // [PB-05] rank: 사이트를 만들 때 참고한 중요도 순 (1이 맨 위 큰 글)
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
@@ -634,9 +651,8 @@ function playbook(sec,item){
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?Lab.card()+`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p>${sec==='pitch'?`<a class="lab-go" href="#/playbook/lab/${i.id}">실험실에서 직접 던져 보기 ›</a>`:''}</div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
+  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}<p style="margin:6px 0 0">${i.body}</p></div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
     '',{tab:'playbook',back:true});
-  if(sec==='pitch') pitchAnimStart();
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
 

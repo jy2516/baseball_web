@@ -3,7 +3,7 @@
  *   team(구단 지표)은 분석 글이 씀 (js/analysis.js의 window.LUCK)
  *   park·team은 KBO 공식 정규시즌 경기 결과로 큐런이 직접 계산한 값 (KBO 공식 발표 값 아님)
  *   pay(연봉·계약 지표)는 분석 글 '308억은 누구의 이야기일까'가 씀. 자료 출처는 글 맨 아래에 적음. 값은 저장하지 않고 식만 둠
- *   pitch(공의 길)는 플레이북 '구종 실험실'(js/lab.js)이 씀. const는 kg·m·초 단위. 회전 힘 계수는 Alan Nathan의 Hawkeye Spin Analysis Part I,
+ *   pitch(공의 길)는 구종 화면의 '직접 던져 보기'(js/lab.js)이 씀. const는 kg·m·초 단위. 회전 힘 계수는 Alan Nathan의 Hawkeye Spin Analysis Part I,
  *   저항 계수는 Kagan·Nathan의 Statcast and the Baseball Trajectory Calculator에 나온 두 값(1500rpm 0.316, 1860rpm 0.326)을 이은 직선
  * 순위의 승·패·무·승률(data/standings.json)은 KBO 공식 값 그대로라 여기에 없음.
  * scripts/check_site.py가 이 파일의 범위(range)로 저장된 값을 검사함. 아래 { } 안은 JSON 형식으로만 쓰기

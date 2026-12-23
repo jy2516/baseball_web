@@ -1,8 +1,8 @@
-/* [LAB-01] 구종 실험실 (#/playbook/lab, #/playbook/lab/구종): 구속과 회전을 바꿔 던지면 공의 길을 계산해서 그림
+/* [LAB-01] 직접 던져 보기: 플레이북 구종 화면(js/app.js pitchPage)의 아래 칸. 구속과 회전을 바꿔 던지면 공의 길을 계산해서 그림
  * - 계산식과 상수는 js/metrics.js의 pitch, 구종별 MLB 평균은 js/data.js의 PITCH_AVG. 화면에 나오는 거리·시간은 큐런 계산값
  * - 좌표(m): x = 1루 쪽(+), y = 홈플레이트에서 투수 쪽, z = 위. 오른손 투수를 포수 뒤에서 본 모습
  * - 회전 없는 공이 존 가운데로 가는 방향을 먼저 찾고 같은 방향으로 던짐. 그 공과 벌어진 거리가 회전으로 휜 거리
- * - 미션 성공은 이 브라우저에만 저장. 구종 버튼 그대로 던진 공은 세지 않음 */
+ * - 미션 성공은 이 브라우저에만 저장. 구종 탭의 공을 그대로 던지면 세지 않음 */
 const Lab=(()=>{
   const M=METRICS.pitch, C=M.const, HOME=.43, REL={x:-.55,y:16.76,z:1.8}, GOAL={x:0,z:.725}, RAD=Math.PI/180; // HOME: 홈플레이트 앞면, REL: 공을 놓는 곳, GOAL: 회전 없는 공이 닿는 곳
   const K=.5*C.air*Math.PI*C.radius**2/C.mass;
@@ -41,17 +41,16 @@ const Lab=(()=>{
   const DIRS=['위','1루 쪽 위','1루 쪽','1루 쪽 아래','아래','3루 쪽 아래','3루 쪽','3루 쪽 위'];
   const cm=v=>Math.round(Math.abs(v)), range=(k,name,min,max,step)=>`<label class="lab-r"><span>${name}<b data-out="${k}"></b></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}"></label>`;
   const html=()=>`<div class="lab" id="lab">
-    <div class="lab-types" role="group" aria-label="구종 고르기">${TYPES.map(t=>`<button type="button" class="chip" data-type="${t.id}" aria-pressed="false">${t.name}</button>`).join('')}</div>
     <div class="lab-view"><div class="lab-scene"><canvas class="lab-front" role="img" aria-label="포수 뒤에서 본 공의 길"></canvas><b class="lab-name" aria-live="polite"></b></div>
       <canvas class="lab-side" role="img" aria-label="옆에서 본 공의 길"></canvas>
       <div class="lab-act"><button type="button" class="lab-throw">던지기</button><button type="button" class="lab-slow" aria-pressed="true">느리게</button></div></div>
     <section class="card lab-ctl"><div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>내 공 · <i class="lg-ghost"></i>회전 없는 공</div>
       <div class="lab-spin"><canvas class="lab-dial" tabindex="0" role="slider" aria-label="회전 방향" aria-valuemin="-180" aria-valuemax="180"></canvas><p><b class="lab-dir"></b><span>공을 돌려 방향 정하기. 화살표 쪽으로 돌고, 그쪽으로 휨</span></p></div>
-      ${range('kmh','구속',90,170,1)}${range('rpm','회전수',0,3500,10)}${range('act','휘는 데 쓰이는 회전',0,100,1)}<p class="lab-hint">낮을수록 총알처럼 돌고 덜 휨</p></section>
+      ${range('kmh','구속',90,170,1)}${range('rpm','회전수',0,3500,10)}${range('act','휘는 데 쓰이는 회전',0,100,1)}<div class="lab-ft"><p class="lab-hint">낮을수록 총알처럼 돌고 덜 휨</p><button type="button" class="lab-reset"></button></div></section>
     <section class="card lab-res"><h2>내 공 기록 <span class="muted">큐런 계산값</span></h2><dl></dl></section>
-    <section class="card lab-ms"><h2>마구 미션 <span class="lab-balls"></span></h2><p class="lab-hint">구종 버튼 그대로 던진 공은 인정 안 됨. 직접 만져서 성공하기</p><ol></ol></section>
+    <section class="card lab-ms"><h2>마구 미션 <span class="lab-balls"></span></h2><p class="lab-hint">탭에서 고른 공 그대로는 인정 안 됨. 직접 만져서 성공하기</p><ol></ol></section>
     <details class="card lab-how"><summary>계산 방법과 실제 값 비교</summary>
-      <p>${M.path.formula}. 구종 버튼의 구속과 회전수는 ${PITCH_AVG.base}이고, 회전 방향은 공이 실제로 휜 방향의 평균에 맞춤. 실밥 방향이나 날씨에 따른 차이는 따로 계산하지 않아 실제와 다를 수 있음.</p>
+      <p>${M.path.formula}. 구종마다 처음 구속과 회전수는 ${PITCH_AVG.base}이고, 회전 방향은 공이 실제로 휜 방향의 평균에 맞춤. 실밥 방향이나 날씨에 따른 차이는 따로 계산하지 않아 실제와 다를 수 있음.</p>
       <div class="lab-tb"><table></table></div>
       <p>실제 평균 <a href="https://baseballsavant.mlb.com/leaderboard/pitch-movement" target="_blank" rel="noopener">Baseball Savant 구종 움직임</a>, <a href="https://baseballsavant.mlb.com/leaderboard/spin-direction-pitches" target="_blank" rel="noopener">회전 방향</a> · 회전 힘 공식 <a href="https://baseball.physics.illinois.edu/HawkeyeSpinAnalysis-Part%20I-rev1.pdf" target="_blank" rel="noopener">Alan Nathan</a></p></details>
   </div>`;
@@ -60,7 +59,7 @@ const Lab=(()=>{
     const box=document.getElementById('lab');if(!box)return;
     prepare();
     const $=s=>box.querySelector(s),front=$('.lab-front'),side=$('.lab-side'),dial=$('.lab-dial'),won=store.get();
-    const S={kmh:0,rpm:0,act:0,dir:0,type:null,slow:true,u:1,ang:.6,r:null,hit:0};let raf=0,back=null;
+    const S={kmh:0,rpm:0,act:0,dir:0,type:null,slow:true,u:1,ang:.6,r:null,hit:0};let raf=0,back=null,first='fastball'; // first: 탭에서 고른 구종
 
     /* 그리기 */
     function fit(c){const d=Math.min(window.devicePixelRatio||1,3),w=c.clientWidth,h=c.clientHeight,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h,d]}
@@ -123,7 +122,7 @@ const Lab=(()=>{
       dial.setAttribute('aria-valuenow',S.dir);dial.setAttribute('aria-valuetext',$('.lab-dir').textContent);
       const out={kmh:S.kmh+'km/h',rpm:S.rpm.toLocaleString()+'rpm',act:S.act+'%'};
       for(const k in out){$(`[data-out=${k}]`).textContent=out[k];$(`[data-k=${k}]`).value=S[k]}
-      box.querySelectorAll('[data-type]').forEach(b=>{const on=b.dataset.type===S.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+      const f=TYPES.find(x=>x.id===first);$('.lab-reset').textContent=f.name+' 값으로 돌리기';$('.lab-reset').disabled=S.type===first;
     }
     function missions(now=[]){
       $('.lab-balls').innerHTML=MISSIONS.map((m,i)=>`<i class="${won.has(i)?'on':''}"></i>`).join('')+`<span class="muted">${won.size}/${MISSIONS.length}</span>`;
@@ -143,9 +142,9 @@ const Lab=(()=>{
       const step=ts=>{if(!box.isConnected)return;t0=t0||ts;const s=(ts-t0)/1000;S.u=Math.min(1,s/T);S.ang=.6+S.u*turn;S.hit=Math.min(1,Math.max(0,(s-T)/.35));draw();
         if(S.u===1&&!done){done=true;land()}raf=S.hit<1?requestAnimationFrame(step):0};
       raf=requestAnimationFrame(step)}
-    const pick=id=>{const t=TYPES.find(x=>x.id===id);change({kmh:t.kmh,rpm:t.rpm,act:t.act,dir:t.dir},id);const b=$(`[data-type=${id}]`),row=b.parentNode;row.scrollLeft=b.offsetLeft-(row.clientWidth-b.offsetWidth)/2};
+    const pick=id=>{first=id;const t=TYPES.find(x=>x.id===id);change({kmh:t.kmh,rpm:t.rpm,act:t.act,dir:t.dir},id)};
 
-    box.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{pick(b.dataset.type);toss()});
+    $('.lab-reset').onclick=()=>pick(first);
     box.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>change({[e.dataset.k]:+e.value}));
     $('.lab-throw').onclick=toss;
     $('.lab-slow').onclick=e=>{S.slow=!S.slow;e.currentTarget.setAttribute('aria-pressed',S.slow);toss()};
@@ -155,11 +154,11 @@ const Lab=(()=>{
     dial.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();change({dir:(S.dir+d+540)%360-180})}};
     $('table').innerHTML='<tr><th>구종</th><th>옆 실제</th><th>옆 계산</th><th>낙하 실제</th><th>낙하 계산</th></tr>'+TYPES.map(t=>`<tr><td>${t.name}</td><td>${cm(t.sideReal)}cm</td><td>${cm(t.r.side)}cm</td><td>${cm(t.dropReal)}cm</td><td>${cm(t.r.drop)}cm</td></tr>`).join('');
     pick(id||'fastball');missions();new ResizeObserver(()=>{if(box.isConnected)draw()}).observe(front);
-    if(id&&!matchMedia('(prefers-reduced-motion: reduce)').matches)toss();
+    return{pick};
   }
 
-  /* 다른 화면에서 실험실로 가는 카드 */
-  const card=()=>`<a class="lab-card" href="#/playbook/lab"><span><b>구종 실험실</b><small>나만의 마구 던지기</small></span>
+  /* 다른 화면에서 던져 보기로 가는 카드 */
+  const card=()=>`<a class="lab-card" href="#/playbook/lab"><span><b>직접 던져 보기</b><small>나만의 마구 던지기</small></span>
     <svg viewBox="0 0 150 84" aria-hidden="true"><path d="M4 20C46 10 92 18 122 56" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M4 20C52 -8 104 6 118 44" fill="none" stroke="#ff7a70" stroke-width="3" stroke-linecap="round"/><g transform="translate(118 54) rotate(24)"><circle r="21" fill="#fff"/><path d="M-13 -16.5Q-3 0 -13 16.5M13 -16.5Q3 0 13 16.5" fill="none" stroke="#D7443E" stroke-width="1.4"/><path d="M-13 -16.5Q-3 0 -13 16.5M13 -16.5Q3 0 13 16.5" fill="none" stroke="#D7443E" stroke-width="4.6" stroke-dasharray="1.2 3.4"/></g></svg></a>`;
   return{html,mount,card,has};
 })();
