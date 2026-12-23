@@ -1,0 +1,3 @@
+# 검색엔진: 사이트 화면은 모아도 되고, 데이터 파일(data/)은 모으지 않게 함
+User-agent: *
+Disallow: /data/

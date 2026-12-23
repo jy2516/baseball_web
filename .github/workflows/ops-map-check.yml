@@ -1,0 +1,23 @@
+# 운영 지도 점검: 수집·검사·배포 구조를 바꾼 PR에서 docs/운영지도.md를 안 고쳤으면 빨간 표시를 남겨요.
+# 지도에 적힌 내용이 달라지지 않는 수정이면 PR에 '지도 변경 없음' 라벨을 붙여서 넘어가요.
+name: 운영 지도 점검
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  ops-map:
+    if: "!contains(github.event.pull_request.labels.*.name, '지도 변경 없음')"
+    runs-on: ubuntu-latest
+    continue-on-error: true  # 작업 중(PR) 실패는 PR에만 빨간 표시로 남기고 실패 메일은 보내지 않음
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 구조가 바뀌었으면 지도도 고쳤는지 확인
+        run: python3 scripts/check_ops_map.py "origin/${{ github.base_ref }}"

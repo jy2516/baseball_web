@@ -1,0 +1,1562 @@
+{
+ "_note": "홈 관심 구단 카드의 비시즌 칸에 쓰는 파일. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). FA 이적·잔류는 fa_market.json에서 저절로 가져오니 여기엔 FA 말고 다른 이동만 적어요: 보상선수·트레이드·방출·외국인·입대·전역. moves의 from/to는 구단 코드(입대는 from만, 전역은 to만), date는 발표일, source는 기사. 한 줄을 적으면 from 구단엔 '나감', to 구단엔 '들어옴'으로 보여요. from과 to가 같으면(재계약) '잔류'. camps는 구단별 스프링캠프(1년에 한 번): first/second는 장소, depart/return은 출국·귀국일(발표 전이면 null, 그동안 note를 보여 줌). 개막일·개막전 상대는 schedule.json(KBO 일정)에서 저절로 계산하고, 개막일부터는 이 칸이 오늘 경기로 바뀌어요.",
+ "season": 2027,
+ "updated": "2026-12-23",
+ "camps_source": "https://www.koreajoongangdaily.com/sports/only-two-kbo-teams-to-hold-2027-spring-training-in-the-us/13019278",
+ "camps": {
+  "samsung": {
+   "first": "괌",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kt": {
+   "first": "호주 질롱",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kia": {
+   "first": "일본 아마미오시마",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "lg": {
+   "first": "미국 스코츠데일",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 말 출국 예정"
+  },
+  "doosan": {
+   "first": "호주 시드니",
+   "second": "일본 미야자키",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "ssg": {
+   "first": "미국 베로비치",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 말 출국 예정"
+  },
+  "lotte": {
+   "first": "일본 오키나와",
+   "second": "일본 미야자키",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "nc": {
+   "first": "대만 타이난",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "hanwha": {
+   "first": "호주 멜버른",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kiwoom": {
+   "first": "대만 가오슝",
+   "second": null,
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  }
+ },
+ "moves": [
+  {
+   "id": "55005",
+   "name": "오서진",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "kt",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56001",
+   "name": "임상우",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "kt",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54908",
+   "name": "고승완",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "53973",
+   "name": "목지훈",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55997",
+   "name": "이세민",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54467",
+   "name": "정민성",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "samsung",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-02",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "69706",
+   "name": "허관회",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "hanwha",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-11",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "53262",
+   "name": "김유성",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "doosan",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-13",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55215",
+   "name": "양재훈",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "doosan",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-13",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54368",
+   "name": "김연주",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-13",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56509",
+   "name": "김현도",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "lotte",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-17",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "68556",
+   "name": "정성종",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "lotte",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-17",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "66451",
+   "name": "최충연",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "lotte",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-17",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50848",
+   "name": "김성민",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "60841",
+   "name": "박종훈",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52804",
+   "name": "석정우",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50304",
+   "name": "김병휘",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "69328",
+   "name": "박주성",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "78756",
+   "name": "오선진",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "웨이버 공시 후 방출",
+   "date": "2026-10-19",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "77532",
+   "name": "손아섭",
+   "pos": "외야수",
+   "kind": "보류 해제",
+   "from": "doosan",
+   "to": "nc",
+   "detail": "보류 해제 · 연봉 5000만",
+   "date": "2026-10-28",
+   "source": "https://www.wikitree.co.kr/articles/1169794"
+  },
+  {
+   "id": "55996",
+   "name": "홍재문",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-29",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "53164",
+   "name": "김동규",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-10-29",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50995",
+   "name": "정구범",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "nc",
+   "to": null,
+   "detail": "임의해지 공시",
+   "date": "2026-10-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "51007",
+   "name": "최성민",
+   "pos": "외야수",
+   "kind": "방출",
+   "from": "kt",
+   "to": null,
+   "detail": "임의해지 공시",
+   "date": "2026-11-05",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54904",
+   "name": "손주환",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-10",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54806",
+   "name": "이승민",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "ssg",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-10",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56595",
+   "name": "김한홀",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "lotte",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-10",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56443",
+   "name": "이한민",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "samsung",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-10",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "64340",
+   "name": "임지열",
+   "pos": "외야수",
+   "kind": "트레이드",
+   "from": "kiwoom",
+   "to": "lotte",
+   "detail": "트레이드",
+   "date": "2026-11-20",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "68242",
+   "name": "정철원",
+   "pos": "투수",
+   "kind": "트레이드",
+   "from": "lotte",
+   "to": "kiwoom",
+   "detail": "트레이드",
+   "date": "2026-11-20",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55646",
+   "name": "김정엽",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55632",
+   "name": "이성원",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55160",
+   "name": "서영준",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "lg",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56794",
+   "name": "권현규",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "hanwha",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54705",
+   "name": "김도빈",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "hanwha",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55659",
+   "name": "양수호",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "hanwha",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "60337",
+   "name": "김대유",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kia",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "63894",
+   "name": "김사윤",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kia",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "68619",
+   "name": "윤중현",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kia",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "64560",
+   "name": "이창진",
+   "pos": "외야수",
+   "kind": "방출",
+   "from": "kia",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "61643",
+   "name": "홍건희",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kia",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "64007",
+   "name": "문상철",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "kt",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "64768",
+   "name": "조이현",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kt",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "79140",
+   "name": "최동환",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "kt",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "64793",
+   "name": "김민수",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "lg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "67504",
+   "name": "김정율",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "lg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "65411",
+   "name": "김주온",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "lg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "62558",
+   "name": "김준태",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "lg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "77318",
+   "name": "장시환",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "lg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "62864",
+   "name": "김민식",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "name": "김성현",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "69825",
+   "name": "김창평",
+   "pos": "외야수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52803",
+   "name": "김태윤",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50868",
+   "name": "류효승",
+   "pos": "외야수",
+   "kind": "방출",
+   "from": "ssg",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "65269",
+   "name": "김민혁",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "doosan",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55222",
+   "name": "김지윤",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "doosan",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "77564",
+   "name": "김민성",
+   "pos": "내야수",
+   "kind": "방출",
+   "from": "lotte",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "76430",
+   "name": "김태혁",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "lotte",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "61268",
+   "name": "양현",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "samsung",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "name": "홍원표",
+   "pos": "투수",
+   "kind": "방출",
+   "from": "samsung",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "name": "홍현빈",
+   "pos": "외야수",
+   "kind": "방출",
+   "from": "samsung",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "76812",
+   "name": "이재원",
+   "pos": "포수",
+   "kind": "방출",
+   "from": "hanwha",
+   "to": null,
+   "detail": "보류선수 명단 제외",
+   "date": "2026-11-30",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52901",
+   "name": "이주형",
+   "pos": "내야수",
+   "kind": "보류 해제",
+   "from": "kiwoom",
+   "to": "ssg",
+   "detail": "보류 해제 · 육성선수",
+   "date": "2026-12-01",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022751"
+  },
+  {
+   "id": "61353",
+   "name": "고종욱",
+   "pos": "외야수",
+   "kind": "보류 해제",
+   "from": "kia",
+   "to": "kiwoom",
+   "detail": "보류 해제 · 1년 연봉 1억",
+   "date": "2026-12-01",
+   "source": "https://www.xportsnews.com/article/2224766"
+  },
+  {
+   "id": "67246",
+   "name": "김명신",
+   "pos": "투수",
+   "kind": "보류 해제",
+   "from": "doosan",
+   "to": "ssg",
+   "detail": "보류 해제",
+   "date": "2026-12-01",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022751"
+  },
+  {
+   "id": "56143",
+   "name": "김동현",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "lg",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-05",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55860",
+   "name": "신지환",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "ssg",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-05",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52667",
+   "name": "윤도현",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50662",
+   "name": "정해영",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "51994",
+   "name": "한재승",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52206",
+   "name": "최지강",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "doosan",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "52530",
+   "name": "이민석",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "lotte",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54598",
+   "name": "이호준",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "lotte",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55438",
+   "name": "심재훈",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "samsung",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "51454",
+   "name": "이승현",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "samsung",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55440",
+   "name": "함수호",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "samsung",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "54307",
+   "name": "원성준",
+   "pos": "외야수",
+   "kind": "입대",
+   "from": "kiwoom",
+   "to": null,
+   "detail": "상무 입대",
+   "date": "2026-12-08",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "56645",
+   "name": "정찬화",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kia",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-10",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50812",
+   "name": "박시후",
+   "pos": "투수",
+   "kind": "보상선수",
+   "from": "ssg",
+   "to": "samsung",
+   "detail": "구자욱 FA 보상선수",
+   "date": "2026-12-11",
+   "source": "http://www.osen.co.kr/article/G1112922291"
+  },
+  {
+   "id": "63248",
+   "name": "함덕주",
+   "pos": "투수",
+   "kind": "옵트아웃 FA",
+   "from": "lg",
+   "to": "kiwoom",
+   "detail": "옵트아웃 FA · 2년 최대 12억",
+   "date": "2026-12-14",
+   "source": "https://www.yna.co.kr/view/AKR20261214073600007"
+  },
+  {
+   "id": "55917",
+   "name": "신민우",
+   "pos": "포수",
+   "kind": "입대",
+   "from": "nc",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-15",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55010",
+   "name": "장민호",
+   "pos": "투수",
+   "kind": "입대",
+   "from": "kt",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-17",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "55894",
+   "name": "최윤석",
+   "pos": "내야수",
+   "kind": "입대",
+   "from": "ssg",
+   "to": null,
+   "detail": "군 입대",
+   "date": "2026-12-17",
+   "source": "https://www.koreabaseball.com/Player/Trade.aspx"
+  },
+  {
+   "id": "50657",
+   "name": "박민",
+   "pos": "내야수",
+   "kind": "보상선수",
+   "from": "kia",
+   "to": "lg",
+   "detail": "홍창기 FA 보상선수",
+   "date": "2026-12-18",
+   "source": "https://www.starnewskorea.com/sports/2026/12/18/2026121813503029285"
+  },
+  {
+   "id": "64166",
+   "name": "배정대",
+   "pos": "외야수",
+   "kind": "트레이드",
+   "from": "kt",
+   "to": "doosan",
+   "detail": "사인 앤 트레이드 · 3년 최대 14억",
+   "date": "2026-12-21",
+   "source": "https://www.yna.co.kr/view/AKR20261221075800007"
+  },
+  {
+   "id": "66112",
+   "name": "김기연",
+   "pos": "포수",
+   "kind": "트레이드",
+   "from": "doosan",
+   "to": "kt",
+   "detail": "사인 앤 트레이드",
+   "date": "2026-12-21",
+   "source": "https://www.yna.co.kr/view/AKR20261221075800007"
+  },
+  {
+   "id": "52208",
+   "name": "천현재",
+   "pos": "외야수",
+   "kind": "트레이드",
+   "from": "doosan",
+   "to": "kt",
+   "detail": "사인 앤 트레이드",
+   "date": "2026-12-21",
+   "source": "https://www.yna.co.kr/view/AKR20261221075800007"
+  },
+  {
+   "name": "박성웅",
+   "pos": "투수",
+   "kind": "영입",
+   "from": null,
+   "to": "kt",
+   "detail": "울산 웨일즈에서 · 연봉 4000만",
+   "date": "2026-12-21",
+   "source": "https://www.news1.kr/sports/baseball/6393721"
+  },
+  {
+   "id": "77446",
+   "name": "백정현",
+   "pos": "투수",
+   "kind": "은퇴",
+   "from": "samsung",
+   "to": null,
+   "detail": "현역 은퇴",
+   "date": "2026-12-21",
+   "source": "https://www.newspim.com/news/view/20261221001123"
+  }
+ ],
+ "foreign_note": "외국인·아시아쿼터 선수의 다음 시즌 계약 상태. status: 재계약(화면 '잔류'), 신규('영입'), 결별(보류 명단 제외·다른 리그 이적 등, '결별'), 미계약(보류 명단에 있지만 계약 발표 전). 공식 발표·보류선수 명단 공시 기사로 확인된 것만 적고, 금액·날짜가 기사에 없으면 비워 둠. id는 KBO 선수 id(새 선수는 없음). full: 아직 KBO 선수 id가 없는 선수의 풀네임(기사 표기). id가 있는 선수의 풀네임은 data/foreign_names.json.",
+ "foreign": {
+  "samsung": [
+   {
+    "name": "마타",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 90만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218133800007",
+    "full": "브라이언 마타",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218133800007"
+   },
+   {
+    "name": "오러클린",
+    "id": "56464",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 20만 달러",
+    "date": "2026-12-07",
+    "source": "https://www.wikitree.co.kr/articles/1181123"
+   },
+   {
+    "name": "페덱",
+    "id": "56459",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-05",
+    "note": "일본 지바 롯데",
+    "source": "https://www.wikitree.co.kr/articles/1181123"
+   },
+   {
+    "name": "후라도",
+    "id": "53375",
+    "type": "외국인",
+    "status": "재계약",
+    "source": "https://www.yna.co.kr/view/AKR20261217090400007",
+    "term": "총액 170만 달러",
+    "date": "2026-12-17"
+   },
+   {
+    "name": "디아즈",
+    "id": "54400",
+    "type": "외국인",
+    "status": "재계약",
+    "source": "https://www.yna.co.kr/view/AKR20261217090400007",
+    "term": "총액 140만 달러",
+    "date": "2026-12-17"
+   },
+   {
+    "name": "사토시",
+    "type": "아시아쿼터",
+    "status": "미계약",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56474"
+   }
+  ],
+  "kia": [
+   {
+    "name": "네일",
+    "id": "54640",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 180만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "올러",
+    "id": "55633",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 150만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "카스트로",
+    "id": "56626",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 130만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "시라카와",
+    "id": "54843",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   }
+  ],
+  "lotte": [
+   {
+    "name": "레이예스",
+    "id": "54529",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 180만 달러",
+    "date": "2026-11-26",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "로드리게스",
+    "id": "56531",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 130만 달러",
+    "date": "2026-12-11",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "비슬리",
+    "id": "56523",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-12-11",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "이이무라",
+    "id": "56503",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 20만 달러",
+    "date": "2026-12-05",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   }
+  ],
+  "ssg": [
+   {
+    "name": "아빌라",
+    "id": "56801",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "최대 2년 총액 310만 달러",
+    "date": "2026-10-16",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "리차드슨",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-12",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "라이언 리차드슨",
+    "full_source": "https://isplus.com/article/view/isp202611120193"
+   },
+   {
+    "name": "이와시타",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 15만 달러",
+    "date": "2026-11-29",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "이와시타 다이키",
+    "full_source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "하인즈",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 8000달러",
+    "date": "2026-12-02",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "리스 하인즈",
+    "full_source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "에레디아",
+    "id": "53827",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-02",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "해치",
+    "id": "56855",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "타케다",
+    "id": "56823",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "hanwha": [
+   {
+    "name": "왓슨",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-11",
+    "source": "https://isplus.com/article/view/isp202611110107",
+    "full": "트로이 왓슨",
+    "full_source": "https://www.mediapen.com/news/view/1139120"
+   },
+   {
+    "name": "숄튼스",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 5000달러",
+    "date": "2026-11-22",
+    "source": "https://www.koreatimes.co.kr/sports/20261122/eagles-sign-ex-mlb-pitcher-scholtens",
+    "full": "제시 숄튼스",
+    "full_source": "https://www.mediapen.com/news/view/1139120"
+   },
+   {
+    "name": "페어차일드",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 80만 달러",
+    "date": "2026-12-23",
+    "source": "https://www.starnewskorea.com/sports/2026/12/23/2026122310310448736",
+    "full": "스튜어트 페어차일드",
+    "full_source": "https://www.starnewskorea.com/sports/2026/12/23/2026122310310448736"
+   },
+   {
+    "name": "왕옌청",
+    "id": "56719",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "source": "https://isplus.com/article/view/isp202611110107"
+   },
+   {
+    "name": "페라자",
+    "id": "54730",
+    "type": "외국인",
+    "status": "결별",
+    "source": "https://www.news1.kr/sports/baseball/6396279",
+    "date": "2026-12-23"
+   },
+   {
+    "name": "화이트",
+    "id": "56724",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "짐머맨",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56799"
+   }
+  ],
+  "kiwoom": [
+   {
+    "name": "알칸타라",
+    "id": "69045",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "데이비슨",
+    "id": "54944",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "히우라",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 80만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher",
+    "full": "케스턴 히우라",
+    "full_source": "https://www.xportsnews.com/article/2220949"
+   },
+   {
+    "name": "후쿠타니",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher",
+    "full": "후쿠타니 코지",
+    "full_source": "https://www.xportsnews.com/article/2220949"
+   },
+   {
+    "name": "유토",
+    "id": "56348",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "kt": [
+   {
+    "name": "힐리어드",
+    "id": "56034",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 150만 달러",
+    "date": "2026-12-04",
+    "source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "대니엘",
+    "id": "56002",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 120만 달러",
+    "date": "2026-12-04",
+    "source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "소프",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 20만 달러",
+    "date": "2026-12-03",
+    "source": "https://isplus.com/article/view/isp202612040036",
+    "full": "루이스 소프",
+    "full_source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "로렌젠",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-12-22",
+    "source": "https://www.news1.kr/sports/baseball/6394807",
+    "full": "마이클 로렌젠",
+    "full_source": "https://www.news1.kr/sports/baseball/6394807"
+   },
+   {
+    "name": "로건",
+    "id": "55912",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "스기모토",
+    "id": "56011",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "nc": [
+   {
+    "name": "알렉산더",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 90만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218063551007",
+    "full": "제이슨 알렉산더",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218063551007"
+   },
+   {
+    "name": "줄리엔",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218063551007",
+    "full": "에드워드 줄리엔",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218063551007"
+   },
+   {
+    "name": "토다",
+    "id": "56911",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 21만 달러",
+    "date": "2026-12-01",
+    "source": "https://www.starnewskorea.com/sports/2026/12/14/2026121407115954303"
+   },
+   {
+    "name": "라일리",
+    "id": "55903",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-01",
+    "note": "미국 메츠",
+    "source": "https://www.wikitree.co.kr/articles/1179325"
+   },
+   {
+    "name": "테일러",
+    "id": "56966",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "블레인",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56950"
+   }
+  ],
+  "doosan": [
+   {
+    "name": "수아레즈",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-24",
+    "source": "https://www.mydaily.co.kr/page/view/2026112411151253050",
+    "full": "호세 수아레즈",
+    "full_source": "https://www.xportsnews.com/article/2224529"
+   },
+   {
+    "name": "타카다",
+    "id": "56212",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "source": "https://www.xportsnews.com/article/2224529"
+   },
+   {
+    "name": "잭로그",
+    "id": "55239",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "벤자민",
+    "id": "52043",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "세베리노",
+    "id": "56236",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "lg": [
+   {
+    "name": "오스틴",
+    "id": "53123",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 200만 달러",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "톨허스트",
+    "id": "55130",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 120만 달러",
+    "date": "2026-12-07",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "벡",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 8000달러",
+    "source": "https://isplus.com/article/view/isp202612070138",
+    "full": "트리스탄 벡",
+    "full_source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "케네디",
+    "id": "56168",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 20만 달러",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "카라스코",
+    "id": "56103",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ]
+ }
+}

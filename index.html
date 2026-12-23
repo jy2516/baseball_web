@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>큐런 Qrun · KBO 야구 뉴스·일정·플레이북</title>
+<!-- [SEO-01] 검색 결과에 보이는 제목·설명, 네이버 서치어드바이저 소유확인 -->
+<meta name="description" content="야구 볼 때는 큐런(Qrun). KBO 주요 뉴스, 경기 일정과 구장 날씨, 야구 용어·작전·구장을 정리한 플레이북까지 한눈에.">
+<meta name="naver-site-verification" content="2e5dc3d2eebb7822617d5c55e257b9539c0dba8d" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="큐런 Qrun">
+<meta property="og:title" content="큐런 Qrun · KBO 야구 뉴스·일정·플레이북">
+<meta property="og:description" content="야구 볼 때는 큐런(Qrun). KBO 주요 뉴스, 경기 일정과 구장 날씨, 야구 용어·작전·구장을 정리한 플레이북까지 한눈에.">
+<meta property="og:url" content="https://qrunkbo.com/">
+<meta property="og:image" content="https://qrunkbo.com/assets/og-qrun.png">
+<meta name="application-name" content="Qrun">
+<meta name="apple-mobile-web-app-title" content="Qrun">
+<!-- [APP-01] 홈 화면에 추가: 아이콘·앱 설정 (아이폰 사파리, 안드로이드 크롬) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/qrun-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F5EF">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- [FONT-01] 글꼴: Pretendard (OFL 무료). 화면에 쓰인 글자만 조금씩 받아 와서 가벼워요 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>
+/* [PC-08] PC면 맨 처음부터 휴대폰 화면을 가리고 PC 화면이 준비되면 보여 줌 (휴대폰 화면이 비쳤다가 바뀌지 않게). 휴대폰에서는 아무 일도 안 함.
+   가리는 동안 body에 pc-wait가 붙고(css/style.css, css/pc.css), 준비되면 js/pc.js가 뗌. 8초가 지나도 준비가 안 되면 휴대폰 화면으로 보여 줌 */
+// PC로 보는 기준: 마우스를 쓰는 폭 1024px 이상 화면. 휴대폰·태블릿, 좁게 줄인 창은 휴대폰 화면 (mlb/index.html도 같은 기준)
+var pcMq=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
+function pcCss(){return pcCss.p=pcCss.p||new Promise(function(ok){document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'css/pc.css',onload:function(){ok(true)},onerror:function(){ok(false)}}))})}
+function pcGiveUp(){if(document.body.classList.contains('pc-wait'))document.body.classList.remove('pc','pc-wait')}
+if(pcMq.matches){document.body.classList.add('pc','pc-wait');pcCss();setTimeout(pcGiveUp,8000)}
+</script>
+<div id="app">
+  <header id="topbar"><button id="menu" aria-label="이 화면 링크 공유"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button id="back" aria-label="뒤로">‹</button><a id="brand" href="#/home" aria-label="큐런 홈"><img src="assets/qrun-wordmark.svg" alt="Qrun"></a><h1 id="title">홈</h1><button class="badge" id="asof" type="button" aria-haspopup="dialog" aria-expanded="false">불러오는 중</button></header>
+  <main id="view"></main>
+  <nav id="tabbar">
+    <a href="#/home" data-tab="home"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></span>홈</a>
+    <a href="#/games" data-tab="games"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.8 1l10-6.4a1.2 1.2 0 0 0 0-2l-10-6.4A1.2 1.2 0 0 0 8 5.6z"/></svg></span>경기</a>
+    <a href="#/playbook" data-tab="playbook"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg></span>플레이북</a>
+    <a href="#/more" data-tab="more"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg></span>더보기</a>
+  </nav>
+</div>
+<script src="js/data.js"></script>
+<script src="js/analysis.js"></script> <!-- 분석 글 (플레이북) -->
+<script src="js/metrics.js"></script> <!-- 지표 목록 (이름·식·소수점). 분석 글이 읽음 -->
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/real.js"></script>
+<script src="js/pc.js"></script> <!-- PC 전용 화면 바탕: 이 줄과 맨 위 [PC-08]을 함께 지우면 PC에서도 지금 화면만 나와요 -->
+<script src="js/minigame.js"></script> <!-- 플레이북 이번주 미니게임: 이 줄을 지우면 기능이 빠져요 -->
+</body>
+</html>

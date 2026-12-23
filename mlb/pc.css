@@ -1,0 +1,64 @@
+/* [MLB-06] MLB 화면의 PC 배치. 마우스를 쓰는 폭 1024px 이상에서만 적용 (mlb/index.html의 media).
+   내용은 휴대폰과 같은 mlb.js가 그리고 여기서는 자리만 나눔. 새 화면은 #mlb-page[data-p="이름"] 으로 시작하기
+   글자 크기·줄간격 단계와 맨 위 줄 자리는 KBO PC 화면(css/pc.css [TYPE-02], #tabbar)과 같게 */
+body{--fs-tag:12px;--side:max(32px,calc(50% - 660px));background:var(--bg)}
+#app{max-width:none;padding-bottom:0}
+main{padding:0 var(--side)}
+#mlb-page{padding:28px 0 56px}
+#mlb-page h2{font-size:18px}
+
+/* 맨 위 줄: 로고 + 메뉴. KBO 화면으로 넘어가도 메뉴가 같은 자리에서 시작 */
+#topbar{height:68px;padding:0 var(--side)}
+#tabbar{top:0;bottom:auto;left:calc(50% - 414px);transform:none;width:auto;max-width:none;height:68px;gap:0;border:0;background:none;z-index:6}
+#tabbar a{flex:none;flex-direction:row;padding:0 14px;font-size:16px}
+#tabbar a .ic{display:none}
+#tabbar a:hover{color:#12224A}
+#tabbar a.on{box-shadow:inset 0 -3px #12224A}
+@media (max-width:1439px){#tabbar{left:max(50% - 357px,272px)}#tabbar a{padding:0 12px}} /* 272 = 로고와 KBO·MLB 단추 폭 */
+
+/* 뉴스: 두 줄로 나란히 */
+[data-p="news"] #mlb-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding:8px 24px}
+[data-p="news"] #mlb-news .row{align-items:flex-start;padding:16px 0}
+[data-p="news"] #mlb-news .row:last-child,[data-p="news"] #mlb-news .row:nth-last-child(2):nth-child(odd){border-bottom:0}
+#mlb-news .row:hover b{text-decoration:underline;text-underline-offset:3px}
+#mlb-news .muted{font-size:13px}
+
+/* 구단: 왼쪽 지구본, 오른쪽 지구별 구단 */
+[data-p="teams"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:32px;align-items:start}
+[data-p="teams"] .mt-globe{grid-column:1;grid-row:1/3;margin:0;padding:28px 24px 24px}
+[data-p="teams"] .mt-globe canvas{max-width:540px}
+[data-p="teams"] .mt-globe p{margin-top:12px;font-size:16px;line-height:1.45}
+[data-p="teams"] .mt-seg,[data-p="teams"] .mt-list{grid-column:2}
+[data-p="teams"] .mt-seg button{font-size:16px}
+[data-p="teams"] .mt-h{margin:24px 0 10px;font-size:16px}
+[data-p="teams"] .mt-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+[data-p="teams"] .mt-grid a{gap:8px;padding:16px 2px 14px;font-size:14px}
+[data-p="teams"] .mt-grid a:hover{border-color:var(--team)}
+[data-p="teams"] .mt-ab{width:46px;height:46px;font-size:14px}
+
+/* 구단페이지: 왼쪽 구단 소개·우승·순위, 오른쪽 뉴스·공식 홈페이지 */
+[data-p="team"]{columns:2;column-gap:32px}
+[data-p="team"]>*{break-inside:avoid}
+[data-p="team"]>h2{break-after:avoid}
+[data-p="team"]>h2:nth-of-type(3){break-before:column;margin-top:0}
+[data-p="team"] .hero.hx{padding:26px;border-width:2px}
+[data-p="team"] .hx-nm{font-size:28px}
+[data-p="team"] .hx-sub{font-size:14px}
+[data-p="team"] .hx-strip b{font-size:22px}
+[data-p="team"] .mt-ab.big{width:84px;height:84px;font-size:28px}
+[data-p="team"] .mt-st{font-size:14px}
+
+/* 규칙: 왼쪽 경기 중, 오른쪽 시즌·선수 이동 */
+[data-p="rules"]{columns:2;column-gap:32px}
+[data-p="rules"]>h2{break-after:avoid}
+[data-p="rules"]>h2:nth-of-type(2){break-before:column;margin-top:0}
+[data-p="rules"] .mr{padding:8px 24px}
+[data-p="rules"] .mr details{padding:16px 0}
+[data-p="rules"] .mr summary::after{font-size:18px}
+
+/* 글씨가 작아 보이지 않게: 본문은 14, 보조 설명은 13 (12는 태그만) */
+.mt-topic .chip,.mt-links a,[data-p="team"] :is(.mt-park,.hx-say),.mt-ws :is(summary,p){font-size:14px}
+[data-p="team"] :is(.hx-strip small,.hx-cap),.mt-note,.mr summary span{font-size:13px}
+[data-p="team"] :is(.hx-sub,.hx-say){line-height:1.45}
+[data-p="team"] .hx-nm{line-height:1.25}
+.mt-ws p{line-height:1.65}

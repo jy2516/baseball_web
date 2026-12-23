@@ -1,0 +1,28 @@
+# PR마다 두 가지를 봄.
+#   1. 있으면 안 되는 기록(점수·선수 기록 등)이 섞였는지, 저장된 값이 정상인지 (scripts/check_site.py)
+#   2. 모든 화면이 막힘·오류 없이 열리는지 (scripts/check_pages.js)
+name: 사이트 점검
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 데이터 검사
+        run: python3 scripts/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 화면 점검
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node scripts/check_pages.js
