@@ -740,7 +740,7 @@ function logPage(){
   page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   const get=(f,as)=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r[as]()});
   Promise.all([get('pr_counts.json','json').catch(()=>null),get('UPDATE.md','text')]).then(([n,up])=>{
-    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
+    const box=$view.querySelector('.md');if(!box)return;box.classList.replace('muted','rd');
     box.innerHTML=prChart(n)+'<h2 class="log-info">주요 업데이트</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>');
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
@@ -748,7 +748,7 @@ function logPage(){
 function aboutPage(){
   page('서비스 소개','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
+    const box=$view.querySelector('.md');if(!box)return;box.classList.replace('muted','rd');
     const body=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').trim();
     box.innerHTML=body?mdHtml(body):'<p class="muted">소개 글 없음</p>';
     abSlider(box);
