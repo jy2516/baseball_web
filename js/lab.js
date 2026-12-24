@@ -91,7 +91,7 @@ const Lab=(()=>{
       poly([[-.216,.43,0],[.216,.43,0],[.216,.216,0],[0,0,0],[-.216,.216,0]],'#fff');
       back={w,h,d,c};return c}
     function draw(){
-      const {ball:b,base:n}=S.r,t=b.t*S.u,label=(g,s,x,y,al)=>{g.font='600 12px "Pretendard Variable",Pretendard,sans-serif';g.textAlign=al;g.fillStyle='#4a5470';g.fillText(s,x,y)};
+      const {ball:b,base:n}=S.r,t=b.t*S.u,label=(g,s,x,y,al)=>{g.font='13px "Qrun Hand","Pretendard Variable",Pretendard,sans-serif';g.textAlign=al;g.fillStyle='#4a5470';g.fillText(s,x,y)};
       {const [g,w,h,d]=fit(front),k=Math.min(w/1.75,h/1.66),X=w/2,Y=h-12,hz=Y-EYE*k; // k: 홈플레이트 앞에서 1m의 픽셀
         const pr=p=>{const s=k*(HOME+CAM)/(p[1]+CAM);return[X+p[0]*s,hz+(EYE-p[2])*s,s]};
         g.drawImage(scene(w,h,d,pr,hz),0,0,w,h);
@@ -153,7 +153,7 @@ const Lab=(()=>{
     dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))turnTo(e)};
     dial.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();change({dir:(S.dir+d+540)%360-180})}};
     $('table').innerHTML='<tr><th>구종</th><th>옆 실제</th><th>옆 계산</th><th>낙하 실제</th><th>낙하 계산</th></tr>'+TYPES.map(t=>`<tr><td>${t.name}</td><td>${cm(t.sideReal)}cm</td><td>${cm(t.r.side)}cm</td><td>${cm(t.dropReal)}cm</td><td>${cm(t.r.drop)}cm</td></tr>`).join('');
-    pick(id||'fastball');missions();new ResizeObserver(()=>{if(box.isConnected)draw()}).observe(front);
+    pick(id||'fastball');missions();new ResizeObserver(()=>{if(box.isConnected)draw()}).observe(front);document.fonts?.ready.then(()=>{if(box.isConnected&&!raf)draw()}); // 손글씨를 받은 뒤 그림 속 글자를 다시 그림
     return{pick};
   }
 

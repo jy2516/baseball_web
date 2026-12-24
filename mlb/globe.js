@@ -33,7 +33,7 @@ function mlbGlobe(cv,{league,onLeague,onPick}){
   const flag=(t,x,y,k)=>{const left=x>CX+60,d=left?-1:1,s=k<.45?k/.45*1.18:k<.72?1.18-(k-.45)/.27*.22:.96+(k-.72)/.28*.04,w=Math.sin(now()/170)*(1-k)*3;
     cx.save();cx.translate(x,y);cx.scale(s,s);cx.lineWidth=2;cx.strokeStyle=INK;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-1.4,-20,.4,-42);cx.stroke();
     cx.fillStyle=t.color;cx.beginPath();cx.moveTo(0,-41);cx.quadraticCurveTo(d*26,-38,d*54,-29.5+w);cx.quadraticCurveTo(d*24,-22,-d*.6,-18);cx.closePath();cx.fill();cx.stroke();
-    cx.fillStyle=t.fg||'#fff';cx.font='17px "Covered By Your Grace",Pretendard,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t.ab,d*18,-29);cx.restore()};
+    cx.fillStyle=t.fg||'#fff';cx.font='12.5px "Qrun Hand",Pretendard,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t.ab,d*18,-29);cx.restore()};
   function draw(){
     sh=calm?0:Math.floor(now()/130)%5*1.3;
     cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=INK;cx.lineWidth=2;
@@ -74,6 +74,6 @@ function mlbGlobe(cv,{league,onLeague,onPick}){
     v=calm?0:Math.max(-.22,Math.min(.22,v));if(Math.abs(v)<=.002)v=v<0?-.0021:.0021;run()};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   if(!calm){yaw-=2.6;glide(-face(league),0,1000)}else draw(); // 열 때 한 번 돌면서 나타남
-  document.fonts?.load('17px "Covered By Your Grace"').then(run,()=>{}); // 깃발 글씨
+  document.fonts?.load('12.5px "Qrun Hand"').then(run,()=>{}); // 깃발 글씨
   return{show(l){lg=l;sel=null;glide(near(l)+(near(l)>yaw||calm?0:2*PI),0,750)}};
 }

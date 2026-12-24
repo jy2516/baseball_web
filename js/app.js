@@ -60,8 +60,9 @@ function setTheme(code){
 function page(title,html,{tab,back=false,teamCode=null,pc=false}={}){
   document.body.classList.toggle('pc',pc||document.body.classList.contains('pc-wait')); // [PC-01] PC 전용 화면만 pc:true (js/pc.js). 준비 중(pc-wait)에는 PC 틀 유지
   $title.textContent=title;$view.innerHTML=html;
+  $view.querySelectorAll('.an-th').forEach(Crayon.thumb);const pf=$view.querySelector('.pbf');if(pf)Crayon.mount(pf,'field',(w,h,k)=>Crayon.field(w,k)); // [DOODLE-02] 분석 글 막대와 야구장은 크레파스로
   // 홈 제목은 마크와 한 덩어리로: 사이트 이름은 굵게, 홈은 회색으로 한 단계 낮춰요
-  if(title==='Qrun 홈') $title.innerHTML='<span class="lg-sw"><b aria-current="page">KBO</b><a href="mlb/">MLB<svg class="lg-beta" viewBox="-2 8 156 81" aria-label="beta" role="img"><path d="M10.5 87.3Q4.8 87.3 1.9 83.8Q-1.1 80.2 -1.1 74Q-1.1 69.1 0.6 62.4Q2.3 55.7 5.1 48.4Q7.9 41 11.4 34Q14.8 26.9 18.4 21.1Q22 15.4 25.2 12Q28.4 8.6 30.7 8.6Q32.7 8.6 33.7 10.9Q34.7 13.2 34.8 15.5Q34.8 18.3 33.6 22.3Q32.4 26.3 30.2 30.8Q28 35.3 25.1 39.7Q22.2 44.1 18.8 47.7Q15.3 51.3 11.6 53.4Q10.9 54.7 9.9 57.9Q8.8 61.1 8 65.2Q7.1 69.3 7.1 73.4Q7.1 77.4 8.2 80.2Q9.4 83.1 12.3 83.1Q14.9 83.1 17.9 80.7Q20.9 78.3 22.8 74.9Q19.1 72.9 17.2 69.3Q15.3 65.7 15.3 61.7Q15.3 56.8 18 53.8Q20.6 50.8 24.4 50.8Q27.6 50.8 29.7 53.2Q31.8 55.7 31.8 60.8Q31.8 63.7 31.1 67Q30.3 70.2 28.8 73.4Q29.3 73.4 29.6 73.5Q30 73.5 30.6 73.5Q34.1 73.5 36.6 71.6Q39.1 69.7 40.8 67.1Q42.5 64.5 43.5 62.4L45 64.5Q42.5 70.4 38.9 73.5Q35.2 76.6 29.3 76.6Q28.8 76.6 28.2 76.6Q27.7 76.6 27.2 76.5Q24.4 81 20.2 84.2Q16.1 87.3 10.5 87.3ZM24.5 71.6Q25.4 69.6 25.9 67.5Q26.3 65.5 26.3 63.1Q26.3 59.5 25.5 57.8Q24.6 56.1 23.4 56.1Q22.1 56.1 21.2 57.9Q20.2 59.7 20.2 62.2Q20.2 64.3 21.1 67.1Q22 69.9 24.5 71.6ZM13.5 47.1Q16 44.8 18.4 41.8Q20.7 38.7 22.8 35.3Q24.8 32 26.4 28.8Q27.9 25.5 28.9 22.8Q29.9 20.2 30.1 18.6Q30.1 18.4 30.1 18.2Q30.1 18.1 30.1 18Q29.2 18.3 27.2 20.9Q25.1 23.5 22.6 27.6Q20 31.8 17.6 36.8Q15.2 41.9 13.5 47.1ZM52.5 84.4Q46.1 84.4 42.7 81Q39.2 77.5 39.2 72.3Q39.2 67.9 41.5 63Q43.7 58 47.5 53.6Q51.3 49.3 55.9 46.6Q60.5 43.9 65.1 43.9Q67.7 43.9 70.1 45.2Q72.4 46.6 72.4 50.6Q72.4 54.4 70.2 57.7Q68 61 64.3 63.6Q60.6 66.2 56.2 67.8Q51.7 69.5 47.2 70Q47.1 70.4 47.1 70.8Q47 71.3 47 72.3Q47 72.8 47.2 74Q47.3 75.3 48 76.7Q48.7 78.1 50.3 79.1Q51.9 80.1 54.7 80.1Q58.9 80.1 63.2 77.8Q67.4 75.4 71.2 71.5Q74.9 67.6 77.4 62.8L79.4 64.4Q76.7 70.4 72.5 74.9Q68.2 79.4 63.1 81.9Q57.9 84.4 52.5 84.4ZM48.3 66.3Q50.9 66 54.1 64.5Q57.3 63 60.3 60.7Q63.2 58.4 65.1 55.6Q67 52.9 67 50.1Q67 49 66.6 48.6Q66.2 48.2 65.3 48.2Q63 48.2 60.5 49.9Q58 51.5 55.6 54.1Q53.2 56.8 51.3 60Q49.4 63.2 48.3 66.3ZM84.1 84.6Q79.7 84.6 77 82Q74.3 79.4 74.3 74.1Q74.3 70 75.8 63.9Q77.4 57.8 79.8 51.3Q79.1 51.1 78.2 50.9Q77.2 50.8 76.3 50.4V47.3Q77.9 47.5 79 47.6Q80 47.7 81.1 47.8Q83.2 42.5 85.7 37.5Q88.1 32.6 90.5 28.7Q93 24.8 95.2 22.5Q97.4 20.3 99.1 20.3Q100.1 20.3 101 21Q101.9 21.8 101.9 23.2Q101.9 25.2 99.8 28.9Q97.8 32.6 94.8 37.5Q91.8 42.5 89 48.1Q89.8 48.1 90.6 48.1Q91.4 48.1 92.1 48.1Q96.5 48.1 100 47.9Q103.6 47.8 107.3 47.4V50.7Q101.8 51.2 97.2 51.5Q92.6 51.8 88.4 51.9Q88.1 51.9 87.8 51.9Q87.5 51.9 87.2 51.9Q85.1 56.8 83.5 61.9Q82 67.1 82 72Q82 76.1 83.3 77.8Q84.6 79.5 87.4 79.5Q92.4 79.5 97.7 75Q102.9 70.4 106.8 62.6L108.2 63.6Q105.6 69.5 101.8 74.3Q97.9 79.1 93.4 81.8Q88.9 84.6 84.1 84.6ZM109.4 84.7Q106.1 84.7 103.7 82.5Q101.2 80.3 101.2 75.9Q101.2 72.4 102.8 68.3Q104.4 64.2 107.2 60.2Q110 56.2 113.6 53Q117.2 49.7 121.3 47.7Q125.4 45.7 129.5 45.7Q133.8 45.7 136.8 47.9Q139.8 50.1 139.8 53.7Q139.8 56.4 137.9 57.6Q136 58.8 133.4 58.3Q133.6 57.4 133.8 56.5Q133.9 55.6 133.9 54.6Q133.9 52.6 133.1 51Q132.3 49.4 129.7 49.4Q126.9 49.4 124 51.3Q121.1 53.2 118.4 56.2Q115.8 59.3 113.7 62.9Q111.6 66.6 110.4 70.1Q109.2 73.6 109.2 76.4Q109.2 79.6 111.5 79.6Q113.8 79.6 116.6 77.3Q119.4 75.1 122.2 71.7Q125.1 68.3 127.7 64.8Q130.3 61.2 132.2 58.7Q132.5 58.2 133 58.2Q133.4 58.3 134.6 58.6Q135.7 59 136.7 59.7Q137.7 60.4 137.7 61.5Q137.7 62.5 136.8 64Q136 65.6 134.8 67.4Q133.7 69.3 132.8 71.2Q132 73 132 74.7Q132 76 132.7 77.2Q133.4 78.3 135 78.3Q137.4 78.3 141.8 74.8Q146.1 71.2 150.6 62.7L152.5 64.6Q150.1 70 146.8 74.2Q143.4 78.3 139.7 80.7Q136 83 132.2 83Q128.1 83 126.1 80.4Q124.1 77.8 123.9 74.8Q123.9 74.6 123.9 74.5Q123.9 74.4 123.9 74.3Q119.9 79.1 116.6 81.9Q113.2 84.7 109.4 84.7Z"/></svg></a></span>'; // [MLB-01] 로고 옆에 KBO·MLB 단추. MLB는 따로 만든 화면(mlb/index.html)
+  if(title==='Qrun 홈') $title.innerHTML='<span class="lg-sw"><b aria-current="page">KBO</b><a href="mlb/">MLB<i class="lg-beta">beta</i></a></span>'; // [MLB-01] 로고 옆에 KBO·MLB 단추. MLB는 따로 만든 화면(mlb/index.html)
   // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+이름, 안쪽 화면은 ‹+이름. 공유 버튼은 오른쪽 끝
   document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 안쪽 화면에는 사이트 로고 안 붙임
   // [UX-09] 오른쪽 위: 구단 일정 화면에만 공유 버튼. 탭 첫 화면은 비움 (화면 이동은 아래 탭바)
@@ -95,14 +96,14 @@ function home(){ // [HOME-01]
   page('Qrun 홈',`
     ${pcQrHtml()}${a2hsHtml()}
     <div class="pch-scene"></div> <!-- [HOME-02] js/board.js -->
-    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
-    <div class="news-sl">${newsCards()}</div>
+    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 손으로 그린 신문 한 장 -->
+    <div class="np">${newsPaper()}</div>
     ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
     ${standingsHtml()}
     <h2 id="sec-links">야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
-  Board.mount(document.querySelector('.pch-scene'));newsSlider();
+  Board.mount(document.querySelector('.pch-scene'));newsMount();
 }
 /* [HOME-12] KBO 최종 순위: 끝난 시즌의 공식 최종 순위 한 표 (data/standings.json, 자동으로 바뀌지 않음).
    KBO 최종 순위는 포스트시즌 결과를 반영해서(한국시리즈 우승팀 1위, 준우승팀 2위) 승률 순과 다를 수 있음 → 다시 정렬하지 않음 */
@@ -115,27 +116,23 @@ function standingsHtml(){
     </table></div><div class="note" id="st-note">포스트시즌 결과를 반영한 최종 순위 · 승·패·무·승률은 정규시즌 · 출처 <a href="${esc(S.source)}" target="_blank" rel="noopener">KBO 공식 홈페이지</a></div>`;
 }
 /* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 둔 data/news.json.
-   제목·언론사·시간·원문 링크만 보여 줌. 받기 전·실패하면 회색 자리만 */
-let NEWS_LIVE=null;
+   신문 한 장에 제목·언론사·시간·원문 링크만 보여 줌. 받은 순서 그대로 */
+let NEWS_LIVE=null, NEWS_AT=null;
 const newsAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
-function newsCards(){
-  const list=(NEWS_LIVE||[]).slice(0,5),n=list.length;
-  const cards=list.length?list.map((x,i)=>`<a class="news-card" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="news-tag">${esc(x.press)}</span><b>${esc(x.title)}</b><span class="news-time">${newsAgo(x.time)}</span><small>${i+1} / ${n}</small></a>`)
-    :[`<div class="news-card ph"><span class="news-tag">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</span></div>`]; // [DATA-00] 비었으면 한 장만, 가짜 줄 없이
-  return `<div class="news-track" aria-label="주요 뉴스">${cards.join('')}</div><div class="news-dots" aria-hidden="true">${n>1?'<b></b>'.repeat(n):''}</div>`;
+function newsPaper(){
+  const list=(NEWS_LIVE||[]).slice(0,5),day=NEWS_AT?.slice(0,10);
+  const art=(x,cls='')=>`<a class="np-a${cls}" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><small>${esc(x.press)} · ${newsAgo(x.time)}</small>${cls?'<span class="np-pic" aria-hidden="true"></span>':''}</a>`;
+  return `<div class="np-m"><b>야구 신문</b><span>네이버 뉴스 검색 결과${day?`<br>${+day.slice(5,7)}월 ${+day.slice(8)}일 ${'일월화수목금토'[new Date(day+'T00:00:00Z').getUTCDay()]}요일`:''}</span></div>`
+    +(list.length?`<div class="np-w">${art(list[0],' np-top')}<div class="np-g">${list.slice(1).map(x=>art(x)).join('')}</div></div>`
+    :`<p class="np-no">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</p>`); // [DATA-00] 비었으면 가짜 줄 없이
 }
-/* 카드 넘기기: 손으로 밀어 넘기고, 가만히 두면 4초마다 다음 장. 손대면 자동 넘김 멈춤 */
-function newsSlider(){
-  const box=document.querySelector('.news-sl');if(!box)return;
+/* 뉴스를 한 번만 받아 오고, 종이와 그림(js/crayon.js)을 깖. 그림은 특정 기사와 상관없는 도시 속 야구장 */
+function newsMount(){
+  const box=document.querySelector('.np');if(!box)return;
   if(!NEWS_LIVE) fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))
-    .then(d=>{NEWS_LIVE=d.items||[];if(box.isConnected){box.innerHTML=newsCards();newsSlider()}});
-  const tr=box.querySelector('.news-track');
-  const dots=[...box.querySelectorAll('.news-dots b')],cards=[...tr.children];let cur=0,stop=false;
-  const mark=()=>{const w=cards[0].offsetWidth+10;cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
-  tr.addEventListener('scroll',mark,{passive:true});['pointerdown','touchstart','wheel'].forEach(e=>tr.addEventListener(e,()=>stop=true,{passive:true}));
-  mark();if(!NEWS_LIVE||!NEWS_LIVE.length)return;
-  const t=setInterval(()=>{if(!tr.isConnected)return clearInterval(t);if(stop||document.hidden)return;
-    const n=(cur+1)%cards.length;tr.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})},4000);
+    .then(d=>{NEWS_LIVE=d.items||[];NEWS_AT=d.updated;const now=document.querySelector('.np');if(now){now.innerHTML=newsPaper();newsMount()}});
+  Crayon.mount(box,'paper',Crayon.paperBg);
+  const pic=box.querySelector('.np-pic');if(pic)Crayon.mount(pic,'city',Crayon.city);
 }
 
 /* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 data/schedule.json에서). data/fa_market.json은 직접 적는 파일이에요.
@@ -342,19 +339,8 @@ function pbField(){
   const spot=o=>`<a class="pbf-spot" href="#/playbook/at/${o.k}" aria-label="${o.t}">
     ${o.x?`<circle class="pbf-ring" cx="${o.x}" cy="${o.y}" r="16"/><circle cx="${o.x}" cy="${o.y}" r="28" fill="transparent"/>`:''}${tag(o.lx,o.ly,o.t)}</a>`; // 위치 표시가 필요 없는 수비·벤치·구장은 동그라미 없이 이름표만
   return `<div class="pbf"><svg viewBox="0 32 320 254" role="img" aria-label="야구장 그림">
-    <path class="pbf-grass" d="M160 240 L19 99 A200 200 0 0 1 301 99 Z"/>
-    <path class="pbf-warn" d="M19 99 A200 200 0 0 1 301 99" fill="none"/>
-    <path class="pbf-dirt" d="M160 240 L71.6 151.6 A125 125 0 0 1 248.4 151.6 Z"/>
-    <rect class="pbf-grass" x="131" y="156" width="58" height="58" transform="rotate(45 160 185)"/>
-    <path class="pbf-line" d="M160 240 L19 99 M160 240 L301 99"/>
-    <path class="pbf-base" d="M160 240 L215 185 L160 130 L105 185 Z" fill="none"/>
-    <rect class="pbf-bag" x="209" y="179" width="10" height="10" transform="rotate(45 214 184)"/>
-    <rect class="pbf-bag" x="155" y="125" width="10" height="10" transform="rotate(45 160 130)"/>
-    <rect class="pbf-bag" x="101" y="179" width="10" height="10" transform="rotate(45 106 184)"/>
-    <circle class="pbf-dirt" cx="160" cy="240" r="13"/><path class="pbf-bag" d="M155 236 h10 v4 l-5 5 l-5 -5 z"/>
-    
     <a class="pbf-spot" href="#/playbook/pitch" aria-label="${PLAYBOOK.pitch.title}">
-      <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/><circle class="pbf-dirt" cx="160" cy="186" r="11"/><rect class="pbf-bag" x="155" y="184" width="10" height="3"/>
+      <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/>
       <circle cx="${f.x}" cy="${f.y}" r="28" fill="transparent"/>${tag(f.lx,f.ly,'구종')}</a>
     ${PB_SPOTS.map(spot).join('')}
   </svg></div>`;
@@ -709,7 +695,7 @@ function mdHtml(t){
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
     const IMG=/!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)/g; // [MORE-14] 그림만 있는 줄: ![설명](assets/…). 한 줄에 여러 개면 나란히
-    if(line.trim()&&!line.replace(IMG,'').trim()){const ims=[...line.matchAll(IMG)].map(m=>`<img class="md-img${/wordmark/.test(m[2])?' md-wm':''}" src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">`);
+    if(line.trim()&&!line.replace(IMG,'').trim()){const ims=[...line.matchAll(IMG)].map(m=>`<img class="md-img${/doodle/.test(m[2])?' md-wm':''}" src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">`);
       out+=ims.length>1?`<div class="md-imgs">${ims.join('')}</div>`:ims[0];continue}
     if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue} // 구분선: ---
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
@@ -918,7 +904,7 @@ function more(sub,arg){
 /* [UX-11] 찾는 화면 없음: 없는 주소, 화면 오류, 사이트 밖 없는 파일(404.html이 이리로 보냄) 모두 이 화면 하나.
    사이트 로고 + 홈으로 가기만 */
 function notFound(){
-  page('찾는 화면 없음',`<div class="lost"><img class="lost-logo" src="assets/qrun-wordmark.svg" alt="Qrun">
+  page('찾는 화면 없음',`<div class="lost"><img class="lost-logo" src="assets/qrun-doodle.svg" alt="Qrun">
     <a class="btn-ok" href="#/home">홈으로 가기</a></div>`,{back:true});
 }
 /* ---------- 라우터 ---------- */
