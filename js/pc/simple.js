@@ -27,7 +27,9 @@
     dress('pcx-cols');toItem(s==='at'?null:item);
   };
 
-  PC_PAGES['play']=()=>{play();dress('pcx-play')};
+  PC_PAGES['play']=()=>{ // 게임 셋과 '플레이북에서 놀기'를 한 판에 넣어 스크롤 없이 보이게
+    play();const lab=document.createElement('section');lab.id='g-lab';lab.append(...$view.querySelectorAll(':scope>h2,:scope>.lab-card'));
+    document.getElementById('play').append(lab);dress('pcx-play')};
 
   const MORE={avatar:null,fav:'pcx-fav',homepages:'pcx-home',about:'pcx-read',log:'pcx-log'};
   const base=more;
