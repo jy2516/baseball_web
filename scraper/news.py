@@ -5,12 +5,13 @@ GitHub Actions(.github/workflows/news.yml → deploy-pages.yml)가 한국 시간
 키는 저장소 Secrets의 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET (코드·채팅에 적지 않기).
 
 고르는 규칙
-  - 검색어: 프로야구, KBO (최신순) + 메이저리그 한국 선수 주요 소식용 2개
+  - 검색어 9개를 관련도순으로 20개씩 받아서 72시간 안의 기사만 봄 (아래 queries)
   - 네이버 뉴스 제휴 언론사 기사만 (응답의 link가 네이버 뉴스 주소인 것)
   - 제목에 news_exclude.txt의 말이 있으면 뺌 (사진·영상 기사, 도박·광고, 일본 야구, 아마추어 야구, 치어리더, 기부·봉사)
   - KBO 기사만: 네이버는 본문까지 찾아서 '일본 프로야구', '미국 프로야구 메이저리그' 기사도 걸리고,
     제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
-      · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
+      · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구·일본 구단 이름 등)이 있으면 뺌
+      · 타이거즈·이글스·라이온즈·자이언츠는 일본 구단 이름이기도 해서 'KIA' 같은 말이 같이 있어야 KBO 기사로 봄
       · 제목·요약 어디에도 KBO 표시(KBO, 10개 구단 이름, 퓨처스 등)가 없으면 뺌
       · 구단 이름(KT·LG·삼성 등)은 회사 이름이기도 해서, 야구 말(야구·투수·홈런 등)이나 선수 이름이 없으면 뺌
       · 현재 KBO 선수 이름(data/teams/*/players.json, 세 글자 이상)도 KBO 표시로 봄.
@@ -45,12 +46,25 @@ HERE = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
 
 API = 'https://naverapihub.apigw.ntruss.com/search/v1/news'
-QUERIES = [  # (검색어, 받을 개수, 메이저리그용인지). 한 번 실행에 4번 호출 → 하루 16번 실행이면 64번
-    ('프로야구', 50, False),
-    ('KBO', 50, False),
-    ('코리안 메이저리거', 30, True),  # 메이저리그용 검색 결과는 전부 메이저리그 기사 규칙으로 봄
-    ('메이저리그 한국인', 30, True),
-]
+DISPLAY = 20   # 한 번에 받을 개수. 네이버가 2027-01-25 16시부터 20개까지만 주고 최신순(sort=date)도 없애서, 관련도순으로 나눠 받고 최근 기사는 여기서 고름
+
+
+def queries(now):
+    """(검색어, 메이저리그용인지). 한 번 실행에 9번 호출 → 하루 16번 실행이면 144번, 한 달(31일) 4,464번.
+    네이버 화면에 한 달 5,000번으로 정해 두어서 10개로 늘리면 거의 꽉 참"""
+    return [
+        ('프로야구', False),
+        ('KBO', False),
+        (f'KBO {now.day}일', False),  # 기사 본문에 '24일'처럼 날짜가 적혀서 오늘 기사가 많이 나옴
+        ('KBO FA', False),
+        ('KBO 계약', False),
+        ('KBO 영입', False),
+        ('KBO 트레이드', False),
+        ('KBO 연봉' if now.month in (11, 12, 1, 2) else 'KBO 부상', False),  # 비시즌에는 연봉, 시즌에는 부상 소식
+        ('메이저리그 한국인', True),  # 메이저리그용 검색 결과는 전부 메이저리그 기사 규칙으로 봄
+    ]
+
+
 KEEP = 5       # 파일에 남길 개수 = 홈에 보여 주는 개수. 실행할 때마다 파일을 통째로 새로 써서 지난 뉴스는 남지 않음
 MAX_AGE_H = 72  # 이보다 오래된 기사는 뺌
 
@@ -62,14 +76,19 @@ KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG'
 # 다른 리그(메이저리그 말 + 일본·대만 리그). 요약문에서 찾을 때 씀
 OTHER_LEAGUE = MLB_MARK + ['미국 프로야구', '일본 프로야구', '일본프로야구', 'NPB', '대만 프로야구', '대만프로야구', 'CPBL']
 # KBO 기사라는 표시. 제목이나 요약에 하나는 있어야 남김
-KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈']
+# 타이거즈(한신)·이글스(라쿠텐)·라이온즈(세이부)·자이언츠(요미우리)는 일본 구단 이름이기도 해서 이것만으로는 KBO 기사로 보지 않음
+KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈']
 # 야구 기사라는 표시. 'KT·LG·삼성·한화' 같은 구단 이름은 회사 이름이기도 해서(e스포츠·배구·기업 기사)
 # 구단 이름만으로는 야구 기사로 보지 않고, 제목·요약에 이 말이나 현재 KBO 선수 이름이 하나는 있어야 남김
 BASEBALL = ['야구', 'KBO', '퓨처스', '트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈',
             '자이언츠', '투수', '타자', '포수', '내야수', '외야수', '유격수', '루수', '홈런', '타율', '타점', '안타', '이닝',
             '마운드', '불펜', '선발', '마무리', '외국인 선수', '외인', '골든글러브', '스토브리그', '스프링캠프', '샐러리캡',
             'FA', '키움', '신인왕', 'ERA', '탈삼진', '경쟁균형세', '2군', '용병', '중견수', '좌완', '우완']
-JAPAN = ['NPB', '일본프로야구', '일본 프로야구']
+# 일본 야구라는 표시: 리그·대회 이름과 12개 구단 이름
+JAPAN = re.compile(r'NPB|일본\s*프로야구|일본\s*시리즈|재팬\s*시리즈|센트럴\s*리그|퍼시픽\s*리그|고시엔'
+                   r'|(?<![가-힣])한신(?!대|공영|더휴|포차)(\s*타이거[즈스])?|요미우리(\s*자이언츠)?|주니치(\s*드래곤[즈스])?|야쿠르트(\s*스왈로[즈스])?'
+                   r'|요코하마|DeNA|히로시마(\s*도요)?(\s*카프)?|소프트뱅크(\s*호크스)?|라쿠텐(\s*(골든)?\s*이글스)?|세이부(\s*라이온[즈스])?'
+                   r'|[지치]바\s*롯데(\s*마린[즈스])?|오릭스(\s*버팔로[즈스])?|(닛폰|니혼|닛)햄(\s*파이터[즈스])?')
 # 메이저리그 기사 중 남길 주요 소식
 MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적
 # 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
@@ -131,6 +150,11 @@ def no_kbo_team(text):
     return text
 
 
+def has_kbo(text):
+    """KBO 표시가 있는지. '지바 롯데' 같은 일본 구단 이름과 선수 이름 '위즈덤'(KT 위즈 아님)은 지우고 봄"""
+    return has(JAPAN.sub(' ', text).replace('위즈덤', ' '), KBO_SIGN)
+
+
 def is_mlb(title, players):
     if has(title, players):
         return True
@@ -158,7 +182,7 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         return '제휴 언론사 아님'
     if has(no_exclude_ok(t), exclude):
         return '제외 키워드'
-    if has(t, JAPAN) and not has(t, KBO_SIGN) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
+    if JAPAN.search(t) and not has_kbo(t) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
         return '일본 야구'
     if (mlb or is_mlb(t, players)) and 'KBO' not in t:  # 'KBO행 확정…이정후 전 동료' 같은 KBO 영입 기사는 KBO 기사로 봄
         if not has(t, players):
@@ -168,11 +192,11 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         if not has(t, MLB_MAJOR):
             return '메이저리그(주요 소식 아님)'
         return None
-    if not has(t, KBO_SIGN) and not has(t, kbo) and has(no_kbo_team(d), OTHER_LEAGUE):
+    if not has_kbo(t) and not has(t, kbo) and (JAPAN.search(d) or has(no_kbo_team(d), OTHER_LEAGUE)):
         return '다른 리그(요약문으로 판단)'
     if not has(t + ' ' + d, BASEBALL) and not has(t + ' ' + d, kbo):
         return '야구 기사 아님'
-    if not has(t + ' ' + d, KBO_SIGN) and not has(t + ' ' + d, kbo):
+    if not has_kbo(t + ' ' + d) and not has(t + ' ' + d, kbo):
         return 'KBO 표시 없음'
     return None
 
@@ -191,7 +215,7 @@ MLB_PENALTY = 4  # KBO 뉴스가 먼저: 메이저리그 기사는 점수를 깎
 
 def score(title, press, hours, kbo=()):
     s = 3 if press in MAJOR_PRESS else 0
-    s += 1 if has(title, KBO_SIGN) or has(title, kbo) else 0  # 제목만 봐도 KBO 기사인 것 먼저
+    s += 1 if has_kbo(title) or has(title, kbo) else 0  # 제목만 봐도 KBO 기사인 것 먼저
     s += 2 if has(title, BIG_NEWS) else 0
     s += 1 if has(title, FIRST) else 0
     return s - hours * 0.1
@@ -214,8 +238,8 @@ def similar(a, b):
     return SequenceMatcher(None, a, b).ratio() >= 0.6
 
 
-def fetch(query, display):
-    r = requests.get(API, params={'query': query, 'display': display, 'sort': 'date'}, timeout=15, headers={
+def fetch(query):
+    r = requests.get(API, params={'query': query, 'display': DISPLAY, 'sort': 'sim'}, timeout=15, headers={
         'X-NCP-APIGW-API-KEY-ID': os.environ['NAVER_CLIENT_ID'],
         'X-NCP-APIGW-API-KEY': os.environ['NAVER_CLIENT_SECRET'],
     })
@@ -242,9 +266,9 @@ def main():
             print('NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음', file=sys.stderr)
             return 1
         dumps = []
-        for q, n, mlb in QUERIES:
+        for q, mlb in queries(datetime.now(KST)):
             try:
-                items = fetch(q, n)
+                items = fetch(q)
             except Exception as e:  # 하나가 실패해도 나머지로 만듦
                 print(f'검색 실패: {q}: {e}', file=sys.stderr)
                 continue
@@ -304,7 +328,7 @@ def main():
         print('남은 기사 없음: 이전 news.json을 그대로 둠', file=sys.stderr)
         return 0
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%dT%H:%M+09:00'), 'source': '네이버 뉴스 검색', 'items': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'data/news.json: {len(out)}개')
+    print(f'data/news.json: {len(out)}개 (받은 {len(raw)}개 중 72시간 안의 서로 다른 기사 {len(seen)}개, 규칙 통과 {len(cand)}개)')
     return 0
 
 
