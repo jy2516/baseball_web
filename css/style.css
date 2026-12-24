@@ -582,6 +582,7 @@ a.fo-box,.fo-link{display:block;color:inherit}
 @keyframes inktx{from{color:var(--ik)}40%{color:#fff}}
 @keyframes inkfade{0%{opacity:.28}45%{opacity:.22}100%{opacity:0}}
 /* [MLB-01] 맨 위 KBO·MLB 단추: KBO 홈과 MLB 화면(/mlb/)에만 */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* 화면 읽기 도구에만 */
 .lg-sw{display:inline-flex;background:#E9E4D6;border-radius:99px;padding:3px;font-size:13px;font-weight:700;line-height:1.5;vertical-align:middle}
 .lg-sw>*{position:relative;padding:4px 12px;border-radius:99px;color:#5c5c5c;text-decoration:none;white-space:nowrap}
 .lg-sw>b{background:#12224A;color:#fff}

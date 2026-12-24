@@ -69,7 +69,7 @@ function rulesPage(root){
 }
 
 const PAGES={news:newsPage,teams:teamsPage,rules:rulesPage};
-/* [MLB-04] 맨 위 줄은 KBO 화면과 같은 규칙: 첫 화면(뉴스)은 로고+KBO·MLB 전환, 다른 탭은 로고+이름, 구단페이지는 ‹+구단 이름. 메뉴는 아래쪽 */
+/* [MLB-04] 맨 위 줄은 KBO 화면과 같은 규칙: 세 첫 화면은 로고+KBO·MLB 전환, 구단페이지는 ‹+구단 이름. 메뉴는 아래쪽 */
 const $=id=>document.getElementById(id),SWITCH=$('title').innerHTML;
 // ‹ 버튼: 안에서 들어왔으면 뒤로가기, 공유 링크로 구단페이지에 바로 들어왔으면 구단 목록으로. 몇 번째 화면인지를 방문 기록(history.state)에 적어 둠
 let navD=history.state?.d??0;if(history.state?.d==null)history.replaceState({d:0},'');
@@ -78,7 +78,7 @@ function show(){
   const [p,id]=location.hash.slice(1).split('/'),k=PAGES[p]?p:'news',t=k==='teams'&&MLB_TEAMS.find(x=>x.id===id);
   document.querySelectorAll('#tabbar a').forEach(a=>{const on=a.hash==='#'+k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('back').hidden=!t;$('brand').style.display=t?'none':'flex';
-  if(k==='news')$('title').innerHTML=SWITCH;else $('title').textContent=t?t.full:{teams:'구단',rules:'규칙'}[k];
+  if(t)$('title').textContent=t.full;else $('title').innerHTML=`<span class="vh">${{news:'뉴스',teams:'구단',rules:'규칙'}[k]}</span>`+SWITCH;
   $('mlb-page').dataset.p=t?'team':k; // PC 배치(mlb/pc.css)가 화면을 구분하는 이름
   PAGES[k]($('mlb-page'),id);scrollTo(0,0);
 }

@@ -60,9 +60,9 @@ function page(title,html,{tab,back=false,teamCode=null,pc=false}={}){
   document.body.classList.toggle('pc',pc||document.body.classList.contains('pc-wait')); // [PC-01] PC 전용 화면만 pc:true (js/pc.js). 준비 중(pc-wait)에는 PC 틀 유지
   $title.textContent=title;$view.innerHTML=html;
   $view.querySelectorAll('.an-th').forEach(Crayon.thumb);const pf=$view.querySelector('.pbf');if(pf)Crayon.mount(pf,'field',(w,h,k)=>Crayon.field(w,k)); // [DOODLE-02] 분석 글 막대와 야구장은 크레파스로
-  // 홈 제목은 마크와 한 덩어리로: 사이트 이름은 굵게, 홈은 회색으로 한 단계 낮춰요
-  if(title==='Qrun 홈') $title.innerHTML='<span class="lg-sw"><b aria-current="page">KBO</b><a href="mlb/">MLB<i class="lg-beta">beta</i></a></span>'; // [MLB-01] 로고 옆에 KBO·MLB 단추. MLB는 따로 만든 화면(mlb/index.html)
-  // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+이름, 안쪽 화면은 ‹+이름. 공유 버튼은 오른쪽 끝
+  // [MLB-01] 아래 메뉴의 다섯 첫 화면은 로고 옆 같은 자리에 KBO·MLB 단추. 지금 화면 이름은 아래 메뉴에 표시되니 화면 읽기 도구에만 남김. MLB는 따로 만든 화면(mlb/index.html)
+  if(['Qrun 홈','경기','플레이북','게임','더보기'].includes(title)) $title.innerHTML=`<span class="vh">${title}</span><span class="lg-sw"><b aria-current="true">KBO</b><a href="mlb/">MLB<i class="lg-beta">beta</i></a></span>`;
+  // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+KBO·MLB 단추, 안쪽 화면은 ‹+이름. 공유 버튼은 오른쪽 끝
   document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 안쪽 화면에는 사이트 로고 안 붙임
   // [UX-09] 오른쪽 위: 구단 일정 화면에만 공유 버튼. 탭 첫 화면은 비움 (화면 이동은 아래 탭바)
   $menu.style.display=teamCode?'flex':'none';
