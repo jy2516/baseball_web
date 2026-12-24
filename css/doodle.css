@@ -70,8 +70,13 @@ body:not(.pc) #app #view .pch-scene{padding-bottom:166px}
 #app #view .pch-tabs button{border:0;color:#111;font-size:16px;background:none}
 #app #view .pch-tabs button.on{color:#111;font-weight:400;background:var(--ring2) center/100% 100% no-repeat}
 #app #view .pch-tabs a{color:#111;font-size:14px;background:#F7F5EF}
-#app #view .pch-st button:not(:disabled):hover,#app #view .pch-st .on{color:#111;background:var(--box1) center/calc(100% - 4px) calc(100% - 4px) no-repeat,var(--cr-sky) center/calc(100% - 6px) calc(100% - 6px) no-repeat}
-#app #view .pch-st :is(b,.on b,button:hover b){color:#C81E35}
+/* 스토브리그 단추: 들어옴 초록, 나감 빨강, 잔류·미계약 파랑. 아래 명단의 이름표와 같은 색 */
+#app #view .pch-st button{--st:var(--cr-sky)}
+#app #view .pch-st button[data-stove="in"]{--st:var(--cr-grn)}
+#app #view .pch-st button[data-stove="out"]{--st:var(--cr-red)}
+#app #view .pch-st button:is(.on,:not(:disabled):hover){color:#111;background:var(--box1) center/calc(100% - 4px) calc(100% - 4px) no-repeat,var(--st) center/calc(100% - 6px) calc(100% - 6px) no-repeat}
+#app #view .pch-st b{color:#C81E35}
+#app #view .pch-st button:is(.on,:not(:disabled):hover) b{color:#111}
 #app #view .pch-st :is(i,.on i,button:hover i){color:#111}
 #app #view .pch-ft{border:0;padding-top:14px;background:var(--line1) top/100% 7px no-repeat}
 #app #view :is(.pch-note,.pch-team span,.pch-ft small,.pch-ft span,.pch-list small){color:var(--sub)}
