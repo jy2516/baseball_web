@@ -598,11 +598,10 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .mt-seg{margin:16px 0 0}.mt-seg button{flex:1;border:0;background:#fff;color:#111;padding:9px 2px;font:inherit;font-size:13px;cursor:pointer}.mt-seg button.on{background:#111;color:#fff;font-weight:700}
 .mt-h{font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 7px}
 .mt-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 1px 9px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#111;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-.mt-grid a.on{border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team);font-weight:700}.mt-note{margin-top:14px;font-size:12px}
+.mt-note{margin-top:14px;font-size:12px}
 @media(max-width:350px){.mt-grid a{font-size:var(--fs-tag);letter-spacing:-.4px}}
 .mr details{border-bottom:1px solid var(--line);padding:11px 0}.mr details:last-child{border-bottom:0}.mr summary{cursor:pointer;display:flex;align-items:baseline;gap:8px;list-style:none}.mr summary::-webkit-details-marker{display:none}
 .mr summary b{font-size:16px}.mr summary span{font-size:12px;color:var(--sub)}.mr summary::after{content:"+";margin-left:auto;color:#999;font-size:17px}.mr details[open] summary::after{content:"–"}.mr p{font-size:14px;line-height:1.65;margin:8px 0 6px;word-break:keep-all}
-.mt-topic{margin:0 0 10px}
 /* [MLB-03] MLB 구단페이지 */
 .mt-grid a{text-decoration:none}
 .mt-ws b{font-size:16px}.mt-ws span{margin-left:8px;font-size:14px;color:#555}.mt-ws summary{margin-top:8px;font-size:13px;color:#555;cursor:pointer}.mt-ws p{margin:6px 0 0;font-size:13px;line-height:1.7;color:#333}
@@ -610,7 +609,6 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .mt-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mt-links a{display:flex;justify-content:center;gap:5px;padding:11px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#111;font-size:13px;font-weight:600;text-decoration:none}.mt-links span{color:#888}
 /* [MLB-05] 돌리는 지구본 */
 .mt-globe{margin-top:12px;padding:10px 12px 12px;text-align:center}.mt-globe canvas{display:block;width:100%;max-width:360px;aspect-ratio:360/318;margin:0 auto;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.mt-globe canvas:active{cursor:grabbing}
-.mt-globe p{margin:4px 0 0;min-height:1.5em;line-height:1.5;font-size:13px;color:#555}.mt-globe p b{color:#111;margin-right:3px}
 /* [PC-08] PC 화면이 준비될 때까지 휴대폰 화면 가리기 (index.html 맨 위). 휴대폰에는 이 이름이 안 붙음 */
 body.pc-wait #app{visibility:hidden}
 /* [HOME-02] 관심 구단 칸: 구단 한 줄 + 아래 소식 */

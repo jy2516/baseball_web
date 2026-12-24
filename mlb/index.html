@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>큐런 Qrun</title>
-<!-- [MLB-01] MLB 화면. KBO 화면(index.html, js/app.js)과 코드·데이터를 나눠 둬요. 같이 쓰는 건 css와 로고뿐이에요 -->
+<!-- [MLB-01] MLB 화면. KBO 화면(index.html, js/app.js)과 코드·데이터를 나눠 둬요. 같이 쓰는 건 css, 로고, 손그림(js/crayon.js)뿐이에요 -->
 <meta name="robots" content="nosnippet">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="큐런 Qrun">
@@ -27,16 +27,17 @@
 </head>
 <body>
 <div id="app">
-  <header id="topbar"><button id="back" aria-label="뒤로" hidden>‹</button><a id="brand" href="#news" aria-label="큐런 MLB 뉴스"><img src="../assets/qrun-doodle.svg" alt="Qrun"></a><h1 id="title"><span class="lg-sw"><a href="../">KBO</a><b aria-current="page">MLB<i class="lg-beta">beta</i></b></span></h1></header>
+  <header id="topbar"><button id="back" aria-label="뒤로" hidden>‹</button><a id="brand" href="#home" aria-label="큐런 MLB 홈"><img src="../assets/qrun-doodle.svg" alt="Qrun"></a><h1 id="title"><span class="lg-sw"><a href="../">KBO</a><b aria-current="page">MLB<i class="lg-beta">beta</i></b></span></h1></header>
   <main id="view">
     <section id="mlb-page"></section>
   </main>
   <nav id="tabbar">
-    <a href="#news"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12.5v12a1.5 1.5 0 0 0 1.5 1.5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M16.5 9H20v8.5a1.5 1.5 0 0 1-3 0"/><path d="M7 9h6.5M7 12.3h6.5M7 15.6h4"/></svg></span>뉴스</a>
-    <a href="#teams"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5l14 4.7L6 14"/></svg></span>구단</a>
-    <a href="#rules"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.8" width="14" height="16" rx="1.8"/><path d="M9 4.8a1.6 1.6 0 0 1 1.6-1.6h2.8A1.6 1.6 0 0 1 15 4.8v1.4H9z"/><path d="M8.6 12.8l2.3 2.3 4.4-4.6"/></svg></span>규칙</a>
+    <a href="#home">홈</a>
+    <a href="#records">기록</a>
+    <a href="#playbook">플레이북</a>
   </nav>
 </div>
+<script src="../js/crayon.js"></script> <!-- [DOODLE-02] 신문 종이와 그림. KBO 화면과 같이 씀 -->
 <script src="guide.js"></script>
 <script src="history.js"></script>
 <script src="globe.js"></script>
