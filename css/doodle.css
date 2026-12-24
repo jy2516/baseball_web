@@ -19,9 +19,8 @@ html,body,#app{background:#F7F5EF;color:#111}
 body.pc #tabbar{background:none}
 body.pc #tabbar a{font-size:18px}
 body.pc #tabbar a.on{box-shadow:none}
-body.pc #tabbar a.on:not(.tab-main){background-size:100% 42px}
+body.pc #tabbar a.on{background:var(--ring2) center/100% 42px no-repeat}
 body.pc #tabbar .tab-main{justify-content:center;padding-bottom:0}
-body.pc #tabbar .tab-main.on{background:var(--ring2) center/100% 46px no-repeat}
 body.pc #tabbar a:hover{color:#111}
 
 /* 원래 박스와 선 지우기 */
