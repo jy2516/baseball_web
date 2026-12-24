@@ -822,7 +822,7 @@ function loadWx(){
   loadWx.p=fetch('data/weather.json',{cache:'no-cache'}).then(r=>r.ok?r.json():false).catch(()=>false)
     .then(d=>{WX=d&&d.parks?d:false;if(location.hash.startsWith('#/games')){const y=scrollY;route();scrollTo(0,y)}});
 }
-const WX_PARKS=[['잠실',['lg','doosan']],['문학',['ssg']],['고척',['kiwoom']],['수원',['kt']],['대전',['hanwha']],['대구',['samsung']],['광주',['kia']],['창원',['nc']],['사직',['lotte']]];
+const WX_PARKS=['잠실','문학','고척','수원','대전','대구','광주','창원','사직'];
 const kstNow=()=>new Date(Date.now()+9*3600e3); // 보는 사람이 해외에 있어도 한국 시간 기준
 const wxKey=d=>d.toISOString().slice(0,13).replace(/[-T]/g,''); // 'YYYYMMDDHH' (kstNow 값 기준)
 function wxIcon(sky,pty,hour){
@@ -846,14 +846,14 @@ function wxCardHtml(){
   if(!WX)return`${head}<div class="card"><p class="muted" style="margin:4px 0">날씨 불러오는 중…</p></div>`;
   const t=kstNow(),key=wxKey(t),hour=t.getUTCHours();
   let any=false;
-  const rows=WX_PARKS.map(([name,clubs])=>{
-    const p=WX.parks[name]||{},logo=clubs.map(tlogo).join('');
-    if(p.dome)return`<div class="wx-row"><span class="pk">${logo}${name}</span><span class="wx-dome">돔 구장 · 날씨 영향 없음</span></div>`;
+  const rows=WX_PARKS.map(name=>{
+    const p=WX.parks[name]||{};
+    if(p.dome)return`<div class="wx-row"><span class="pk">${name}</span><span class="wx-dome">돔 구장 · 날씨 영향 없음</span></div>`;
     const h=p.h?.[key];if(!h)return'';
     any=true;
     const n=p.now&&p.now.tmp!=null&&key-p.now.at<=2?p.now:null; // 실황은 2시간 안의 것만
     const [ht,sky,hp,pop,hw,hv]=h, tmp=n?n.tmp:ht, pty=n&&n.pty!=null?n.pty:hp, wsd=n&&n.wsd!=null?n.wsd:hw, vec=n&&n.vec!=null?n.vec:hv;
-    return`<div class="wx-row"><span class="pk">${logo}${name}</span><span class="ic" title="${WX_PTY[pty]||WX_SKY[sky]||''}">${wxIcon(sky,pty,hour)}</span><span class="t">${Math.round(tmp)}°</span><span class="r${pop>=60?' hi':''}">${pop??'-'}%</span><span class="w">${wxDir(vec)} ${wsd!=null?Math.round(wsd):'-'}</span></div>`;
+    return`<div class="wx-row"><span class="pk">${name}</span><span class="ic" title="${WX_PTY[pty]||WX_SKY[sky]||''}">${wxIcon(sky,pty,hour)}</span><span class="t">${Math.round(tmp)}°</span><span class="r${pop>=60?' hi':''}">${pop??'-'}%</span><span class="w">${wxDir(vec)} ${wsd!=null?Math.round(wsd):'-'}</span></div>`;
   }).join('');
   if(!any)return''; // 받아 둔 예보가 너무 오래됐으면 숨김
   const u=WX.updated?.match(/\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)/);
