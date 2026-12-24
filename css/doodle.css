@@ -341,15 +341,6 @@ body:not(.pc) #app #view .pch-list.mv{grid-template-columns:1fr;grid-auto-rows:5
 body:not(.pc) #app #view .pch-list small{font-size:14.5px;line-height:1.25}
 body:not(.pc) #app #view .pch-list>*{padding-left:12px;gap:10px}
 body:not(.pc) #app #view :is(.pch-team span,.pch-ft span){font-size:14.5px;line-height:1.35}
-/* 분석 글: 길게 읽는 본문, 표, 그래프 숫자는 고딕. 제목과 꼬리표만 손글씨 */
-body:not(.pc) #app #view .an-post{font-family:var(--plain);word-spacing:0;-webkit-text-stroke:0}
-body:not(.pc) #app #view .an-post :is(h2,h3,.an-k){font-family:"Qrun Hand",var(--plain);word-spacing:-.1em}
-body:not(.pc) #app #view .an-post h3{font-size:20px;line-height:1.35}
-body:not(.pc) #app #view .an-post p{font-size:16px;line-height:1.7;letter-spacing:-.01em}
-body:not(.pc) #app #view .an-post :is(p,td,th,.lk-r) b,body:not(.pc) #app #view .an-post :is(.lk-r>b,.lk-t){font-weight:600;-webkit-text-stroke:0}
-body:not(.pc) #app #view .an-post :is(.lk-s,.lk-src p){font-size:13.5px;line-height:1.55;color:#444}
-body:not(.pc) #app #view .an-post .lk-r{font-size:14px}
-body:not(.pc) #app #view .an-post .lk-g text:not(.k,.b,.w){fill:#444}
 /* 누르는 이름은 테두리를 둘러 단추로 보이게, 여러 줄 설명은 왼쪽에 맞춤 */
 body:not(.pc) #app #view .chips .chip:not(.on){background:var(--box1) center/100% 100% no-repeat}
 body:not(.pc) #app #view .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -359,3 +350,20 @@ body:not(.pc) #app #view h2 .muted{margin-left:.35em}
 body:not(.pc) #app #view .pch-sl small i{font-size:14px;color:var(--sub)}
 body:not(.pc) #app #view .pch-more{bottom:-22px}
 body:not(.pc) #app #view .pch-ft{margin-top:24px}
+
+/* [DOODLE-04] 읽는 글은 Pretendard: 분석 글, 서비스 소개, 플레이북 설명 (폰과 PC 모두). 제목, 꼬리표, 단추는 손글씨 그대로 */
+#app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pb-formula,.pt-card>p,.pbz-t,.lab-how p){font-family:var(--plain);word-spacing:0;letter-spacing:-.01em;-webkit-text-stroke:0}
+#app #view :is(.an-post,.md.rd) :is(h2,h3,.an-k,.md-fold>summary){font-family:"Qrun Hand",var(--plain);letter-spacing:0}
+#app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pt-card>p,.pbz-t) :is(b,strong):not(h2 *,h3 *,summary *){font-weight:600;-webkit-text-stroke:0}
+#app #view .an-post h3{font-size:20px;line-height:1.35}
+#app #view :is(.an-post p,.md.rd,.pbitem p,.pt-card>p){font-size:16px;line-height:1.7}
+#app #view :is(.pb-intro,.pbz-t,.pb-formula,.md.rd .ab-tx,.lab-how p){font-size:15px;line-height:1.6}
+#app #view .an-post :is(.lk-s,.lk-src p){font-size:13.5px;line-height:1.55;color:#444}
+#app #view .an-post .lk-t{font-weight:600}
+#app #view .an-post .lk-r{font-size:14px}
+#app #view .an-post .lk-g text:not(.k,.b,.w){fill:#444}
+body:not(.pc) #app #view :is(.an-post,.md.rd) :is(h2,h3,.an-k){word-spacing:-.1em;-webkit-text-stroke:.45px currentColor}
+body:not(.pc) #app #view :is(.pb-intro,.pbz-t,.pb-formula,.lab-how p){font-size:15px;line-height:1.6}
+body:not(.pc) #app #view .md.rd{font-size:16px}
+body.pc #app #view :is(.an-post p,.md.rd,.pt-card>p):not(.lk-s,.lk-src p){font-size:17px;line-height:1.75}
+body.pc #app #view :is(.pb-intro,.pbitem p,.lab-how p){font-size:16px;line-height:1.7}
