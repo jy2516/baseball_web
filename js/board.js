@@ -2,7 +2,7 @@
  * 전광판: 관심 구단이 없으면 고르는 창. 다음 경기·캠프·스토브리그 값은 js/app.js favSlotHtml에서 꺼내 씀 */
 const Board=(()=>{
   let sel=null, stove=null; // 전광판에서 보고 있는 구단, 펼친 스토브리그 탭(in·out·st)
-  const logo=c=>EMBLEM[c]?`<img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
+  const logo=(c,big)=>jersey(c,'',big);
   const wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   const flip=v=>`<span class="pch-flip">${[...String(v)].map(c=>`<i${/\d/.test(c)?'':' class="dot"'}>${c}</i>`).join('')}</span>`;
 
@@ -22,11 +22,11 @@ const Board=(()=>{
   }
   function pickHtml(){
     return `<div class="pch-h"><b>내 구단 고르기</b>${dataOk()?dday():''}</div>
-      <div class="pch-pick">${teamOrder().filter(t=>EMBLEM[t.code]&&HOMEPAGES[t.code]).map(t=>`<button type="button" data-pick="${t.code}">${logo(t.code)}<i>${t.name}</i></button>`).join('')}</div>
+      <div class="pch-pick">${teamOrder().filter(t=>HOMEPAGES[t.code]).map(t=>`<button type="button" data-pick="${t.code}">${logo(t.code,true)}<i>${t.name}</i></button>`).join('')}</div>
       <p class="pch-note">고르면 이 전광판에 내 구단 소식 표시</p>`;
   }
   function teamHtml(c,cs,pc){
-    const t=team(c),card=`${logo(c)}<b>${t.full}</b>`;
+    const t=team(c),card=`${logo(c,true)}<b>${t.full}</b>`;
     const up=tsData(c,String(nextSeason())).filter(o=>o.d>=kstToday()),n=up[0];
     // 비시즌 칸(캠프·스토브리그)은 휴대폰 관심 구단 칸에서 꺼내 씀. 시즌 중엔 그 칸에 없어서 저절로 빠지고 다음 경기들을 보여 줌
     const slot=document.createElement('template');slot.innerHTML=favSlotHtml(c);const q=s=>[...slot.content.querySelectorAll(s)];

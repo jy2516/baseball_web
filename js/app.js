@@ -28,10 +28,9 @@ const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[]}}
     el.classList.add('ink');el.addEventListener('animationend',()=>el.classList.remove('ink'),{once:true})});
 }
 const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-'; // 기록이 없으면 '-'
-/* 구단 메뉴 로고: KBO 공식 엠블럼(투명 배경). 못 불러오면 저장된 로고로 */
-const EMBLEM_BASE='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular/';
-const EMBLEM={lg:'2022/LG',doosan:'2025/OB',kia:'2022/HT',samsung:'2022/SS',lotte:'2022/LT',hanwha:'2025/HH',ssg:'2024/SK',nc:'2022/NC',kt:'2022/KT',kiwoom:'2022/WO'};
-for(const k in EMBLEM) EMBLEM[k]=EMBLEM_BASE+EMBLEM[k]+'.png';
+/* [DOODLE-04] 구단 그림: 공식 로고 대신 큐런이 그린 유니폼 (assets/teams/, 그리는 법은 scripts/draw_teams.js).
+   이름이 적힌 큰 그림(big)과, 구단 색만 칠한 작은 그림. 작은 그림만으로는 구단을 알기 어려우니 곁에 구단이나 구장 이름을 적음 */
+const jersey=(c,cls='',big=false)=>team(c)?`<img${cls?` class="${cls}"`:''} src="assets/teams/${c}${big?'':'-s'}.webp" alt="" loading="lazy">`:'';
 // KBO 공식 사이트는 휴대폰으로 www 주소를 열면 모바일 첫 화면으로 보내서, 휴대폰에서는 모바일 주소(murl)로 바로 열어요
 const IS_PHONE=/iphone|android/i.test(navigator.userAgent)&&/mobile/i.test(navigator.userAgent);
 const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}" onclick="return termTip(event,this,'concept','${id}')">${label}</a>`;
@@ -152,7 +151,7 @@ function faMarketHtml(){
   // FA 기간 끝: 그 시즌 정규시즌 개막일 (data/schedule.json)
   const opening=Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(m.season+'-'));
   if(today<m.announced||(opening&&today>=opening))return'';
-  const lg=c=>EMBLEM[c]?`<img class="fa-lg" src="${EMBLEM[c]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
+  const lg=c=>jersey(c,'fa-lg');
   const nm=c=>team(c)?.name||c;
   const un=m.players.filter(p=>!p.signed),done=m.players.filter(p=>p.signed).sort((a,b)=>b.signed.date.localeCompare(a.signed.date));
   const md=d=>d.slice(5).split('-').map(Number).join('.');
@@ -192,7 +191,7 @@ function favSlotHtml(c){
   const mine=d=>(g[d]||[]).find(x=>x.home===c||x.away===c);
   const opening=days.find(d=>d.startsWith(season+'-'));
   const lastPrev=days.filter(d=>d.startsWith((season-1)+'-')).pop();
-  const lg=x=>`<img src="${EMBLEM[x]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${x}.png'">`;
+  const lg=x=>jersey(x);
   const nm=x=>team(x)?.name||x;
   // 시즌 중: 정규시즌 마지막 경기 날까지, 또는 다음 시즌 개막일부터
   if((opening&&today>=opening)||(lastPrev&&today<=lastPrev)){
@@ -287,8 +286,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HS=e;if(d
 window.addEventListener('appinstalled',a2hsOff);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-/* 순위표 팀 이름 옆 작은 로고 */
-const tlogo=c=>EMBLEM[c]?`<img class="tlogo" src="${EMBLEM[c]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
+/* 순위표 팀 이름 옆 작은 유니폼 */
+const tlogo=c=>jersey(c,'tlogo');
 /* [HOME-03] 경기 일정 (경기 탭): ‹ 날짜 › + 달력. 줄 수는 그날 경기 수만큼 */
 let schedDate=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -442,7 +441,7 @@ function pbSpotPage(k){
   page(o.t,part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});
 }
 /* [PB-09] 구장 분석 (플레이북 야구장 그림의 '구장' 이름표 → #/playbook/at/park)
-   - 홈구장 지도: assets/korea-map.svg 위에 구장 위치(점)와 구단 로고. 로고를 누르면 아래에서 규격 창이 올라옴
+   - 홈구장 지도: assets/korea-map.svg 위에 구장 위치(점)와 구단 유니폼. 누르면 아래에서 규격 창이 올라옴
    - 담장 거리 겹쳐 보기: 구장을 골라 [좌, 좌중간, 중앙, 우중간, 우] 거리를 겹쳐 그림. 좌·중·우만 공개된 구장은 점선
    - 득점 파크팩터: data/park_factors.json. 큐런이 계산해 둔 값, 식은 js/metrics.js park.pf_r. 화면은 저장된 값만 보여 줌
    규격 값은 js/data.js PARK_INFO (출처 포함, 모르는 값은 null → '–' / '확인 중') */
@@ -501,8 +500,8 @@ function pkPfHtml(){
 }
 function parkHtml(){
   const yrs=PF&&PF.years?` <span class="pk-sub">${pfYears()[0]}~${pfYears().at(-1)} 정규시즌</span>`:'';
-  return `<p class="pb-intro">구장마다 담장 거리와 높이가 달라, 같은 타구도 어떤 구장에서는 홈런이 되고 어떤 구장에서는 뜬공으로 잡힌다. 지도에서 구단 로고를 누르면 그 구장 규격과 기록이 나온다.</p>
-    <h2 class="pb-gh">홈구장 지도</h2><div class="card">${pkMapHtml()}<p class="muted pk-cap">로고 누르면 구장 규격 보기 · 수도권 4곳은 선으로 위치 표시</p></div>
+  return `<p class="pb-intro">구장마다 담장 거리와 높이가 달라, 같은 타구도 어떤 구장에서는 홈런이 되고 어떤 구장에서는 뜬공으로 잡힌다. 지도에서 구장을 누르면 그 구장 규격과 기록이 나온다.</p>
+    <h2 class="pb-gh">홈구장 지도</h2><div class="card">${pkMapHtml()}<p class="muted pk-cap">구장 누르면 규격 보기 · 수도권 4곳은 선으로 위치 표시</p></div>
     <h2 class="pb-gh">담장 거리 겹쳐 보기</h2>${pkFanHtml()}
     <h2 class="pb-gh">${sterm('pf','득점 파크팩터')}${yrs}</h2>${pkPfHtml()}`;
 }
@@ -513,7 +512,7 @@ function pkOpen(n){
     :`${pkBar(null)}<b class="muted">${PF===null?'불러오는 중…':PF&&PF.waiting?.includes(n)?'집계 전':'없음'}</b></div>`;
   document.body.insertAdjacentHTML('beforeend',`<div class="pk-dim" onclick="pkClose()"></div><div class="pk-sheet" role="dialog" aria-modal="true" aria-label="${p.n} 구장 규격">
     <div class="pk-grip"></div><button type="button" class="pk-x" onclick="pkClose()" aria-label="닫기">×</button>
-    <div class="pk-h"><b>${p.n}</b> <span class="muted">${p.full}</span><span class="pk-tm">${p.t.map(tlogo).join('')}</span></div>
+    <div class="pk-h"><b>${p.n}</b> <span class="muted">${p.full}</span><span class="pk-tm">${p.t.map(c=>jersey(c,'tlogo',true)).join('')}</span></div>
     <div class="pk-dim5">${p.d.map((x,i)=>`<span><i>${PK_DIR[i]}</i><b>${x??'–'}</b></span>`).join('')}</div>
     <div class="pk-fh"><span class="muted">담장 높이</span> <b>${p.fh??'확인 중'}</b> <span class="muted">· 단위 m</span></div>
     ${p.f?`<p class="pk-f">${p.f}</p>`:''}
@@ -802,7 +801,7 @@ function tsDraw(){
   const cell=n=>{const d=`${TS.m}-${String(n).padStart(2,'0')}`,os=on(d),o=os[0];
     const cls=['ts-c',o?(o.h?'h':'a'):'',d===today?'td':'',d===TS.sel?'sel':'',nx&&nx.d===d?'nx':''].filter(Boolean).join(' ');
     if(!o)return`<div class="${cls}"><i>${n}</i></div>`;
-    return`<button type="button" class="${cls}" onclick="tsPick('${d}')"><i>${n}</i>${tlogo(o.op)}<small>${esc(o.x.time||'')}</small></button>`};
+    return`<button type="button" class="${cls}" onclick="tsPick('${d}')"><i>${n}</i>${tlogo(o.op)}<b>${esc(team(o.op)?.name||o.op)}</b><small>${esc(o.x.time||'')}</small></button>`};
   const gs=list.filter(o=>o.d.startsWith(TS.m)),hm=gs.filter(o=>o.h).length;
   const sel=on(TS.sel),wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   box.innerHTML=`<div class="ts-nav"><button onclick="tsMove(-1)" aria-label="이전 달"${i>0?'':' disabled'}>‹</button><b>${Y}년 ${M}월</b><button onclick="tsMove(1)" aria-label="다음 달"${i<ms.length-1?'':' disabled'}>›</button></div>
@@ -865,7 +864,7 @@ function wxCardHtml(){
 function legendHtml(){
   const st=REAL?.standings?.season===2026?REAL.standings.rows:[], rank=c=>{const i=st.findIndex(x=>x.team===c);return i<0?99:i}; // 2026 최종 순위 순
   const rows=[...LEGEND_GAMES].sort((a,b)=>rank(a.team)-rank(b.team)).map(g=>
-    `<a class="lg-row" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener"><img src="${EMBLEM[g.team]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${g.team}.png'"><span class="lg-tx"><b>${esc(g.title)}</b><small>${team(g.team).name} · ${g.date}</small></span><span class="lg-play" aria-label="하이라이트 보기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span></a>`).join('');
+    `<a class="lg-row" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener">${jersey(g.team)}<span class="lg-tx"><b>${esc(g.title)}</b><small>${team(g.team).name} · ${g.date}</small></span><span class="lg-play" aria-label="하이라이트 보기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span></a>`).join('');
   return `<h2>2026 구단별 주요 경기</h2><div class="card">${rows}</div><div class="note">영상: TVING 공식 유튜브 · 2026 최종 순위 순</div>`;
 }
 function more(sub,arg){
@@ -891,8 +890,8 @@ function more(sub,arg){
     page('관심 구단',`<h2>관심 구단</h2><div class="chips">${teamOrder().map(t=>`<button class="chip tc ${f.teams.includes(t.code)?'on':''}" data-ink="t:${t.code}" style="--c:${t.color}" onclick="fav.toggle('teams','${t.code}');more('fav')">${t.name}</button>`).join('')}</div>
       <div class="fav-act"><button class="btn-reset" ${f.teams.length?'':'disabled'} onclick="favReset()">초기화</button><a class="btn-ok" href="#/home">확인</a></div>
       <div class="note">이 브라우저에만 저장(로그인 없음). 홈 화면 맨 위에 표시</div>`,{tab:'more',back:true});
-  }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
-    page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>`,{tab:'more',back:true});
+  }else if(sub==='homepages'){ // [MORE-05] 유니폼을 누르면 그 구단 공식 홈페이지 (새 창)
+    page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener">${jersey(t.code,'',true)}<b>${t.full}</b></a>`).join('')}</div>`,{tab:'more',back:true});
   }else if(sub==='about'){ // [MORE-11] 서비스 소개(NOTICES.md)
     aboutPage();
   }else if(sub==='log'){ // [MORE-07]
