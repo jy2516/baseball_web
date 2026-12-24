@@ -1,5 +1,5 @@
 /* [DOODLE-02] 손그림과 크레파스: 캔버스에 검정 펜 선(ink)을 긋고 크레파스(fill)로 문질러 칠함. 모양은 css/doodle.css
- * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, MLB 신문의 항목별 그림 news, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg, 구단 유니폼 jersey
+ * 그림: 홈 야구장 stadium(움직이는 관중·투수·타자는 js/ballpark.js), 뉴스 신문의 도시 속 볼파크 city, MLB 신문의 항목별 그림 news, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg, 구단 유니폼 jersey
  * 선 떨림은 정해 둔 씨앗(seed)으로 만들어서 다시 그려도 늘 같은 그림. mount*는 칸 크기가 바뀔 때만 다시 그림
  * 특정 선수나 구장을 그린 것이 아님 */
 const Crayon=(()=>{
@@ -44,6 +44,12 @@ const Crayon=(()=>{
     else if(pose==='bat'){L([-4,-12],[-8,0]);L([4,-12],[8,0]);L([-4,-24],[7,-22],[11,-27]);L([4,-24],[11,-27]);ink(ctx,[p(10,-26),p(19,-45)],{w:4.4,wob:.2});ink(ctx,[p(10.5,-27),p(18.7,-44)],{w:1.8,col:'#E3B26B',wob:.2})}
     else if(pose==='run'){L([-3,-12],[-10,-5],[-17,-8]);L([4,-12],[11,-7],[8,1]);L([-4,-24],[-12,-19]);L([4,-24],[11,-19],[15,-25])}
     else if(pose==='cheer'){L([-4,-12],[-5,0]);L([4,-12],[5,0]);L([-4,-24],[-12,-35]);L([4,-24],[12,-35])}
+    else if(pose==='set'){L([-3,-12],[-4,0]);L([3,-12],[4,0]);L([-4,-24],[-8,-18],[0,-19]);L([4,-24],[8,-18],[0,-19])}
+    else if(pose==='wind'){L([-3,-12],[-4,0]);L([4,-12],[11,-15],[9,-5]);L([-4,-24],[-9,-34],[-1,-44]);L([4,-24],[9,-34],[1,-44])}
+    else if(pose==='throw'){L([-4,-12],[-12,-5],[-16,-9]);L([4,-12],[9,-6],[8,1]);L([-4,-24],[4,-15],[11,-12]);L([4,-24],[13,-24],[10,-18])}
+    else if(pose==='hi'||pose==='hi2'){L([-4,-12],[-5,0]);L([4,-12],[5,0]);L([-4,-24],[-11,-15]);L([4,-24],[12,-32],pose==='hi'?[8,-43]:[19,-41])}
+    else if(pose==='swing'){L([-4,-12],[-10,0]);L([4,-12],[10,0]);L([-4,-24],[4,-19],[12,-20]);L([4,-24],[12,-20]);ink(ctx,[p(11,-20),p(33,-21)],{w:4.4,wob:.2});ink(ctx,[p(12.5,-20),p(32,-21)],{w:1.8,col:'#E3B26B',wob:.2})}
+    else if(pose==='follow'){L([-4,-12],[-10,0]);L([4,-12],[9,0]);L([-4,-24],[-9,-29],[-5,-34]);L([4,-24],[3,-30],[-5,-34]);ink(ctx,[p(-6,-33),p(-22,-42)],{w:4.4,wob:.2});ink(ctx,[p(-7,-33.6),p(-21,-41.5)],{w:1.8,col:'#E3B26B',wob:.2})}
     else{L([-4,-12],[-7,0]);L([4,-12],[7,0]);L([-4,-24],[-11,-15]);L([4,-24],[11,-15])}
     shape(ctx,ell(...p(0,-32),6.3*u),'#F6CFA8',{w:3*u,wob:.3,press:.7,out:.5});
     const cap=[[-7,-34],[-6,-39],[0,-41],[6,-39],[7,-34]].map(v=>p(...v));shape(ctx,cap,col,{w:3*u,wob:.3,out:.6});L([5,-34],[12,-33]);
@@ -51,18 +57,17 @@ const Crayon=(()=>{
   function ball(ctx,x,y,r,lw=2){paper(ctx,ell(x,y,r));ink(ctx,ell(x,y,r),{close:true,w:lw,wob:r*.03});
     for(const d of[-1,1]){const A=[];for(let i=-3;i<=3;i++){const t=i/3*.95;A.push([x+d*(r*1.25-Math.cos(t)*r*.85),y+Math.sin(t)*r*.88])}ink(ctx,A,{col:'#D7263D',w:lw*.8,wob:.2});A.slice(1,-1).forEach(q=>ink(ctx,[[q[0]-r*.13,q[1]-r*.05*d],[q[0]+r*.13,q[1]+r*.05*d]],{col:'#D7263D',w:lw*.7,wob:.1}))}}
   const C={grass:'#7DB45A',grass2:'#5E9C48',dirt:'#DDA05F',sky:'#86BCE6',sun:'#F7C331',red:'#E2453C',blue:'#3D6FC4',org:'#F08A34',yel:'#F5C93B',pur:'#8E62B5',grn:'#4E9B4A',gray:'#A9AFB8'};
-  // 홈 야구장. bb: 전광판 아래 끝
-  function scene(W,H,bb,k){const[c,x]=make(W,H,k);seed(5);const pc=W>600,m=W/2,hw=pc?500:W*.47,gy=bb+(pc?72:44),u=pc?1.75:1;
+  // 홈 야구장. bb: 전광판 아래 끝. 관중 뒤(back)와 앞(front)을 따로 그려서 돌려주고, 관중·투수·타자는 js/ballpark.js가 그 사이와 위에 그림
+  function stadium(W,H,bb,k){const[back,bx]=make(W,H,k),[front,fx]=make(W,H,k);let x=bx;seed(5);const pc=W>600,m=W/2,hw=pc?500:W*.47,gy=bb+(pc?72:44),u=pc?1.75:1;
     fill(x,[[-8,-6],[W+8,-6],[W+8,gy-20],[-8,gy-20]],C.sky,{w:pc?13:9,gap:pc?1.05:1,a:-.22,press:.75});
     const cl=(X,Y,z)=>{const q=[];for(let i=0;i<=40;i++){const t=i/40*6.283,b=1+.16*Math.abs(Math.sin(t*3));q.push([X+Math.cos(t)*26*z*b,Y+Math.sin(t)*11*z*b])}paper(x,q);ink(x,q,{close:true,wob:.3})};
     if(pc){const sx=m-590,sy=225;shape(x,ell(sx,sy,34),C.sun,{w:7});for(let i=0;i<12;i++){const t=i/12*6.283;ink(x,[[sx+Math.cos(t)*43,sy+Math.sin(t)*43],[sx+Math.cos(t)*57,sy+Math.sin(t)*57]],{col:C.org,w:4})}cl(m+570,70,2);cl(m+640,190,1.3);cl(m-820,110,1.6)}
     else{shape(x,ell(36,20,11),C.sun,{w:4});for(let i=0;i<10;i++){const t=i/10*6.283;ink(x,[[36+Math.cos(t)*15,20+Math.sin(t)*15],[36+Math.cos(t)*20,20+Math.sin(t)*20]],{col:C.org,w:2.4,wob:.3})}cl(W-58,20,1);cl(94,22,.6)}
     // 관중석
     const st=pc?gy-130:gy-70;shape(x,[[-10,st],[W+10,st],[W+10,gy],[-10,gy]],'#C9CDD6',{w:pc?9:6,gap:.95,press:.6});
-    const cs=[C.red,C.blue,C.org,C.yel,C.pur,C.grn,C.sky],r=pc?9:6.5,rows=pc?5:4;
-    for(let R=0;R<rows;R++)for(let X=(R%2)*r*1.4-4;X<W+r;X+=r*2.75){const y=st+r*1.2+R*r*2.6+j(1);if(pc&&Math.abs(X-m)<445&&y<bb-6)continue;if(!pc&&X>14&&X<W-14&&y<bb-6)continue;const q=cs[(rnd()*7)|0];
-      if(rnd()<.22)ink(x,[[X-r*.8,y],[X-r*1.5,y-r*1.5]],{w:1.6,wob:.3}),ink(x,[[X+r*.8,y],[X+r*1.5,y-r*1.5]],{w:1.6,wob:.3});
-      shape(x,ell(X,y,r*.92,r,14),q,{w:r*.55,lw:1.6,wob:.3,out:.5});x.fillStyle='#111';for(const e of[-.3,.3]){x.beginPath();x.arc(X+e*r,y-r*.1,r*.11+.3,0,7);x.fill()}ink(x,[[X-r*.3,y+r*.32],[X,y+r*.48],[X+r*.3,y+r*.32]],{w:1.2,wob:.1})}
+    const r=pc?9:6.5,rows=pc?5:4,fans=[]; // 관중 자리. c 색 번호, v 그림 번호, up 팔 든 사람
+    for(let R=0;R<rows;R++)for(let X=(R%2)*r*1.4-4;X<W+r;X+=r*2.75){const y=st+r*1.2+R*r*2.6+j(1);if(pc&&Math.abs(X-m)<445&&y<bb-6)continue;if(!pc&&X>14&&X<W-14&&y<bb-6)continue;fans.push({x:X,y,c:(rnd()*7)|0,v:(rnd()*3)|0,up:rnd()<.22})}
+    x=fx;
     for(const d of[-1,1])shape(x,(X=>[[X-5*u,bb-8],[X+5*u,bb-8],[X+5*u,gy],[X-5*u,gy]])(m+d*(pc?210:W*.25)),'#3A4A78',{w:4,a:1.4});
     shape(x,[[-10,gy-4],[W+10,gy-4],[W+10,gy+9*u],[-10,gy+9*u]],C.grass2,{w:5*u,a:.1});
     if(pc)for(const d of[-1,1]){const X=m+d*525;shape(x,[[X-5,120],[X+5,120],[X+7,gy-4],[X-7,gy-4]],C.gray,{w:5,a:1.4});shape(x,[[X-52,66],[X+52,66],[X+52,122],[X-52,122]],'#3A4A78',{w:8});for(let i=0;i<4;i++)for(let n=0;n<2;n++)shape(x,ell(X-36+i*24,81+n*26,9),C.yel,{w:4,lw:1.6})}
@@ -76,9 +81,8 @@ const Crayon=(()=>{
     for(const b of[b1,b3])ink(x,[h,[h[0]+(b[0]-h[0])*1.75,h[1]+(b[1]-h[1])*1.75]],{col:'#fff',w:3.4,wob:.8});
     shape(x,ell(m,(hy+y2)/2+4*u,17*u,6*u),C.dirt,{w:4,lw:1.6});
     const bag=(p,z=1)=>{const q=[[p[0]-8*u*z,p[1]],[p[0],p[1]-4*u*z],[p[0]+8*u*z,p[1]],[p[0],p[1]+4*u*z]];x.save();x.fillStyle='#fff';x.beginPath();q.forEach((v,i)=>x[i?'lineTo':'moveTo'](...v));x.fill();x.restore();ink(x,q,{close:true,wob:.3})};[b1,b2,b3].forEach(p=>bag(p));bag(h,1.2);
-    const mh=pc?66:35;man(x,m-hw*.36,y1-3*u,mh*.92,C.org,'cheer');man(x,b1[0]-hw*.17,y1+9*u,mh*.95,C.red,'run');man(x,m+2,(hy+y2)/2+5*u,mh,C.blue,'pitch');man(x,m-27*u,hy+1*u,mh*1.12,C.red,'bat');
-    ball(x,m+16*u,(hy+y2)/2+13*u,4*u,1.4);
-    return c}
+    const mh=pc?68:41;man(x,m-hw*.36,y1-3*u,mh*.92,C.org,'cheer');man(x,b1[0]-hw*.17,y1+9*u,mh*.95,C.red,'run');
+    return{back,front,fans,W,H,k,u,r,m,hw,st,gy,f0,y1,mh,plate:[m,hy],mound:[m+2,(hy+y2)/2+5*u],box:[m-27*u,hy+u]}}
   // 플레이북 야구장 (viewBox 0 32 320 254)
   function field(W,k){const z=W/320,[c,x]=make(W,Math.round(254*z),k);seed(9);x.scale(z,z);x.translate(0,-32);
     const arc=(cx,cy,r,a,b,n=30)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]}),P=Math.PI;
@@ -203,6 +207,6 @@ const Crayon=(()=>{
     u('btn',blob(260,46,'#F7C95B',9,2,{w:9}));u('A',dot(24,C.yel));u('B',dot(24,'#C3C8D0',2));u('C',dot(24,'#DDA05F',3));
     // svg 그림 안을 칠하는 무늬: fill:url(#cr-…)
     const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[['dirt','#DDA05F'],['navy','#3D5A9E'],['sky','#A8D0EE'],['gray','#C3C8D0'],['grass','#7DB45A'],['org',C.org],['blue','#5B8BD8']].map(([n,col],i)=>{const[c,x]=make(90,90,2);seed(40+i);fill(x,[[-9,-9],[99,-9],[99,99],[-9,99]],col,{w:7,a:-.35});return`<pattern id="cr-${n}" width="90" height="90" patternUnits="userSpaceOnUse"><image href="${c.toDataURL()}" width="90" height="90"/></pattern>`}).join('')+'</defs></svg>';document.body.append(d.firstChild)}
-  return{scene,city,news,field,paperBg,jersey,mount,thumb,vars,dpr};
+  return{kit:{make,seed,shape,ink,ell,ball,man,C},stadium,city,news,field,paperBg,jersey,mount,thumb,vars,dpr};
 })();
 Crayon.vars();

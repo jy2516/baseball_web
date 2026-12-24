@@ -95,8 +95,8 @@ body{font-size:var(--t3);line-height:1.3;color:var(--ink);background:#F7F5EF}
 @media (hover:hover){.np-a:hover b{text-decoration:underline;text-underline-offset:4px}}
 
 /* 기록 */
-.mt-soon{padding:30px 16px 32px;text-align:center;background:var(--box2) center/100% 100% no-repeat}
-.mt-soon :is(b,span){display:block}.mt-soon b{font-size:var(--t1)}.mt-soon span{margin-top:6px}
+.mt-soon{word-break:keep-all;padding:30px 16px 32px;text-align:center;background:var(--box2) center/100% 100% no-repeat}
+.mt-soon :is(b,span){display:block}.mt-soon b{font-size:var(--t1)}.mt-soon span{margin-top:6px;line-height:1.4}
 
 /* 리그 고르기, 지구본, 구단 목록 */
 #mlb-page .mt-seg{overflow:visible}

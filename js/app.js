@@ -592,7 +592,8 @@ function pbZoneDraw(){
 }
 /* [PB-10] 분석 글 (글은 js/analysis.js). 첫 화면엔 최신 글 2개까지 최신순으로, 3개부터 '전체 보기' */
 const anSorted=()=>[...ANALYSES].sort((a,b)=>b.date.localeCompare(a.date));
-const anCard=a=>`<a class="an" href="#/playbook/analysis/${a.id}"><span class="an-tx"><span class="an-k">${a.season} 시즌 기준</span><b>${a.title}</b><span class="an-d">${a.lead}</span></span>${a.thumb?`<span class="an-th" aria-hidden="true">${a.thumb}</span>`:''}</a>`;
+// 카드는 질문(q). 누르면 그 자리에서 답(a)과 근거 한 줄(more)이 먼저 나오고, 글은 그 아래 링크로. 셋 다 글에 있는 내용만 씀
+const anCard=a=>`<details class="an"><summary><span class="an-tx"><span class="an-k">${a.season} 시즌 기준</span><b>${a.q}</b><span class="an-d">답 보기</span></span>${a.thumb?`<span class="an-th" aria-hidden="true">${a.thumb}</span>`:''}</summary><div class="an-a"><b>${a.a}</b><p>${a.more}</p><a href="#/playbook/analysis/${a.id}">분석 글 ‘${a.title}’ 읽기 ›</a></div></details>`;
 function anSlot(){
   const l=anSorted();if(!l.length)return'';
   return `<div class="an-h"><h2>큐런 분석</h2>${l.length>2?'<a href="#/playbook/analysis">전체 보기 ›</a>':''}</div><div class="an-list">${l.slice(0,2).map(anCard).join('')}</div>`;
@@ -629,7 +630,7 @@ function playbook(sec,item){
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
     // [UX-04] 준비 중인 칸은 숨김 (자료가 없으면 제목째 빼고, 항목이 없는 분류도 목록에서 뺌)
-    page('플레이북',pbField()+anSlot()+pbZone()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'')+`
+    page('플레이북',pbField()+anSlot()+pbZone()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<details class="fold pb-more"><summary><b>영어 자료 ${feed.length-1}개 더 보기</b></summary><div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div></details>`:'')+`
       <h2>용어·개념 정리</h2>
       <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&k!=='rare'&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});pbZoneDraw();
     return;

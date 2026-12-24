@@ -1,7 +1,7 @@
 /* [HOME-02] 홈 맨 위 야구장 그림과 전광판(관심 구단). 휴대폰과 PC가 같이 씀. 모양은 css/style.css [HOME-02], PC 크기는 css/pc.css [PC-02]
  * 전광판: 관심 구단이 없으면 고르는 창. 다음 경기·캠프·스토브리그 값은 js/app.js favSlotHtml에서 꺼내 씀 */
 const Board=(()=>{
-  let sel=null, stove=null; // 전광판에서 보고 있는 구단, 펼친 스토브리그 탭(in·out·st)
+  let sel=null, stove=null, park=null; // 전광판에서 보고 있는 구단, 펼친 스토브리그 탭(in·out·st)
   const logo=(c,big)=>jersey(c,'',big);
   const wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   const flip=v=>`<span class="pch-flip">${[...String(v)].map(c=>`<i${/\d/.test(c)?'':' class="dot"'}>${c}</i>`).join('')}</span>`;
@@ -59,7 +59,7 @@ const Board=(()=>{
     else{ if(!cs.includes(sel)){sel=cs[0];stove=null}
       b.style.setProperty('--tc',team(sel).color);b.innerHTML=teamHtml(sel,cs,document.body.classList.contains('pc')) }
     b.insertAdjacentHTML('afterbegin',`<div class="pch-clock" role="img" aria-label="현재 시각 (한국 시간)">${flip(now())}</div>`);
-    more(b);
+    more(b);park?.team(cs.length?sel:null);
   }
   function onClick(e){
     const b=e.target.closest('button');if(!b)return;const box=e.currentTarget,d=b.dataset;
@@ -71,8 +71,8 @@ const Board=(()=>{
   function mount(box){ // box(.pch-scene) 안에 그림과 전광판을 새로 그림
     const board=document.createElement('div');board.className='pch-board';
     box.replaceChildren(board);
-    board.addEventListener('click',onClick);draw(board);
-    Crayon.mount(box,'scene',Crayon.scene,()=>[box.offsetWidth,box.offsetHeight,board.offsetTop+board.offsetHeight]); // 전광판 아래로 야구장
+    board.addEventListener('click',onClick);park=null;draw(board);
+    park=Ballpark.mount(box,board,fav.get().teams.some(team)?sel:null); // 전광판 아래로 야구장 (js/ballpark.js)
   }
   return{mount};
 })();

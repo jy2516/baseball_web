@@ -255,10 +255,12 @@ function payBody(){
 const ANALYSES = [
   {id:'salary-2026', season:2026, date:'2026-12-24', title:'308억은 누구의 이야기일까',
    lead:'FA 계약과 연봉, 모기업의 돈으로 본 KBO',
+   q:'프로야구 선수 몸값, 정말 너무 올랐을까?', a:'물가보다 빨리, 관중보다 천천히', more:'2015년 이후 물가 27%, 연봉 총액 54%, 관중 74% 증가',
    get thumb(){return payThumb()}, get body(){return payBody()},
   },
   {id:'luck-2026', season:2026, date:'2026-12-22', title:'실력이었나, 운이었나',
    lead:'득점·실점으로 계산한 승수와 실제 승수 비교',
+   q:'점수에 비해 가장 덜 이긴 팀은?', a:'한화', get more(){const h=LUCK[2026].hanwha;return `큐런 계산으로는 약 ${Math.round(h.xw)}승, 실제로는 ${h.w}승`},
    get thumb(){return luckThumb(2026)}, get body(){return luckBody()}, // METRICS가 이 파일 뒤에 불려서, 화면을 그릴 때 만들어요
   },
 ];

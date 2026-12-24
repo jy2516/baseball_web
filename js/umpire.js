@@ -133,9 +133,8 @@
         txt(`${p.n} · ${p.strike?'스트라이크':'볼'}, ${p.strike?(g<R*K?`존에 ${g.toFixed(1)}cm 걸침`:'존 안'):`존에서 ${g.toFixed(1)}cm 빠짐`}`,Wd-12,68,{al:'right'});
       }
       if(S.mode==='idle'||S.mode==='over'){
-        ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,Wd,H);
-        if(S.mode==='idle'){txt('심판이 되어 공 10개 판정하기',Wd/2,H/2-42,{size:14,w:700,al:'center'});txt('공을 던지면 네모가 사라짐',Wd/2,H/2-23,{al:'center'});txt('공이 네모에 조금이라도 걸치면 스트라이크',Wd/2,H/2-6,{al:'center'})}
-        else{ // 결과: 이름 + 10개 공 자리. 틀린 공은 빨간 테
+        if(S.mode==='idle')GameKit.board(ctx,Wd,H,['심판이 되어 공 10개 판정하기','공을 던지면 네모가 사라짐','공이 네모에 조금이라도 걸치면 스트라이크']);
+        else{ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,Wd,H); // 결과: 이름 + 10개 공 자리. 틀린 공은 빨간 테
           const n=S.log.filter(l=>l.ok).length;
           box();S.log.forEach(l=>{const [x,y]=px(l.x,l.y);GameKit.ball(ctx,x,y,R*K);if(!l.ok){ctx.strokeStyle='#ff6b5e';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,R*K+3,0,7);ctx.stroke()}});
           txt(RANK.find(r=>n>=r[0])[1],Wd/2,30,{size:20,w:800,al:'center',c:'#ffe082'});txt(`${N}개 중 ${n}개 정확${n<N?' · 빨간 테는 오심':''}`,Wd/2,49,{al:'center'});
