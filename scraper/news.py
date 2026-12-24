@@ -1,6 +1,7 @@
-"""[HOME-08] 홈 '주요 뉴스' 카드용 뉴스를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 저장해요.
+"""[HOME-08] 홈 '주요 뉴스' 카드용 뉴스를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 적어요.
+이 파일은 저장소에 커밋하지 않고 사이트에만 배포해요. 새로 받을 때마다 통째로 바뀌어서 지난 목록은 남지 않아요.
 
-GitHub Actions(.github/workflows/news.yml)가 한국 시간 낮(8시~23시)에 한 시간마다 실행해요.
+GitHub Actions(.github/workflows/news.yml → deploy-pages.yml)가 한국 시간 낮(8시~23시)에 한 시간마다 실행해요.
 키는 저장소 Secrets의 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET (코드·채팅에 적지 않기).
 
 고르는 규칙
@@ -226,7 +227,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sample', help='네이버 응답을 저장한 JSON 파일(여러 개면 리스트). 키 없이 규칙만 확인')
     ap.add_argument('--dump', help='받은 응답 원본을 이 파일에 저장 (규칙 확인용, 커밋하지 않음)')
-    ap.add_argument('--verbose', action='store_true', help='뺀 기사와 이유 출력')
+    ap.add_argument('--verbose', action='store_true', help='뺀 기사와 이유 출력 (내 컴퓨터에서만. 공개 실행 기록에 기사 제목이 남지 않게)')
     a = ap.parse_args()
 
     exclude, players = words('news_exclude.txt'), words('news_mlb_players.txt')

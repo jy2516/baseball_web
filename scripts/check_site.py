@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {"news.json", "mlb_news.json", "weather.json", "schedule.json", "standings.json",
          "fa_market.json", "offseason.json", "foreign_names.json", "park_factors.json"}
+LIVE_ONLY = {"news.json", "mlb_news.json"}  # 저장소에 두지 않고 배포할 때만 채우는 파일 (scripts/live_news.py)
 CODES = {"lg", "doosan", "kia", "samsung", "lotte", "hanwha", "ssg", "nc", "kt", "kiwoom"}
 bad = []
 
@@ -32,7 +33,8 @@ def load(name):
 def check_files():
     have = {str(p.relative_to(ROOT / "data")) for p in (ROOT / "data").rglob("*") if p.is_file()}
     need(have <= FILES, f"data/에 허락하지 않은 파일: {sorted(have - FILES)}")
-    need(FILES <= have, f"data/에 빠진 파일: {sorted(FILES - have)}")
+    missing = FILES - LIVE_ONLY - have
+    need(not missing, f"data/에 빠진 파일: {sorted(missing)}")
     for f in FILES & have:
         try:
             load(f)
