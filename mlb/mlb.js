@@ -10,6 +10,15 @@ const getNews=()=>fetch('../data/mlb_news.json',{cache:'no-cache'}).then(r=>{if(
 /* 신문: 1면은 최신 기사, 다음 면부터 항목별. 기사가 없는 항목은 면을 만들지 않음.
    면을 넘기면 종이 한 장(leaf)이 왼쪽을 축으로 넘어감. 앞으로 갈 때는 보던 면이, 뒤로 갈 때는 돌아올 면이 종이에 실려 움직임 */
 const TOPICS={경기:'game','이적·계약':'move',선수:'player',리그:'league'}; // 이름은 news_mlb.py의 topic 값과 같아야 함. 뒤는 그림 이름(Crayon.news)
+/* 1면 고르기: ① 한국 선수 기사 두 개까지 ② 항목마다 가장 새 기사 하나 ③ 남은 자리는 새 기사 순. 마이너리그 계약과 코치·직원 채용은 다른 기사가 모자랄 때만.
+   KR은 guide.js의 한국 선수(kr)가 바뀌면 같이 고치기 */
+const KR=/\b(Ha-?Seong|Hye-?Seong|Jung[- ]?Hoo|Sung[- ]?Mun)\b/i,MINOR=/minor[- ]league (deal|contract|pact)|\b(hir(e|es|ed|ing)|coach(es|ing)?|player development|front office)\b/i;
+function front(xs){ // xs: 새 기사 순. 고른 다섯 개를 앞에, 나머지를 뒤에(더보기) 둠
+  const on=new Set(),add=(ys,n)=>ys.filter(x=>!on.has(x)).slice(0,n).forEach(x=>on.size<5&&on.add(x)),big=xs.filter(x=>!MINOR.test(x.title));
+  add(xs.filter(x=>KR.test(x.title)),2);const kr=[...on];
+  Object.keys(TOPICS).forEach(t=>add(big.filter(x=>x.topic===t),1));add(big,5);add(xs,5);
+  return[...kr,...xs.filter(x=>on.has(x)&&!kr.includes(x)),...xs.filter(x=>!on.has(x))];
+}
 let npOn='1면'; // 구단페이지에 다녀와도 보던 면 그대로
 function newsPaper(box){
   box.innerHTML='<div class="np-m"><b>MLB 신문</b><span>기사 목록 <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">The GDELT Project</a><br><i></i></span></div><nav class="np-t" aria-label="신문 면 고르기" hidden></nav><div class="np-pgs"><p class="np-no">뉴스 불러오는 중…</p></div><nav class="np-f" aria-label="신문 넘기기" hidden><button type="button"></button><span></span><button type="button"></button></nav>';
@@ -19,10 +28,13 @@ function newsPaper(box){
   getNews().then(d=>{
     const [,m,day,h]=d.updated.match(/^\d+-(\d+)-(\d+)T(\d+:\d+)/);q('.np-m i').textContent=`${+m}월 ${+day}일 ${h} 기준`;
     const xs=fresh(d),art=(x,top)=>{const a=row(x),s=a.firstChild;a.className='np-a'+(top?' np-top':'');a.replaceChildren(...s.childNodes);return a};
-    const pages=[['1면',xs.slice(0,5)],...Object.keys(TOPICS).map(t=>[t,xs.filter(x=>x.topic===t).slice(0,5)])].filter(p=>p[1].length).map(([name,ys])=>{
+    const pages=[['1면',front(xs)],...Object.keys(TOPICS).map(t=>[t,xs.filter(x=>x.topic===t)])].filter(p=>p[1].length).map(([name,ys])=>{
       const el=document.createElement('section'),g=document.createElement('div'),top=art(ys[0],true);el.className='np-pg';el.setAttribute('aria-label',name);g.className='np-g';g.append(...ys.slice(1).map(x=>art(x)));
       const c=document.createElement('span');c.className='np-pic';c.setAttribute('aria-hidden','true');top.append(c);
-      el.append(top,g);return{name,el,pic:c}});
+      // 다섯 개까지 보이고, 더보기를 누를 때마다 여섯 개씩 더. 다른 면으로 넘기면 다시 접음
+      const rest=[...g.children],more=document.createElement('button');more.type='button';more.className='np-more';more.textContent='기사 더보기';
+      let n;const show=k=>{n=k;rest.forEach((a,i)=>a.hidden=i>=n);more.hidden=n>=rest.length};show(4);more.onclick=()=>show(n+6);
+      el.append(top,g,more);return{name,el,pic:c,fold:()=>show(4)}});
     if(!pages.length)return say('최근 새 소식 없음');
     let at=Math.max(0,pages.findIndex(p=>p.name===npOn)),busy=null;
     stack.replaceChildren(...pages.map(p=>p.el));tabs.hidden=foot.hidden=pages.length<2;
@@ -32,12 +44,13 @@ function newsPaper(box){
       [[prev,at-1,n=>'‹ '+n],[next,at+1,n=>n+' ›']].forEach(([b,i,f])=>{b.style.visibility=pages[i]?'':'hidden';b.textContent=pages[i]?f(pages[i].name):''})};
     function go(to){
       if(to===at||!pages[to])return;if(busy){busy.finish();busy.done()}
-      const fwd=to>at,from=pages[at].el,into=pages[to].el,paper=box.querySelector(':scope>.cr-paper'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,up=box.getBoundingClientRect().top-$('topbar').offsetHeight-12;
+      const fwd=to>at,from=pages[at].el,into=pages[to].el,paper=box.querySelector(':scope>.cr-paper'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
       // 지금 보이는 신문을 그대로 베낀 한 장. 그림(canvas)은 복사되지 않아서 따로 옮겨 그림
       const sheet=(c,all)=>{const f=document.createElement('div'),src=all?[...box.children].filter(x=>x!==busy?.leaf):[paper];f.className='np-face '+c;
         src.forEach(x=>{const y=x.cloneNode(true),A=x.matches('canvas')?[x]:x.querySelectorAll('.on canvas'),B=x.matches('canvas')?[y]:y.querySelectorAll('.on canvas');A.forEach((a,i)=>B[i].getContext('2d').drawImage(a,0,0));f.append(y)});return f};
       const play=paper&&!calm,leaf=document.createElement('div');let front=play&&fwd&&sheet('front',true);
-      at=to;mark();if(play&&!fwd)front=sheet('front',true);
+      pages[at].fold();at=to;mark();if(play&&!fwd)front=sheet('front',true);
+      const up=box.getBoundingClientRect().top-$('topbar').offsetHeight-12; // 접힌 뒤의 자리로 계산
       if(up<0)scrollBy({top:up,behavior:calm?'auto':'smooth'}); // 아래쪽 단추로 넘기면 새 면의 맨 위부터 보이게
       if(!play)return;
       if(!fwd){from.classList.add('on');into.classList.remove('on')} // 뒤로 갈 때는 종이가 다 덮을 때까지 보던 면을 남겨 둠
