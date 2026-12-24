@@ -96,8 +96,7 @@ function home(){ // [HOME-01]
   page('Qrun 홈',`
     ${pcQrHtml()}${a2hsHtml()}
     <div class="pch-scene"></div> <!-- [HOME-02] js/board.js -->
-    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 손으로 그린 신문 한 장 -->
-    <div class="np">${newsPaper()}</div>
+    <section class="np" aria-label="주요 뉴스">${newsPaper()}</section> <!-- [HOME-08] 네이버 검색 API 뉴스: 손으로 그린 신문 한 장 -->
     ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
     ${standingsHtml()}
     <h2 id="sec-links">야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->

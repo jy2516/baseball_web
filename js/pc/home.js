@@ -9,7 +9,7 @@
     for(const e of [...$view.children]){if(e.tagName==='H2')k=e.id;(S[k]??=[]).push(e)}
     document.body.classList.add('pc');
     const sc=$view.querySelector('.pch-scene');
-    $view.replaceChildren(sc,mk('pch-wrap',S['sec-news'],            // PC 배치로 옮겨 담음
+    $view.replaceChildren(sc,mk('pch-wrap',$view.querySelector('.np'), // PC 배치로 옮겨 담음
       mk('pch-cols'+(S['sec-fa']?'':' two'),mk('pch-col',S['sec-standings']),S['sec-fa']&&mk('pch-col',S['sec-fa']),mk('pch-col',S['sec-links']))));
     Board.mount(sc); // PC 크기에 맞춰 다시 그림
   };

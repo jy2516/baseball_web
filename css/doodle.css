@@ -89,7 +89,7 @@ body:not(.pc) #app #view .pch-scene{padding-bottom:166px}
 #app #view .fo-tabs button.on{border-color:transparent;font-weight:400;background:var(--under) bottom/90% 8px no-repeat}
 
 /* 홈: 신문 한 장. 종이와 그림은 js/crayon.js */
-#app #view .np{position:relative;margin:2px -4px 6px;padding:18px 18px 28px}
+#app #view .np{position:relative;margin:22px -4px 6px;padding:18px 18px 28px}
 #app #view .cr-paper{left:-6px;top:-6px}
 #app #view .np>:not(canvas){position:relative}
 #app #view .np-m{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:13px;background:var(--dbl) bottom/100% 11px no-repeat}
@@ -126,7 +126,7 @@ body.pc #app #view .np-a small{font-size:15px}
 
 /* 홈: FA 시장, 순위 */
 #app #view .fa-sec{font-size:14px;color:var(--sub)}
-#app #view .fa-r{padding:8px 0 12px}
+#app #view .fa-card .fa-r{padding:8px 0;background:none} /* 선수 사이 줄은 없음. 줄은 미계약·계약 완료 사이와 더 보기 위아래에만 */
 #app #view .fa-r .tx b{font-size:17px}
 #app #view :is(.fa-r small,.fa-cp,.fa-lgd,.fa-lgd span){font-size:13.5px}
 #app #view .fa-gr{width:22px;height:22px;line-height:22px;border-radius:0;font-size:14px;font-weight:400;color:#111;-webkit-text-stroke:0;background:var(--cr-A) center/100% 100% no-repeat}
@@ -136,7 +136,7 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .fa-tag.mv{background:var(--cr-red) center/100% 100% no-repeat}
 #app #view .fa-gap{height:7px;opacity:1;background:var(--line2) center/100% 7px no-repeat}
 #app #view .fa-lgd{padding-top:14px;background:var(--line2) top/100% 7px no-repeat}
-#app #view .fa-more{font-size:15px;color:#111}
+#app #view .fa-more{margin-top:8px;padding-top:15px;font-size:15px;color:#111;background:var(--line1) top/100% 7px no-repeat}
 
 /* 누르는 단추: 큰 단추는 노란 크레파스에 손으로 그린 칸, 고르는 단추는 동그라미 */
 #app #view :is(.btn-ok,.fb-btn,.a2hs-go,.fail-act>*,.lab-act .lab-throw){border:0;border-radius:0;box-shadow:none;font-weight:400;color:#111!important;background:var(--box1) center/100% 100% no-repeat,var(--cr-btn) center/calc(100% - 4px) calc(100% - 4px) no-repeat}
