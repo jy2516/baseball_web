@@ -2,7 +2,7 @@
  * - 야구장을 누르면 투수가 공을 하나 던지고 타자가 치거나 헛스윙. 던진 구종 이름이 뜨고, 누르면 그 구종 화면으로 감
  * - 관중석을 누르면 누른 자리부터 파도타기. 관심 구단을 고르면 관중석이 그 구단 색으로 물듦
  * - 가만히 두면 움직이지 않음. 처음 한 번만 투수가 손을 흔들어 알려 줌(이 브라우저에 저장)
- * - 공이 휘는 방향과 크기, 빠르기는 js/data.js PITCH_AVG의 구종별 차이를 그림에 맞게 키운 것. 치고 못 치고는 무작위 */
+ * - 공이 휘는 방향과 크기, 빠르기는 js/data.js PITCH_AVG의 직구와의 차이를 그림에 맞게 키운 것. 치고 못 치고는 무작위 */
 const Ballpark=(()=>{
   const {make,seed,shape,ink,ell,ball,man,C}=Crayon.kit;
   const MIX=[C.red,C.blue,C.org,C.yel,C.pur,C.grn,'#86BCE6'];
@@ -51,8 +51,9 @@ const Ballpark=(()=>{
       if(tintAt!==null&&tint>W/2+span+40){from=shown=want;tintAt=null}
       return waves.length||tintAt!==null}
 
-    // 공이 가는 길. 옆으로 휘는 크기(hb·dir)와 떨어지는 크기(fall)만큼 돌아서 홈플레이트로 들어옴
-    function road(t){const u=P.u,a=[P.mound[0]-P.mh*.2,P.mound[1]-P.mh*.86],b=[P.plate[0],P.plate[1]-P.mh*.42],side=Math.sign(Math.sin(t.dir*Math.PI/180))*t.hb*5.2*u,arc=(t.fall-8)*.95*u;
+    // 공이 가는 길. 직구는 곧게, 나머지는 직구와 다른 만큼 옆(hb·dir)과 아래(fall)로 휘어서 홈플레이트로 들어옴
+    const FAST=PITCH_AVG.types.find(t=>t.id==='fastball'),sideOf=t=>Math.sign(Math.sin(t.dir*Math.PI/180))*t.hb;
+    function road(t){const u=P.u,a=[P.mound[0]-P.mh*.2,P.mound[1]-P.mh*.86],b=[P.plate[0],P.plate[1]-P.mh*.42],side=(sideOf(t)-sideOf(FAST))*3.4*u,arc=(t.fall-FAST.fall)*1.1*u;
       return q=>[a[0]+(b[0]-a[0])*q+side*(q*q-q),a[1]+(b[1]-a[1])*q-arc*q*(1-q)*1.5,(2.4+3.4*q)*u]}
     const HUE={fastball:C.red,twoseam:C.org,cutter:'#C4512D',slider:C.blue,sweeper:C.pur,curve:C.grn,changeup:'#1F9E9A',fork:'#B0457B'};
 
