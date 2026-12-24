@@ -113,8 +113,7 @@ body.pc .pcg-sw{display:flex;border:1px solid #12224A;border-radius:18px;overflo
 body.pc .pcg-sw button{border:0;background:none;padding:5px 14px;font-size:14px;color:#12224A;cursor:pointer}
 body.pc .pcg-sw .on{background:#12224A;color:#fff;font-weight:700}
 body.pc .pcg-w{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #12224A;border-radius:10px;padding:4px 7px;text-align:center;white-space:nowrap;color:#12224A;line-height:1.25}
-body.pc .pcg-w b{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px}
-body.pc .pcg-w b img{width:20px;height:18px;object-fit:contain}
+body.pc .pcg-w b{display:block;font-size:15px}
 body.pc .pcg-w span{display:block;font-size:16px;font-weight:800}
 body.pc .pcg-w span i{font-style:normal;font-size:16px;margin-right:3px}
 body.pc .pcg-w span.d{font-size:12px;font-weight:500;color:#5b6274}
