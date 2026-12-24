@@ -1,5 +1,5 @@
 /* [DOODLE-02] 손그림과 크레파스: 캔버스에 검정 펜 선(ink)을 긋고 크레파스(fill)로 문질러 칠함. 모양은 css/doodle.css
- * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg, 구단 유니폼 jersey
+ * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, MLB 신문의 항목별 그림 news, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg, 구단 유니폼 jersey
  * 선 떨림은 정해 둔 씨앗(seed)으로 만들어서 다시 그려도 늘 같은 그림. mount*는 칸 크기가 바뀔 때만 다시 그림
  * 특정 선수나 구장을 그린 것이 아님 */
 const Crayon=(()=>{
@@ -148,6 +148,21 @@ const Crayon=(()=>{
     x.restore();ink(x,[[4,4],[W-4,4],[W-4,H-4],[4,H-4]],{close:true});return c}
   function blob(W,H,col,sd=1,k=2,o={}){const[c,x]=make(W,H,k);seed(sd);fill(x,[[4,4],[W-4,4],[W-4,H-4],[4,H-4]],col,{w:H/3.6,a:-.12,gap:.75,out:4,...o});return c.toDataURL()}
   function dot(d,col,sd=1){const[c,x]=make(d,d,3);seed(sd);fill(x,ell(d/2,d/2,d/2-2.5),col,{w:4,a:-.6,out:1});ink(x,ell(d/2,d/2,d/2-2),{close:true,w:1.6,wob:.5});return c.toDataURL()}
+  // MLB 신문의 항목별 그림. kind: game 경기, move 이적·계약, player 선수, league 리그. 특정 선수나 기사와 상관없음
+  const news=kind=>(W,H,k)=>{const[c,x]=make(W,H,k);seed(kind.length*9+4);const m=W/2,u=H/200,g=H*.8,P=(dx,dy)=>[m+dx*u,g+dy*u],Q=(col,q,o)=>shape(x,q.map(p=>P(...p)),col,{w:6*u,...o});
+    x.save();x.beginPath();x.rect(4,4,W-8,H-8);x.clip();
+    fill(x,[[4,4],[W-4,4],[W-4,g-34*u],[4,g-34*u]],kind==='league'?'#F9D98A':C.sky,{w:11*u,a:-.2,press:.7,out:.5});fill(x,[[4,g-34*u],[W-4,g-34*u],[W-4,H-4],[4,H-4]],C.grass,{w:9*u,a:-.3,out:.5});ink(x,[[4,g-34*u],[m,g-37*u],[W-4,g-34*u]]);
+    const who=(dx,h,col,pose,dy=0)=>man(x,...P(dx,dy),h*u,col,pose);
+    if(kind==='game'){shape(x,ell(...P(78,-10),42*u,9*u),C.dirt,{w:5*u});shape(x,ell(...P(-84,6),46*u,10*u),C.dirt,{w:5*u});who(-88,112,C.blue,'bat',4);who(80,84,C.red,'pitch',-10);ball(x,...P(2,-74),9*u,1.8);for(const d of[0,9,18])ink(x,[P(17+d*.2,-80+d*.7),P(36-d*.3,-83+d*.75)],{w:1.6,wob:.3})}
+    else if(kind==='move'){ // 한 구단에서 다른 구단으로: 가방 들고 뛰는 선수와 계약서
+      for(const[X,col]of[[-128,C.red],[128,C.blue]]){Q('#F3E3BD',[[X-30,-26],[X-30,-84],[X+30,-84],[X+30,-26]]);Q(col,[[X-37,-84],[X,-114],[X+37,-84]]);Q('#6B4A3A',[[X-8,-26],[X-8,-56],[X+8,-56],[X+8,-26]],{lw:1.6});ink(x,[P(X,-114),P(X,-136)],{wob:.2});Q(col,[[X,-136],[X+20,-130],[X,-123]],{w:3*u,lw:1.6})}
+      who(-10,104,C.org,'run',6);Q('#B5793F',[[22,-60],[22,-32],[60,-32],[60,-60]]);ink(x,[P(34,-60),P(35,-68),P(47,-68),P(48,-60)],{wob:.3});for(const d of[0,12,24])ink(x,[P(-72+d*.3,-58+d),P(-48+d*.2,-58+d)],{w:1.8,wob:.4})}
+    else if(kind==='player'){who(-116,96,C.red,'pitch',-4);who(-42,108,C.blue,'bat',6);who(48,100,C.org,'cheer',2);who(122,98,C.pur,'run',2);ball(x,...P(48,-118),8*u,1.7)}
+    else{ // 트로피와 환호하는 선수들
+      Q('#6B4A3A',[[-30,0],[-26,-20],[26,-20],[30,0]]);Q(C.yel,[[-7,-20],[-5,-44],[5,-44],[7,-20]],{w:3*u});for(const d of[-1,1])ink(x,[P(d*30,-104),P(d*52,-102),P(d*48,-74),P(d*22,-62)],{w:3,wob:.4});
+      Q(C.yel,[[-34,-112],[34,-112],[28,-72],[10,-46],[-10,-46],[-28,-72]]);ball(x,...P(0,-84),13*u,1.8);who(-104,96,C.blue,'cheer',4);who(104,96,C.red,'cheer',4);
+      for(let i=0;i<16;i++){const X=(i/15-.5)*(W/u-30),Y=-130+rnd()*34;fill(x,ell(...P(X,Y),3.4*u),[C.red,C.blue,C.grn,C.pur][i%4],{w:3*u,press:1})}}
+    x.restore();ink(x,[[4,4],[W-4,4],[W-4,H-4],[4,H-4]],{close:true});return c};
   // 신문 종이: 뒤에 한 장 더, 오른쪽 아래 접힌 귀
   function paperBg(W,H,k){const[c,x]=make(W+12,H+12,k);seed(21);
     const sh=(dx,dy)=>[[6+dx,7+dy],[W+2+dx,5+dy],[W+3+dx,H-20+dy],[W-18+dx,H+1+dy],[5+dx,H+2+dy]];
@@ -188,6 +203,6 @@ const Crayon=(()=>{
     u('btn',blob(260,46,'#F7C95B',9,2,{w:9}));u('A',dot(24,C.yel));u('B',dot(24,'#C3C8D0',2));u('C',dot(24,'#DDA05F',3));
     // svg 그림 안을 칠하는 무늬: fill:url(#cr-…)
     const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[['dirt','#DDA05F'],['navy','#3D5A9E'],['sky','#A8D0EE'],['gray','#C3C8D0'],['grass','#7DB45A'],['org',C.org],['blue','#5B8BD8']].map(([n,col],i)=>{const[c,x]=make(90,90,2);seed(40+i);fill(x,[[-9,-9],[99,-9],[99,99],[-9,99]],col,{w:7,a:-.35});return`<pattern id="cr-${n}" width="90" height="90" patternUnits="userSpaceOnUse"><image href="${c.toDataURL()}" width="90" height="90"/></pattern>`}).join('')+'</defs></svg>';document.body.append(d.firstChild)}
-  return{scene,city,field,paperBg,jersey,mount,thumb,vars,dpr};
+  return{scene,city,news,field,paperBg,jersey,mount,thumb,vars,dpr};
 })();
 Crayon.vars();

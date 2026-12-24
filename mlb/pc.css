@@ -16,25 +16,19 @@ main{padding:0 var(--side)}
 #tabbar a.on{box-shadow:inset 0 -3px #12224A}
 @media (max-width:1439px){#tabbar a{padding:0 12px}}
 
-/* 뉴스: 두 줄로 나란히 */
-[data-p="news"] #mlb-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding:8px 24px}
-[data-p="news"] #mlb-news .row{align-items:flex-start;padding:16px 0}
-[data-p="news"] #mlb-news .row:last-child,[data-p="news"] #mlb-news .row:nth-last-child(2):nth-child(odd){border-bottom:0}
+/* 홈: 왼쪽 지구본과 고른 구단, 오른쪽 신문 */
+[data-p="home"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:44px;align-items:start}
+[data-p="home"] .mt-top{position:sticky;top:80px}
+[data-p="home"] .mt-globe{margin:0;padding:12px 0 0}
+[data-p="home"] .mt-globe canvas{max-width:min(460px,calc((100vh - 330px)*1.13));min-width:300px}
+[data-p="home"] .mt-seg button{font-size:16px}
 #mlb-news .row:hover b{text-decoration:underline;text-underline-offset:3px}
 #mlb-news .muted{font-size:13px}
 
-/* 구단: 왼쪽 지구본, 오른쪽 지구별 구단 */
-[data-p="teams"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:32px;align-items:start}
-[data-p="teams"] .mt-globe{grid-column:1;grid-row:1/3;margin:0;padding:28px 24px 24px}
-[data-p="teams"] .mt-globe canvas{max-width:540px}
-[data-p="teams"] .mt-globe p{margin-top:12px;font-size:16px;line-height:1.45}
-[data-p="teams"] .mt-seg,[data-p="teams"] .mt-list{grid-column:2}
-[data-p="teams"] .mt-seg button{font-size:16px}
-[data-p="teams"] .mt-h{margin:24px 0 10px;font-size:16px}
-[data-p="teams"] .mt-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-[data-p="teams"] .mt-grid a{gap:8px;padding:16px 2px 14px;font-size:14px}
-[data-p="teams"] .mt-grid a:hover{border-color:var(--team)}
-[data-p="teams"] .mt-ab{width:46px;height:46px;font-size:14px}
+/* 기록: 두 리그를 나란히 */
+[data-p="records"] .mt-lgs{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+[data-p="records"] .mt-grid a{gap:8px;padding:16px 2px 14px}
+[data-p="records"] .mt-ab{width:46px;height:46px;font-size:14px}
 
 /* 구단페이지: 왼쪽 구단 소개·우승·순위, 오른쪽 뉴스·공식 홈페이지 */
 [data-p="team"]{columns:2;column-gap:32px}
@@ -48,16 +42,16 @@ main{padding:0 var(--side)}
 [data-p="team"] .mt-ab.big{width:84px;height:84px;font-size:28px}
 [data-p="team"] .mt-st{font-size:14px}
 
-/* 규칙: 왼쪽 경기 중, 오른쪽 시즌·선수 이동 */
-[data-p="rules"]{columns:2;column-gap:32px}
-[data-p="rules"]>h2{break-after:avoid}
-[data-p="rules"]>h2:nth-of-type(2){break-before:column;margin-top:0}
-[data-p="rules"] .mr{padding:8px 24px}
-[data-p="rules"] .mr details{padding:16px 0}
-[data-p="rules"] .mr summary::after{font-size:18px}
+/* 플레이북: 왼쪽 경기 중, 오른쪽 시즌·선수 이동 */
+[data-p="playbook"]{columns:2;column-gap:32px}
+[data-p="playbook"]>h2{break-after:avoid}
+[data-p="playbook"]>h2:nth-of-type(2){break-before:column;margin-top:0}
+[data-p="playbook"] .mr{padding:8px 24px}
+[data-p="playbook"] .mr details{padding:16px 0}
+[data-p="playbook"] .mr summary::after{font-size:18px}
 
 /* 글씨가 작아 보이지 않게: 본문은 14, 보조 설명은 13 (12는 태그만) */
-.mt-topic .chip,.mt-links a,[data-p="team"] :is(.mt-park,.hx-say),.mt-ws :is(summary,p){font-size:14px}
+.mt-links a,[data-p="team"] :is(.mt-park,.hx-say),.mt-ws :is(summary,p){font-size:14px}
 [data-p="team"] :is(.hx-strip small,.hx-cap),.mt-note,.mr summary span{font-size:13px}
 [data-p="team"] :is(.hx-sub,.hx-say){line-height:1.45}
 [data-p="team"] .hx-nm{line-height:1.25}
