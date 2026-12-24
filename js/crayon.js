@@ -1,5 +1,5 @@
 /* [DOODLE-02] 손그림과 크레파스: 캔버스에 검정 펜 선(ink)을 긋고 크레파스(fill)로 문질러 칠함. 모양은 css/doodle.css
- * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg
+ * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg, 구단 유니폼 jersey
  * 선 떨림은 정해 둔 씨앗(seed)으로 만들어서 다시 그려도 늘 같은 그림. mount*는 칸 크기가 바뀔 때만 다시 그림
  * 특정 선수나 구장을 그린 것이 아님 */
 const Crayon=(()=>{
@@ -152,6 +152,24 @@ const Crayon=(()=>{
   function paperBg(W,H,k){const[c,x]=make(W+12,H+12,k);seed(21);
     const sh=(dx,dy)=>[[6+dx,7+dy],[W+2+dx,5+dy],[W+3+dx,H-20+dy],[W-18+dx,H+1+dy],[5+dx,H+2+dy]];
     shape(x,sh(4,5),'#CFC4A6',{w:7,press:.7});shape(x,sh(0,0),'#EBDDB6',{w:14,gap:1,a:-.3,press:.42});shape(x,[[W-18,H+1],[W-16,H-18],[W+3,H-20]],'#D9C993',{w:4});return c}
+  // 구단 유니폼(120×104). u: body·sleeve 색, text 글자색, trim 소매 끝 줄, pin 세로 줄무늬. name을 주면 가슴에 적은 큰 그림, 없으면 표에 넣는 작은 그림
+  function jersey(u,name,sd,k){const[c,x]=make(120,104,k);seed(sd);const lw=name?2.4:5.5,fo={w:name?6:9,gap:.45,press:.98,out:name?1.6:.8};
+    const edge=q=>q.flatMap(([a,b],i)=>{const[e,f]=q[(i+1)%q.length];return[.06,.35,.65,.94].map(m=>[a+(e-a)*m,b+(f-b)*m])}); // 모서리가 둥글어지지 않게 변마다 점을 더 찍음
+    const neck=[[48,16],[60,20],[72,16]],S=[[42,10],[6,34],[18,56],[31,45]],R=S.map(([a,b])=>[120-a,b]).reverse();
+    const all=edge([...S,[31,98],[89,98],...R,...neck.slice().reverse()]),L=S;
+    const put=(q,col)=>col==='#FFFFFF'?0:fill(x,q,col,fo);
+    x.save();x.fillStyle='#fff';x.beginPath();all.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.fill();x.restore();
+    if(u.sleeve===u.body)put(all,u.body);else{put([[42,10],...neck,[78,10],[89,45],[89,98],[31,98],[31,45]],u.body);put(L,u.sleeve);put(R,u.sleeve)}
+    if(u.pin){x.save();x.beginPath();all.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.clip();
+      for(let X=name?39:43;X<86;X+=name?7:11)ink(x,[[X,8],[X,96]],{w:name?1.3:3,col:u.pin,wob:.5});
+      for(const s of[-1,1])for(const d of name?[33,39,45]:[38])ink(x,[[60+s*d,8],[60+s*(d-1),62]],{w:name?1.3:3,col:u.pin,wob:.4});x.restore()}
+    if(name){if(u.trim)for(const s of[-1,1])ink(x,[[60+s*48.5,31.5],[60+s*36.5,52]],{w:2.6,col:u.trim,wob:.4});
+      if(u.sleeve!==u.body)for(const s of[-1,1])ink(x,[[60+s*18,11],[60+s*29,45]],{w:1.5,wob:.4})}
+    ink(x,all,{close:true,w:lw,wob:.7});
+    if(name){x.font=`${/^[A-Z]{3}$/.test(name)?23:25}px "Qrun Hand"`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+      if(u.pin){x.strokeStyle='#fff';x.lineWidth=7;x.strokeText(name,60,62)}
+      x.strokeStyle=x.fillStyle=u.text;x.lineWidth=1.5;x.fillText(name,60,62);x.strokeText(name,60,62)}
+    return c}
   const dpr=(W=0)=>Math.min(2,devicePixelRatio||1,2600/Math.max(1,W));
   // 칸 맨 뒤에 그림을 깔고, 칸 크기가 달라지면 다시 그림. 같은 크기는 전에 그린 것을 씀
   const kept={};
@@ -170,6 +188,6 @@ const Crayon=(()=>{
     u('btn',blob(260,46,'#F7C95B',9,2,{w:9}));u('A',dot(24,C.yel));u('B',dot(24,'#C3C8D0',2));u('C',dot(24,'#DDA05F',3));
     // svg 그림 안을 칠하는 무늬: fill:url(#cr-…)
     const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[['dirt','#DDA05F'],['navy','#3D5A9E'],['sky','#A8D0EE'],['gray','#C3C8D0'],['grass','#7DB45A'],['org',C.org],['blue','#5B8BD8']].map(([n,col],i)=>{const[c,x]=make(90,90,2);seed(40+i);fill(x,[[-9,-9],[99,-9],[99,99],[-9,99]],col,{w:7,a:-.35});return`<pattern id="cr-${n}" width="90" height="90" patternUnits="userSpaceOnUse"><image href="${c.toDataURL()}" width="90" height="90"/></pattern>`}).join('')+'</defs></svg>';document.body.append(d.firstChild)}
-  return{scene,city,field,paperBg,mount,thumb,vars,dpr};
+  return{scene,city,field,paperBg,jersey,mount,thumb,vars,dpr};
 })();
 Crayon.vars();

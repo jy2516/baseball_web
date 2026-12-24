@@ -1,7 +1,7 @@
 /* [DOODLE-02] KBO 화면의 낙서 디자인: 아이보리 바탕에 검정 손글씨, 흰 박스 없이 손으로 그은 선, 색은 크레파스로 칠한 자국만.
    화면 구성은 js 그대로이고 여기서는 겉모습만 바꿈. 맨 뒤에 불러오기
    --ring, --line1 같은 선은 css/hand.css, --cr-yel(형광펜) 같은 크레파스 자국은 js/crayon.js가 넣음
-   그대로 두는 것: 구단 로고, 게임(#play)과 구종 실험실의 그림, 픽셀 아바타 */
+   그대로 두는 것: 게임(#play)과 구종 실험실의 그림, 픽셀 아바타 */
 html,body,#app{background:#F7F5EF;color:#111}
 #app #view{--sub:#4a4a4a;--sub2:#555;--line:transparent;--soft:transparent;--fs-tag:13px;word-break:keep-all}
 

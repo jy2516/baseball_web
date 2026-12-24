@@ -8,10 +8,10 @@
   // 날씨 이름표 자리 (지도 300×439 기준). 이름표가 커서 구장 도감의 자리(o) 대신 따로 둠
   const WX_AT={문학:[42,96],고척:[62,42],잠실:[190,56],수원:[216,123],대전:[100,206],대구:[260,188],광주:[62,284],창원:[176,312],사직:[262,307]};
   const wday=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
-  const mine=()=>fav.get().teams.filter(c=>EMBLEM[c]);
+  const mine=()=>fav.get().teams.filter(team);
   const isMine=g=>mine().includes(g.home)||mine().includes(g.away);
   const name=c=>team(c)?.name||c; // 올스타전은 '드림'·'나눔'
-  const logo=c=>EMBLEM[c]?`<img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
+  const logo=(c,big)=>jersey(c,'',big);
   const mid=g=>g.time||'';
   const parkFull=(n,d)=>(PARK_CHANGE.find(p=>p.n===n&&+d.slice(0,4)>=p.y)||PARKS.find(p=>p.n===n))?.full||n||'';
   const months=()=>[...new Set(Object.keys(REAL.schedule.games).filter(d=>gamesOn(d).length).map(d=>d.slice(0,7)))].sort();
@@ -25,7 +25,7 @@
       const here=gs.filter(g=>g.stadium===p.n);
       if(!here.length){if(p!==POHANG){const [x,y]=pkXY(p.at);lines+=`<circle cx="${x}" cy="${y}" r="2" fill="#b9bfbd"/>`}continue}
       lines+=pin(p,p.o);
-      const g=here[0]; // 더블헤더는 같은 두 구단이라 로고는 한 번, 시각은 나란히
+      const g=here[0]; // 더블헤더는 같은 두 구단이라 유니폼은 한 번, 시각은 나란히
       pins+=`<div class="pcg-pin${here.some(isMine)?' me':''}" data-s="${p.n}" style="${at(p.o)}"><span>${logo(g.away)}${logo(g.home)}</span><b>${esc(p.n)} ${here.map(x=>esc(mid(x))).join(' · ')}</b></div>`;
     }
     return mapBox(lines,pins);
@@ -45,7 +45,7 @@
     let wx=false;
     const rows=[...gs].sort((a,b)=>isMine(b)-isMine(a)).map(g=>{
       const f=mine().find(c=>c===g.home||c===g.away),w=gameWx(g,schedDate);if(w)wx=true;
-      const side=(c,t)=>`<div class="t">${logo(c)}<b>${esc(name(c))}</b><small>${t}</small></div>`;
+      const side=(c,t)=>`<div class="t">${logo(c,true)}<b>${esc(name(c))}</b><small>${t}</small></div>`;
       return `<div class="pcg-g${f?' me':''}" data-s="${esc(g.stadium||'')}"${f?` style="--c:${team(f).color}"`:''}>${side(g.away,'원정')}<div class="m"><b>${esc(mid(g))}</b><small>${esc(parkFull(g.stadium,schedDate))}</small>${w}</div>${side(g.home,'홈')}</div>`}).join('');
     return rows+(wx?'<p class="gwx-note">경기 시작 시각 날씨 · 기상청 단기예보</p>':'');
   }
