@@ -182,8 +182,9 @@ body.team #topbar{background:var(--team)}
 /* [PB-10] 분석 글 카드: 야구장 아래에서 하단 탭에 잘리지 않는 높이 (아이폰 13 기준 130 안팎) */
 .an-h{display:flex;justify-content:space-between;align-items:baseline}
 .an-h a{display:flex;align-items:center;min-height:44px;margin:-11px 0;padding-left:16px;font-size:13px;font-weight:600;color:#2E4A8C}
-.an{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;word-break:keep-all}
-.an:focus-visible,.an-h a:focus-visible{outline:2px solid #12224A;outline-offset:2px}
+.an summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.an summary::-webkit-details-marker{display:none}
+.an{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;word-break:keep-all}
+.an summary:focus-visible,.an-h a:focus-visible{outline:2px solid #12224A;outline-offset:2px}
 .an-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .an-tx b{font-size:16px;line-height:1.35}
 .an-k{font-size:12px;font-weight:700;color:#2E4A8C}

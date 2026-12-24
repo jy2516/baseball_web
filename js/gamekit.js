@@ -18,5 +18,9 @@ window.GameKit=(()=>{
     ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
   }
   function text(ctx,t,x,y,{size=12,w=600,c='#fff',al='left',sh=true}={}){ctx.font=`${size*1.08}px "Qrun Hand","Pretendard Variable",Pretendard,sans-serif`;ctx.textAlign=al;ctx.textBaseline='alphabetic';if(sh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(t,x,y+1)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
-  return{best,ball,text};
+  // 시작 전·끝난 뒤 설명판: 뒤 그림과 겹치지 않게 네모판을 깔고 그 위에 글자. 아래쪽은 단추(.mg-go) 자리
+  function board(ctx,W,H,lines){const h=62+lines.length*22,w=Math.min(W-24,340),x=(W-w)/2,y=H/2+50-h;
+    ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.fillStyle='#12224A';ctx.fillRect(x+3,y+3,w-6,h-6);
+    lines.forEach((l,i)=>text(ctx,l,W/2,y+27+i*22,{size:i?14:16,al:'center',sh:false}))}
+  return{best,ball,text,board};
 })();

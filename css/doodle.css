@@ -55,7 +55,22 @@ body.pc #tabbar a:hover{color:#111}
 .cr{position:absolute;pointer-events:none}
 #app #view .pch-scene{background:none}
 #app #view .cr-scene{left:0;top:0}
-body:not(.pc) #app #view .pch-scene{padding-bottom:166px}
+body:not(.pc) #app #view .pch-scene{padding-bottom:190px}
+/* 누르는 야구장 (js/ballpark.js): 관중석 단추, 야구장 단추, 던진 구종 이름표 */
+#app #view :is(.pk-stand,.pk-field){position:absolute;left:0;right:0;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app #view .pk-field{bottom:0}
+#app #view :is(.pk-stand,.pk-field):focus-visible{outline:2px dashed #111;outline-offset:-5px}
+#app #view .pk-say{position:absolute;right:10px;bottom:9px;pointer-events:none}
+#app #view .pk-say>*{display:block;padding:7px 14px 9px;color:#111;text-decoration:none;background:var(--box1) center/100% 100% no-repeat,linear-gradient(#F7F5EF,#F7F5EF) center/calc(100% - 4px) calc(100% - 4px) no-repeat}
+#app #view .pk-say>a{pointer-events:auto}
+#app #view .pk-say span{font-size:16px;line-height:1.3}
+#app #view .pk-say small{display:block;font-size:14px;line-height:1.3;color:var(--sub)}
+#app #view .pk-say b{display:block;font-size:19px;line-height:1.3}
+body.pc #app #view .pk-say{right:auto;left:calc(50% + 380px);bottom:26px}
+body.pc #app #view .pk-say>*{padding:11px 22px 13px}
+body.pc #app #view .pk-say span{font-size:19px}
+body.pc #app #view .pk-say small{font-size:16px}
+body.pc #app #view .pk-say b{font-size:24px}
 #app #view .pch-board{border:0;border-radius:0;color:#111;background:var(--box1) center/100% 100% no-repeat,linear-gradient(#F7F5EF,#F7F5EF) center/97.6% 98% no-repeat}
 #app #view .pch-clock{border:0;border-radius:0;background:var(--box2) center/100% 100% no-repeat,linear-gradient(#F7F5EF,#F7F5EF) center/97.6% 98% no-repeat}
 #app #view .pch-flip i{font-weight:400;color:#111;border-radius:0;background:none}
@@ -198,6 +213,12 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .an-tx b{font-size:18px;line-height:1.25}
 #app #view :is(.an-k,.pb-cat){align-self:flex-start;padding:1px 9px;font-size:13px;font-weight:400;color:#111;background:var(--cr-sky) center/100% 100% no-repeat}
 #app #view :is(.an-d,.pb-desc){font-size:14px;color:#333}
+#app #view .an[open] .an-d{visibility:hidden}
+#app #view .an-a{margin-top:10px;padding-top:14px;background:var(--line1) top/100% 7px no-repeat}
+#app #view .an-a>b{display:inline-block;padding:1px 10px 3px;font-size:21px;line-height:1.25;background:var(--cr-yel) center/100% 100% no-repeat}
+#app #view .an-a p{margin:8px 0 0;font-size:16px;line-height:1.45}
+#app #view .an-a a{display:flex;align-items:center;min-height:44px;margin-bottom:-8px;font-size:15px;line-height:1.35;color:#111;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){#app #view .an[open] .an-a>b{animation:an-pop .32s cubic-bezier(.3,1.6,.5,1)}@keyframes an-pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}}
 #app #view .an-th canvas{display:block;width:100%!important;height:100%!important}
 #app #view .an-post h2{font-size:24px}
 #app #view .an-post p{font-size:17px}

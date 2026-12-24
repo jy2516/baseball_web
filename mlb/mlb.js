@@ -93,7 +93,7 @@ function homePage(root){
 
 /* [MLB-08] 기록: 선수·구단 기록은 준비 중. 지금은 구단 목록만 (구단 칸을 누르면 구단페이지) */
 function recordsPage(root){
-  root.innerHTML='<section class="mt-soon"><b>준비 중</b><span>선수와 구단 기록이 들어올 자리</span></section><div class="mt-lgs">'+['A','N'].map(l=>`<section><h2>${DIV[l]}</h2>${['E','C','W'].map(d=>`<h3 class="mt-h">${DIV[d]}지구</h3><div class="tgrid mt-grid">${MLB_TEAMS.filter(x=>x.div===l+d).map(x=>`<a href="#teams/${x.id}" style="--team:${x.color}">${teamAb(x)}<span>${x.name}</span></a>`).join('')}</div>`).join('')}</section>`).join('')+'</div>';
+  root.innerHTML='<section class="mt-soon"><b>준비 중</b><span>선수별 기록과 눈여겨볼 기록 모음 예정</span><span>지금은 아래에서 구단별 2026 성적 보기</span></section><div class="mt-lgs">'+['A','N'].map(l=>`<section><h2>${DIV[l]}</h2>${['E','C','W'].map(d=>`<h3 class="mt-h">${DIV[d]}지구</h3><div class="tgrid mt-grid">${MLB_TEAMS.filter(x=>x.div===l+d).map(x=>`<a href="#teams/${x.id}" style="--team:${x.color}">${teamAb(x)}<span>${x.name}</span></a>`).join('')}</div>`).join('')}</section>`).join('')+'</div>';
 }
 
 /* [MLB-03] 구단페이지. 값은 mlb/guide.js(구단 소개)와 mlb/history.js(지난 시즌·우승)에 직접 적은 것, 뉴스는 mlb_news.json에서 제목에 구단 이름이 있는 것만 */

@@ -125,9 +125,7 @@
       // 위 글자: 구속·시간 / 안타·스트라이크
       if(S.mode!=='idle'){txt(`${S.kind} ${S.kmh}km/h · 홈까지 ${S.flight.toFixed(2)}초`,10,20);txt(`${S.hits}안타  `+'●'.repeat(Math.min(S.strikes,3))+'○'.repeat(Math.max(0,3-S.strikes)),Wd-10,20,{al:'right'})}
       if(S.msg&&S.mode==='wait'){txt(S.msg.text,Wd-12,H*0.47,{size:20,w:800,c:S.msg.good?'#ffe082':'#fff',al:'right'});txt(S.msg.sub,Wd-12,H*0.47+18,{size:11.5,al:'right'})}
-      if(S.mode==='idle'||S.mode==='over'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
-        if(S.mode==='idle'){txt('공이 네모 칸에 들어올 때 화면 누르기',Wd/2,H/2-30,{size:14,w:700,al:'center'});txt('스트라이크 3개면 끝',Wd/2,H/2-11,{size:12,al:'center'})}
-        else{txt(S.msg.text,Wd/2,H/2-28,{size:20,w:800,al:'center'});txt(S.msg.sub,Wd/2,H/2-9,{size:12,al:'center'})}}
+      if(S.mode==='idle'||S.mode==='over')GameKit.board(ctx,Wd,H,S.mode==='idle'?['공이 네모 칸에 들어올 때 화면 누르기','스트라이크 3개면 끝']:[S.msg.text,S.msg.sub]);
     }
     draw(performance.now());
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.mode==='idle'||S.mode==='over')draw(performance.now())});
