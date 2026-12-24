@@ -297,4 +297,3 @@ body.pc #app #view h2{font-size:24px}
 body.pc #app #view :is(.pbitem,.lk,.lk-c,.an,.pb-art.big){padding:18px 28px}
 /* 제목은 형광펜 길이만큼만 넓어서 가운데로 가지 않게 본문 왼쪽 끝에 맞춤 */
 body.pc #app #view .pcx-read>:is(h2,.section-h){margin-left:calc((100% - 760px)/2)}
-body.pc #app #view .pcx-play>:is(h2,.section-h){margin-left:calc((100% - 860px)/2)}
