@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-24T08:01+09:00",
+ "updated": "2026-12-24T09:00+09:00",
  "source": "GDELT Project",
- "read_to": "2026-12-23T23:00:00+00:00",
+ "read_to": "2026-12-24T00:00:00+00:00",
  "items": [
+  {
+   "title": "MLB Lockout Presents Concerns for Braves Spring Training Home",
+   "press": "Sports Illustrated",
+   "url": "https://www.si.com/mlb/braves/onsi/mlb-lockout-presents-concerns-for-braves-spring-training-home",
+   "time": "2026-12-24T09:00+09:00",
+   "topic": "리그"
+  },
+  {
+   "title": "MLB Claims Years of Operating Losses in Lengthy Response to Congress",
+   "press": "Sports Illustrated",
+   "url": "https://www.si.com/mlb/manfred-claims-years-operating-losses-lengthy-response-congress",
+   "time": "2026-12-24T09:00+09:00",
+   "topic": null
+  },
   {
    "title": "Orioles Make Multiple Player Development Hires",
    "press": "MLB Trade Rumors",
