@@ -62,14 +62,19 @@ KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG'
 # 다른 리그(메이저리그 말 + 일본·대만 리그). 요약문에서 찾을 때 씀
 OTHER_LEAGUE = MLB_MARK + ['미국 프로야구', '일본 프로야구', '일본프로야구', 'NPB', '대만 프로야구', '대만프로야구', 'CPBL']
 # KBO 기사라는 표시. 제목이나 요약에 하나는 있어야 남김
-KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈']
+# 타이거즈(한신)·이글스(라쿠텐)·라이온즈(세이부)·자이언츠(요미우리)는 일본 구단 이름이기도 해서 이것만으로는 KBO 기사로 보지 않음
+KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈']
 # 야구 기사라는 표시. 'KT·LG·삼성·한화' 같은 구단 이름은 회사 이름이기도 해서(e스포츠·배구·기업 기사)
 # 구단 이름만으로는 야구 기사로 보지 않고, 제목·요약에 이 말이나 현재 KBO 선수 이름이 하나는 있어야 남김
 BASEBALL = ['야구', 'KBO', '퓨처스', '트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈',
             '자이언츠', '투수', '타자', '포수', '내야수', '외야수', '유격수', '루수', '홈런', '타율', '타점', '안타', '이닝',
             '마운드', '불펜', '선발', '마무리', '외국인 선수', '외인', '골든글러브', '스토브리그', '스프링캠프', '샐러리캡',
             'FA', '키움', '신인왕', 'ERA', '탈삼진', '경쟁균형세', '2군', '용병', '중견수', '좌완', '우완']
-JAPAN = ['NPB', '일본프로야구', '일본 프로야구']
+# 일본 야구라는 표시: 리그·대회 이름과 12개 구단 이름
+JAPAN = re.compile(r'NPB|일본\s*프로야구|일본\s*시리즈|재팬\s*시리즈|센트럴\s*리그|퍼시픽\s*리그|고시엔'
+                   r'|(?<![가-힣])한신(?!대|공영|더휴|포차)(\s*타이거[즈스])?|요미우리(\s*자이언츠)?|주니치(\s*드래곤[즈스])?|야쿠르트(\s*스왈로[즈스])?'
+                   r'|요코하마|DeNA|히로시마(\s*도요)?(\s*카프)?|소프트뱅크(\s*호크스)?|라쿠텐(\s*(골든)?\s*이글스)?|세이부(\s*라이온[즈스])?'
+                   r'|[지치]바\s*롯데(\s*마린[즈스])?|오릭스(\s*버팔로[즈스])?|(닛폰|니혼|닛)햄(\s*파이터[즈스])?')
 # 메이저리그 기사 중 남길 주요 소식
 MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적
 # 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
@@ -131,6 +136,11 @@ def no_kbo_team(text):
     return text
 
 
+def has_kbo(text):
+    """KBO 표시가 있는지. '지바 롯데' 같은 일본 구단 이름과 선수 이름 '위즈덤'(KT 위즈 아님)은 지우고 봄"""
+    return has(JAPAN.sub(' ', text).replace('위즈덤', ' '), KBO_SIGN)
+
+
 def is_mlb(title, players):
     if has(title, players):
         return True
@@ -158,7 +168,7 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         return '제휴 언론사 아님'
     if has(no_exclude_ok(t), exclude):
         return '제외 키워드'
-    if has(t, JAPAN) and not has(t, KBO_SIGN) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
+    if JAPAN.search(t) and not has_kbo(t) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
         return '일본 야구'
     if (mlb or is_mlb(t, players)) and 'KBO' not in t:  # 'KBO행 확정…이정후 전 동료' 같은 KBO 영입 기사는 KBO 기사로 봄
         if not has(t, players):
@@ -168,11 +178,11 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         if not has(t, MLB_MAJOR):
             return '메이저리그(주요 소식 아님)'
         return None
-    if not has(t, KBO_SIGN) and not has(t, kbo) and has(no_kbo_team(d), OTHER_LEAGUE):
+    if not has_kbo(t) and not has(t, kbo) and (JAPAN.search(d) or has(no_kbo_team(d), OTHER_LEAGUE)):
         return '다른 리그(요약문으로 판단)'
     if not has(t + ' ' + d, BASEBALL) and not has(t + ' ' + d, kbo):
         return '야구 기사 아님'
-    if not has(t + ' ' + d, KBO_SIGN) and not has(t + ' ' + d, kbo):
+    if not has_kbo(t + ' ' + d) and not has(t + ' ' + d, kbo):
         return 'KBO 표시 없음'
     return None
 
@@ -191,7 +201,7 @@ MLB_PENALTY = 4  # KBO 뉴스가 먼저: 메이저리그 기사는 점수를 깎
 
 def score(title, press, hours, kbo=()):
     s = 3 if press in MAJOR_PRESS else 0
-    s += 1 if has(title, KBO_SIGN) or has(title, kbo) else 0  # 제목만 봐도 KBO 기사인 것 먼저
+    s += 1 if has_kbo(title) or has(title, kbo) else 0  # 제목만 봐도 KBO 기사인 것 먼저
     s += 2 if has(title, BIG_NEWS) else 0
     s += 1 if has(title, FIRST) else 0
     return s - hours * 0.1

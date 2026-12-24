@@ -41,6 +41,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
       - run: python3 scripts/live_news.py
+      - run: python scraper/news_probe.py
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
       - run: python scraper/news.py
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
