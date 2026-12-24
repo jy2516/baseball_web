@@ -126,7 +126,7 @@ function newsPaper(){
     +(list.length?`<div class="np-w">${art(list[0],' np-top')}<div class="np-g">${list.slice(1).map(x=>art(x)).join('')}</div></div>`
     :`<p class="np-no">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</p>`); // [DATA-00] 비었으면 가짜 줄 없이
 }
-/* 뉴스를 한 번만 받아 오고, 종이와 그림(js/crayon.js)을 깖. 그림은 특정 기사와 상관없는 도시 속 야구장 */
+/* 뉴스를 한 번만 받아 오고, 종이와 그림(js/crayon.js)을 깖. 그림은 특정 기사와 상관없는 도시 속 볼파크 */
 function newsMount(){
   const box=document.querySelector('.np');if(!box)return;
   if(!NEWS_LIVE) fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))

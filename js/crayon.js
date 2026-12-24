@@ -1,5 +1,5 @@
 /* [DOODLE-02] 손그림과 크레파스: 캔버스에 검정 펜 선(ink)을 긋고 크레파스(fill)로 문질러 칠함. 모양은 css/doodle.css
- * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 야구장 city, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg
+ * 그림: 홈 야구장 scene, 뉴스 신문의 도시 속 볼파크 city, 플레이북 야구장 field, 분석 글 막대 thumb, 신문 종이 paperBg
  * 선 떨림은 정해 둔 씨앗(seed)으로 만들어서 다시 그려도 늘 같은 그림. mount*는 칸 크기가 바뀔 때만 다시 그림
  * 특정 선수나 구장을 그린 것이 아님 */
 const Crayon=(()=>{
@@ -93,8 +93,8 @@ const Crayon=(()=>{
     man(x,138,248,32,C.red,'bat');man(x,234,192,28,C.red,'run');man(x,92,118,24,C.blue,'stand');man(x,222,112,24,C.blue,'cheer');ball(x,176,207,3.4,1.2);
     return c}
 
-  // 드론에서 내려다본 도시 속 야구장
-  function city(W,H,k){const[c,x]=make(W,H,k);seed(31);const z=W/330,m=W/2,cy=H*.60,rx=W*.285,ry=H*.27;
+  // 드론에서 내려다본 도시 속 볼파크: 외야가 트인 벽돌 구장
+  function city(W,H,k){const[c,x]=make(W,H,k);seed(31);const z=W/330,m=W/2,cy=H*.525,rx=W*.315,ry=H*.275;
     const pal=['#F0A05A','#E8776B','#8FB4DE','#F4D06A','#B79AD1','#A9AFB8','#9CC58B','#E9C7A0'];
     x.save();x.beginPath();x.rect(4,4,W-8,H-8);x.clip();fill(x,[[4,4],[W-4,4],[W-4,H*.17],[4,H*.17]],C.sky,{w:8*z,a:-.15,press:.8,out:.5});
     fill(x,[[4,H*.16],[W-4,H*.16],[W-4,H-4],[4,H-4]],'#D9D3C3',{w:9*z,a:-.35,press:.6,out:.5});
@@ -103,30 +103,48 @@ const Crayon=(()=>{
     const rv=[[4,H*.235],[W*.3,H*.215],[W*.62,H*.235],[W-4,H*.205],[W-4,H*.265],[W*.62,H*.295],[W*.3,H*.27],[4,H*.295]];shape(x,rv,'#6FA9DD',{w:5*z,a:0,lw:1.6});
     // 길
     const road=(p,w)=>{ink(x,p,{w:w+3,wob:.6});ink(x,p,{w,col:'#B9BCC2',wob:.3});x.save();x.setLineDash([5*z,5*z]);ink(x,p,{w:1.4,col:'#fff',wob:.2});x.restore()};
-    road([[-8,H*.93],[W*.3,H*.955],[W*.7,H*.955],[W+8,H*.92]],10*z);
+    road([[-8,H*.955],[W*.3,H*.965],[W*.7,H*.965],[W+8,H*.95]],10*z);
     // 건물: 앞면, 옆면, 지붕
     const bd=(X,Y,w,h,col)=>{const d=w*.3,q=d*.55;shape(x,[[X+w,Y],[X+w+d,Y-q],[X+w+d,Y-q-h],[X+w,Y-h]],'#8B8F99',{w:3.4*z,lw:1.5,a:1.3});shape(x,[[X,Y-h],[X+d,Y-h-q],[X+w+d,Y-h-q],[X+w,Y-h]],'#F3EAD2',{w:3.4*z,lw:1.5});
       shape(x,[[X,Y],[X,Y-h],[X+w,Y-h],[X+w,Y]],col,{w:4*z,lw:1.6,a:1.2});
       x.fillStyle='#111';const nx=w>13*z?3:2,ny=Math.max(1,Math.floor(h/(7*z))-0);for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){if(rnd()<.12)continue;x.fillRect(X+w*(a+.5)/nx-1.1*z,Y-h+4*z+b*6.6*z+j(.4),2.2*z,2.7*z)}};
-    const clear=(X,Y,w,h)=>{const e=(a,b)=>((a-m)/(rx+10*z))**2+((b-cy)/(ry+12*z))**2;return[[X,Y],[X+w*1.3,Y],[X,Y-h],[X+w*1.3,Y-h],[X+w/2,Y]].every(p=>e(...p)>1)};
+    // 볼파크 자리와 외야 너머 강까지는 건물 없이 트여 있음
+    const clear=(X,Y,w,h)=>[[X,Y],[X+w*1.3,Y],[X,Y-h],[X+w*1.3,Y-h],[X+w/2,Y]].every(([a,b])=>((a-m)/(rx+9*z))**2+((b-cy-8*z)/(ry+24*z))**2>1&&!(b<cy&&Math.abs(a-m)<rx*.93));
     for(const Y of[.355,.43,.52,.62,.72,.82,.895]){for(let X=8*z+rnd()*6*z;X<W-24*z;){const w=(11+rnd()*8)*z,h=(Y<.4?12+rnd()*13:15+rnd()*20)*z;if(clear(X,H*Y,w,h)&&rnd()>.1)bd(X,H*Y,w,h,pal[(rnd()*8)|0]);else if(clear(X,H*Y,7*z,9*z)){shape(x,ell(X+4*z,H*Y-6*z,4.6*z,5*z,14),C.grn,{w:3*z,lw:1.4,wob:.4});ink(x,[[X+4*z,H*Y-1*z],[X+4*z,H*Y+3*z]],{w:1.8,wob:.1})}
       X+=w*1.3+(2+rnd()*5)*z}}
-    // 야구장: 바깥벽, 관중석, 그라운드
-    const wall=14*z,E=(a,b,dy=0,n=44)=>ell(m,cy+dy,a,b,n);
-    const low=[];for(let i=0;i<=24;i++){const t=i/24*Math.PI;low.push([m+Math.cos(t)*rx,cy+Math.sin(t)*ry+wall])}for(let i=24;i>=0;i--){const t=i/24*Math.PI;low.push([m+Math.cos(t)*rx,cy+Math.sin(t)*ry])}
-    shape(x,low,'#D7DAE2',{w:4*z,a:1.4});for(let i=1;i<20;i++){const t=i/20*Math.PI,a=m+Math.cos(t)*rx,b=cy+Math.sin(t)*ry;ink(x,[[a,b+4*z],[a,b+wall-2*z]],{w:1.5,wob:.2})}
-    shape(x,E(rx,ry),'#5C7EC0',{w:5*z,a:.2});ink(x,E(rx*.89,ry*.86),{close:true,w:1.4,wob:.5});
-    const pe=[C.red,C.yel,'#fff',C.org,C.sky];for(const[r,n]of[[.94,74],[.83,64],[.765,58]])for(let i=0;i<n;i++){const t=i/n*6.283+rnd()*.05;x.fillStyle=pe[(rnd()*5)|0];x.beginPath();x.arc(m+Math.cos(t)*rx*r+j(.7),cy+Math.sin(t)*ry*(r-.02)+j(.7),1.45*z,0,7);x.fill()}
-    const fx=rx*.70,fy=ry*.68;shape(x,E(fx,fy),C.grass,{w:5*z,a:-.2});
-    const h=[m,cy+fy*.80],b1=[m+fx*.40,cy+fy*.22],b2=[m,cy-fy*.26],b3=[m-fx*.40,cy+fy*.22];
-    const D=[[m,cy+fy*.93],[m+fx*.56,cy+fy*.18]];for(let i=1;i<8;i++){const t=i/8*Math.PI;D.push([m+Math.cos(t)*fx*.56,cy+fy*.18-Math.sin(t)*fy*.66])}D.push([m-fx*.56,cy+fy*.18]);shape(x,D,C.dirt,{w:4*z,lw:1.5,wob:.4});
-    const o=[m,cy+fy*.26],s=p=>[o[0]+(p[0]-o[0])*.72,o[1]+(p[1]-o[1])*.72];shape(x,[h,b1,b2,b3].map(s),C.grass,{w:4*z,lw:1.4,wob:.3});
-    for(const b of[b1,b3])ink(x,[h,[h[0]+(b[0]-h[0])*2.05,h[1]+(b[1]-h[1])*2.05]],{col:'#fff',w:2,wob:.3});shape(x,ell(o[0],o[1],4.4*z,2.4*z),C.dirt,{w:2.5*z,lw:1.2,wob:.2});
+    // 볼파크: 내야를 감싼 U자 관중석, 트인 외야, 벽돌 파사드. 각도 t는 아래(홈 뒤)가 90도
+    const R=Math.PI/180,T0=-14,T1=194,at=(t,p=1,q=p)=>[m+Math.cos(t*R)*rx*p,cy+Math.sin(t*R)*ry*q],span=(p,q,n=40,u=T0,v=T1)=>Array.from({length:n+1},(_,i)=>at(u+(v-u)*i/n,p,q));
+    for(let i=0;i<9;i++){const X=m-rx*.72+i*rx*.18,Y=cy-ry*(.93+.2*Math.sin((i+.5)/9*Math.PI));shape(x,ell(X,Y,5.4*z,5.6*z,14),i%3?C.grn:'#8CB95A',{w:3*z,lw:1.4,wob:.4})} // 외야 뒤 나무
+    // 그라운드: 아래는 관중석 안쪽, 위는 외야 담장
+    const pt=([p,q])=>[m+p*rx,cy+q*ry],mix=(A,f)=>{const g=f*(A.length-1),i=Math.min(A.length-2,g|0),e=g-i;return[A[i][0]+(A[i+1][0]-A[i][0])*e,A[i][1]+(A[i+1][1]-A[i][1])*e]};
+    const inner=[[.72,-.30],[.57,-.04],[.40,.24],[.24,.48],[.10,.62],[-.10,.62],[-.24,.48],[-.40,.24],[-.57,-.04],[-.72,-.30]].map(pt),fence=[[-.72,-.30],[-.66,-.62],[-.34,-.90],[.10,-1.0],[.44,-.88],[.72,-.56],[.72,-.30]].map(pt);
+    shape(x,[...inner,...fence],C.grass,{w:5*z,a:-.2});
+    const wl=[...fence].concat([...fence].reverse().map(([X,Y])=>[X,Y-5*z]));shape(x,wl,'#3F7F4C',{w:3*z,lw:1.5,wob:.3});
+    const h=[m,cy+ry*.44],b1=[m+rx*.23,cy+ry*.195],b2=[m,cy-ry*.05],b3=[m-rx*.23,cy+ry*.195];
+    const D=[[m,cy+ry*.56],[m+rx*.35,cy+ry*.16]];for(let i=1;i<8;i++){const t=i/8*Math.PI;D.push([m+Math.cos(t)*rx*.35,cy+ry*.16-Math.sin(t)*ry*.40])}D.push([m-rx*.35,cy+ry*.16]);shape(x,D,C.dirt,{w:4*z,lw:1.5,wob:.4});
+    const o=[m,cy+ry*.195];shape(x,[h,b1,b2,b3].map(p=>[o[0]+(p[0]-o[0])*.72,o[1]+(p[1]-o[1])*.72]),C.grass,{w:4*z,lw:1.4,wob:.3});
+    for(const d of[-1,1])ink(x,[h,[m+d*rx*.71,cy-ry*.32]],{col:'#fff',w:2,wob:.3});shape(x,ell(o[0],o[1],4.4*z,2.4*z),C.dirt,{w:2.5*z,lw:1.2,wob:.2});
     for(const p of[h,b1,b2,b3]){x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=1.2;x.beginPath();x.moveTo(p[0],p[1]-2*z);x.lineTo(p[0]+3*z,p[1]);x.lineTo(p[0],p[1]+2*z);x.lineTo(p[0]-3*z,p[1]);x.closePath();x.fill();x.stroke()}
+    for(const d of[-1,1])ink(x,[[m+d*rx*.72,cy-ry*.31],[m+d*rx*.72,cy-ry*.72]],{col:'#F2B705',w:2.6,wob:.1}); // 파울 폴
+    // 외야 전광판: 글자 없이 불빛만
+    {const X=m-rx*.36,Y=cy-ry*.98,w=30*z,t=17*z;for(const e of[-9,9])ink(x,[[X+e*z,Y+6*z],[X+e*z,Y-3*z]],{w:2.4,wob:.1});shape(x,[[X-w/2,Y-t],[X+w/2,Y-t],[X+w/2,Y-2*z],[X-w/2,Y-2*z]],'#3D5A9E',{w:3*z,lw:1.7,wob:.3});for(let r=0;r<2;r++)for(let i=0;i<6;i++){x.fillStyle=C.yel;x.fillRect(X-w/2+(4+i*4)*z,Y-t+(3.5+r*5)*z,2.2*z,2.4*z)}}
+    // 관중석과 관중
+    shape(x,[...span(1,1),...[...inner].reverse()],'#5C7EC0',{w:5*z,a:.2});const row=f=>span(1,1).map((o,i)=>{const n=mix(inner,i/40);return[n[0]+(o[0]-n[0])*f,n[1]+(o[1]-n[1])*f]});ink(x,row(.52),{w:1.4,wob:.5});
+    const pe=[C.red,C.yel,'#fff',C.org,C.sky];for(const f of[.12,.3,.42,.64,.76,.9]){const A=row(f);for(let i=1;i<40;i++){const[X,Y]=mix(A,i/40+j(.004));x.fillStyle=pe[(rnd()*5)|0];x.beginPath();x.arc(X+j(.7),Y+j(.7),1.45*z,0,7);x.fill()}}
+    // 벽돌 파사드: 아치 창, 크림색 처마
+    const wall=23*z,up=(t,d)=>{const q=at(t);return[q[0],q[1]+d]},ring=(d,n=30,u=0,v=180)=>Array.from({length:n+1},(_,i)=>up(u+(v-u)*i/n,d));
+    const arch=(X,Y,w,t,f)=>{const v=[[X-w,Y]];for(let i=0;i<=6;i++){const e=Math.PI-i/6*Math.PI;v.push([X+Math.cos(e)*w,Y-t+w-Math.sin(e)*w])}v.push([X+w,Y]);x.fillStyle=f;x.beginPath();v.forEach((o,i)=>x[i?'lineTo':'moveTo'](...o));x.fill();ink(x,v,{close:true,w:1.3,wob:.15})};
+    shape(x,[...ring(wall),...ring(0).reverse()],'#C9694A',{w:3.6*z,a:.12,press:.95});
+    shape(x,[...ring(4.6*z),...ring(0).reverse()],'#F3E3BD',{w:2.6*z,lw:1.4});
+    for(let i=1;i<26;i++){const c=i/13-1,t=90-Math.asin(c)/R,[X,Y]=up(t,wall-2.6*z);if(Math.abs(c)>.17)arch(X,Y,2.7*z*Math.max(.45,Math.sqrt(1-c*c*.8)),12.5*z,'#FFE9A8')}
+    // 정문: 박공지붕과 큰 아치, 양옆 초록 지붕 탑
+    const tower=(X,Y,w,t)=>{shape(x,[[X-w,Y],[X-w,Y-t],[X+w,Y-t],[X+w,Y]],'#D07A55',{w:3*z,lw:1.7,a:.12,press:.95});shape(x,[[X-w-1.6*z,Y-t],[X,Y-t-12*z],[X+w+1.6*z,Y-t]],'#4E8E6A',{w:3*z,lw:1.7,wob:.3});arch(X,Y-t+13*z,w*.42,8*z,'#FFE9A8');ink(x,[[X,Y-t-12*z],[X,Y-t-20*z]],{w:1.6,wob:.1});shape(x,[[X,Y-t-20*z],[X+7*z,Y-t-18*z],[X,Y-t-15.6*z]],C.red,{w:2*z,lw:1.2,wob:.2})};
+    for(const t of[38,142]){const[X,Y]=up(t,wall);tower(X,Y+.5*z,7.5*z,33*z)}
+    {const Y=cy+ry+wall+1.5*z,w=19*z,t=26*z;shape(x,[[m-w,Y],[m-w,Y-t],[m+w,Y-t],[m+w,Y]],'#D07A55',{w:3.4*z,lw:1.8,a:.12,press:.95});shape(x,[[m-w-2*z,Y-t],[m,Y-t-10*z],[m+w+2*z,Y-t]],'#F3E3BD',{w:3*z,lw:1.8,wob:.3});arch(m,Y,5.4*z,17*z,'#6B4A3A');for(const d of[-1,1])arch(m+d*12.6*z,Y,3.4*z,13*z,'#6B4A3A');ink(x,ell(m,Y-t-3.6*z,2.6*z,2.6*z),{close:true,w:1.4,wob:.1});ink(x,[[m-w,Y-t+4*z],[m+w,Y-t+4*z]],{w:1.4,wob:.2})}
     // 조명탑
-    for(const[a,b]of[[-.80,-.62],[.80,-.62],[-.97,.35],[.97,.35]]){const X=m+a*rx,Y=cy+b*ry;ink(x,[[X,Y],[X,Y-23*z]],{w:2.6,wob:.2});shape(x,[[X-7*z,Y-31*z],[X+7*z,Y-31*z],[X+7*z,Y-22*z],[X-7*z,Y-22*z]],C.yel,{w:3*z,lw:1.6,wob:.3})}
+    for(const[t,g]of[[3,27],[177,27]]){const[X,Y]=at(t,.98);ink(x,[[X,Y],[X,Y-g*z]],{w:2.6,wob:.2});shape(x,[[X-7*z,Y-(g+8)*z],[X+7*z,Y-(g+8)*z],[X+7*z,Y-g*z],[X-7*z,Y-g*z]],C.yel,{w:3*z,lw:1.6,wob:.3})}
     // 자동차
-    for(const[a,b,q]of[[.14,.942,C.red],[.42,.952,C.blue],[.64,.95,C.yel],[.87,.932,'#fff']])shape(x,[[W*a,H*b],[W*a+9*z,H*b],[W*a+9*z,H*b-5*z],[W*a,H*b-5*z]],q==='#fff'?null:q,{w:2.4*z,lw:1.5,wob:.3});
+    for(const[a,b,q]of[[.12,.968,C.red],[.33,.975,C.blue],[.66,.975,C.yel],[.86,.965,'#fff']])shape(x,[[W*a,H*b],[W*a+9*z,H*b],[W*a+9*z,H*b-5*z],[W*a,H*b-5*z]],q==='#fff'?null:q,{w:2.4*z,lw:1.5,wob:.3});
     x.restore();ink(x,[[4,4],[W-4,4],[W-4,H-4],[4,H-4]],{close:true});return c}
   function blob(W,H,col,sd=1,k=2,o={}){const[c,x]=make(W,H,k);seed(sd);fill(x,[[4,4],[W-4,4],[W-4,H-4],[4,H-4]],col,{w:H/3.6,a:-.12,gap:.75,out:4,...o});return c.toDataURL()}
   function dot(d,col,sd=1){const[c,x]=make(d,d,3);seed(sd);fill(x,ell(d/2,d/2,d/2-2.5),col,{w:4,a:-.6,out:1});ink(x,ell(d/2,d/2,d/2-2),{close:true,w:1.6,wob:.5});return c.toDataURL()}
