@@ -19,6 +19,7 @@
 - 직접 던져 보기: 구종별 평균은 MLB Baseball Savant, 공의 길은 큐런이 계산한 값입니다.
 - 뉴스: 네이버 뉴스 검색, GDELT. 제목, 언론사, 시각, 원문 링크만 보여 줍니다.
 - 날씨: 기상청 단기예보
+- 글꼴: 나눔손글씨 갈맷글(네이버), Covered By Your Grace(Kimberly Geswein), Pretendard. 모두 OFL ([글꼴 안내](assets/fonts/LICENSE.txt))
 
 ## 업데이트
 

@@ -7,7 +7,7 @@ body.pc{--fs-tag:12px} /* 휴대폰의 11px 라벨은 PC에서 12px */
 body.pc h2>small.muted[style]{font-size:13px!important} /* 제목 옆 작은 설명 (휴대폰은 화면 안에 12px로 적혀 있음) */
 :where(body.pc) :is(.pa-side,.pa-h){font-size:10px} /* 그림이 커져서 실제로는 12px쯤 */
 :where(body.pc) :is(.fo-box .v,.hx-nm,.pk-mb span,.ts-c i){line-height:1.25}
-:where(body.pc) :is(.pb-tx b,.an-tx b,.lg-tx b,.lg-sw,.news-card b,.hx-say,.pk-cap,.pk-n,.pb-formula){line-height:1.45}
+:where(body.pc) :is(.pb-tx b,.an-tx b,.lg-tx b,.lg-sw,.hx-say,.pk-cap,.pk-n,.pb-formula){line-height:1.45}
 :where(body.pc) :is(.site-foot,.pb-intro,.pbz-t,.pk-f,#asof-pop,.an-post .lk-src p){line-height:1.65}
 body.pc td>:is(.tn),body.pc td .tn{vertical-align:middle} /* 화살표·엠블럼이 붙은 이름이 같은 줄 숫자보다 위로 뜨지 않게 */
 body.pc{background:var(--bg);--side:max(32px,calc(50% - 660px))} /* 내용 폭 1320px, 양옆 32px 이상 */
@@ -60,15 +60,11 @@ body.pc #tabbar a.on{box-shadow:inset 0 -3px #12224A}
 body.pc .pch-wrap{width:min(1320px,100% - 64px);margin:0 auto;padding:26px 0 48px}
 body.pc .pch-wrap>h2,body.pc .pch-col>h2:first-child{margin-top:0}
 body.pc .pch-cols{display:grid;grid-template-columns:340px minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:26px}
-body.pc .pch-wrap .news-card{flex:0 0 calc((100% - 40px)/5)} /* 5장이 한 줄에 다 보임 */
-body.pc .pch-wrap .news-card b{-webkit-line-clamp:3}
-body.pc .pch-wrap .news-dots,body.pc .pch-wrap .news-card small{display:none}
 body.pc .pch-wrap .fa-grid{grid-template-columns:1fr}
 @media (max-width:1279px){ /* 좁은 노트북: 두 줄로, FA는 아래에 넓게 */
   body.pc .pch-cols{grid-template-columns:320px minmax(0,1fr)}
   body.pc .pch-col:last-child{grid-column:1/-1}
   body.pc .pch-wrap .fa-grid{grid-template-columns:repeat(4,1fr)}
-  body.pc .pch-wrap .news-card{flex-basis:calc((100% - 20px)/3)}
 }
 
 /* [PC-03] 경기 탭: 전국 지도 + 그날 경기 + 달력 */

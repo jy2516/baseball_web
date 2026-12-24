@@ -6,30 +6,6 @@ const Board=(()=>{
   const wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   const flip=v=>`<span class="pch-flip">${[...String(v)].map(c=>`<i${/\d/.test(c)?'':' class="dot"'}>${c}</i>`).join('')}</span>`;
 
-  /* 배경 그림: 가운데 2880px. 창이 넓어도 전광판 기둥·담장 높이가 그대로라 늘리지 않고 양옆만 더 보여요 */
-  let art='';
-  function scene(){
-    if(art) return art;
-    const L=-720,W=2880,cols=['#d6dad8','#c3dab2','#b9bfbd','#94b888']; // 관중석 점: 회색 2, 초록 2
-    let dots='',grass='';
-    for(let r=0;r<7;r++)for(let i=0;i<W/15;i++){const x=L+i*15,y=348+r*13-34*Math.min(1,((x-720)/720)**2);
-      dots+=`<circle cx="${x+(r%2)*7}" cy="${y.toFixed(1)}" r="4.2" fill="${cols[(i*7+r*5+(i*r)%3)%4]}"/>`}
-    for(let i=-6;i<18;i+=2){const a=i*120,b=a+120,f=x=>(x-720)*1.9+720;grass+=`<path d="M${a} 412 L${f(a)} 652 L${f(b)} 652 L${b} 412z"/>`}
-    const tower=x=>`<path d="M${x-5} 350 L${x-3} 90 h6 L${x+5} 350z" fill="#8b94ab"/><rect x="${x-46}" y="42" width="92" height="50" rx="6" fill="#12224A"/>${[0,1,2,3,4].map(i=>[0,1].map(j=>`<circle cx="${x-34+i*17}" cy="${56+j*21}" r="6" fill="#FFF3C9"/>`).join('')).join('')}`;
-    const base=(x,y)=>`<path d="M${x-14} ${y} l14 -6 l14 6 l-14 6z" fill="#fff"/>`;
-    return art=`<svg class="pch-art" viewBox="${L} 0 ${W} 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <rect x="${L}" width="${W}" height="620" fill="#E8EDF3"/>${tower(110)}${tower(1330)}
-      <path d="M${L} 296 H0 Q720 366 1440 296 H${L+W} V440 H${L}z" fill="#eef0f4"/>${dots}
-      <rect x="500" y="380" width="16" height="60" fill="#12224A"/><rect x="924" y="380" width="16" height="60" fill="#12224A"/>
-      <rect x="${L}" y="426" width="${W}" height="14" fill="#7fa572"/>
-      <g transform="translate(0 144) scale(1 .74)"><rect x="${L}" y="400" width="${W}" height="252" fill="#cfe2c0"/><g fill="#c3dab2">${grass}</g>
-        <rect x="${L}" y="400" width="${W}" height="12" fill="#e2cfa9"/>
-        <path d="M720 652 L330 505 Q720 408 1110 505z" fill="#e7d3ae"/><path d="M720 606 L500 519 L720 462 L940 519z" fill="#cfe2c0"/>
-        <path d="M720 632 L20 400 M720 632 L1420 400" stroke="#fff" stroke-width="4"/>
-        <ellipse cx="720" cy="528" rx="46" ry="13" fill="#e7d3ae"/><rect x="708" y="524" width="24" height="5" fill="#fff"/>
-        ${base(490,516)}${base(720,456)}${base(950,516)}<path d="M706 618 h28 v7 l-14 8 l-14 -8z" fill="#fff"/></g></svg>`;
-  }
-
   /* 전광판 시계: 한국 시간. 바뀐 숫자만 한 장 넘어가요 */
   const now=()=>kstNow().toISOString().slice(11,16);
   function tick(){
@@ -94,8 +70,9 @@ const Board=(()=>{
 
   function mount(box){ // box(.pch-scene) 안에 그림과 전광판을 새로 그림
     const board=document.createElement('div');board.className='pch-board';
-    box.innerHTML=scene();box.append(board);
+    box.replaceChildren(board);
     board.addEventListener('click',onClick);draw(board);
+    Crayon.mount(box,'scene',Crayon.scene,()=>[box.offsetWidth,box.offsetHeight,board.offsetTop+board.offsetHeight]); // 전광판 아래로 야구장
   }
   return{mount};
 })();

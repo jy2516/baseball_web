@@ -404,20 +404,10 @@ i.tlogo{display:inline-block}
 #play .nb-k.no{color:#b3bac8;background:#eceef2}
 .nb-go{grid-column:1/-1;margin-top:2px}
 .nb-rule{margin:0;padding:14px;font-size:12px;color:var(--sub);line-height:1.6;word-break:keep-all}
-/* [HOME-08] 주요 뉴스: 한 장씩 옆으로 넘기는 카드, 다음 장이 살짝 보이게 */
-.news-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.news-track::-webkit-scrollbar{display:none}
-.news-card{flex:0 0 86%;color:inherit;text-decoration:none;scroll-snap-align:start;box-sizing:border-box;min-height:118px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;position:relative}
-.news-tag{align-self:flex-start;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:#12224A;background:#eef1f7;border-radius:10px;padding:3px 8px;margin-bottom:10px}
-.news-card.ph i{display:block;height:12px;border-radius:6px;background:#eef0f3;margin-bottom:7px}
-.news-card.ph i:nth-of-type(2){width:72%}
-.news-card.ph i:nth-of-type(3){width:40%;height:9px;margin:auto 0 0}
-.news-card small{position:absolute;right:14px;top:15px;font-size:12px;color:var(--sub)}
+/* 넘기는 카드의 점 (서비스 소개) */
 .news-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
 .news-dots b{width:6px;height:6px;border-radius:3px;background:#d5d8dd;transition:width .2s}
 .news-dots b.on{width:16px;background:#111}
-.news-card b{font-size:16px;line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.news-time{margin-top:auto;padding-top:8px;font-size:12px;color:var(--sub)}
 /* 글 안의 표 */
 .md-tb td,.md-tb th{text-align:left}
 .md-tb td:first-child{white-space:nowrap;font-weight:600}
@@ -576,17 +566,16 @@ a.fo-box,.fo-link{display:block;color:inherit}
 /* [COMMON] 누르는 느낌. 누를 수 있는 카드만: 마우스를 올리면 2px 떠오르고, 누르면 살짝 눌림.
    관심으로 고른 칸은 누른 자리(--ix,--iy)에서 구단 색이 한 번 퍼짐 (js/app.js data-ink). '움직임 줄이기' 설정이면 모두 꺼짐 */
 @media (prefers-reduced-motion:no-preference){
-  .an,.news-card,.tgrid a,.tp-item:not(.off),.pb-art.big{transition:transform .16s ease-out,box-shadow .16s ease-out}
+  .an,.tgrid a,.tp-item:not(.off),.pb-art.big{transition:transform .16s ease-out,box-shadow .16s ease-out}
   .chip{transition:transform .12s ease-out}
-  .an:active,.news-card:active,.pb-art.big:active{transform:scale(.985)}
+  .an:active,.pb-art.big:active{transform:scale(.985)}
   .tgrid a:active,.tp-item:not(.off):active,.chip:active{transform:scale(.96)}
   .chip.ink{position:relative;isolation:isolate;overflow:hidden;--ik:var(--c);animation:inktx .38s ease-out}
   body .chip.tc.on.ink{background:#fff}
   .chip.ink:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ik);animation:inkgo .38s ease-out both}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
-  .news-track{padding:4px 0 16px;margin:-4px 0 -16px} /* 떠오른 카드 윗변과 그림자가 잘리지 않게 */
-  .an:hover:not(:active),.news-card:hover:not(:active),.tgrid a:hover:not(:active),.tp-item:not(.off):hover:not(:active),.pb-art.big:hover:not(:active){transform:translateY(-2px);box-shadow:0 4px 12px rgba(18,34,74,.12)}
+  .an:hover:not(:active),.tgrid a:hover:not(:active),.tp-item:not(.off):hover:not(:active),.pb-art.big:hover:not(:active){transform:translateY(-2px);box-shadow:0 4px 12px rgba(18,34,74,.12)}
 }
 @keyframes inkgo{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(150% at var(--ix) var(--iy))}}
 @keyframes inktx{from{color:var(--ik)}40%{color:#fff}}
@@ -659,7 +648,6 @@ body.pc-wait #app{visibility:hidden}
 @media (max-height:699px){.lab-view{position:static}}
 /* [HOME-02] 홈 맨 위 야구장 배경 + 전광판 (js/board.js). 먼저 PC 크기, 그 아래 body:not(.pc)는 휴대폰에서 바뀌는 것만 */
 #view .pch-scene{position:relative;height:620px;overflow:hidden;background:#E8EDF3}
-#view .pch-art{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(2880px,100%);height:620px}
 #view .pch-board{position:absolute;left:50%;top:44px;transform:translateX(-50%);box-sizing:border-box;width:880px;height:350px;padding:26px 24px 14px;display:flex;flex-direction:column;background:#FBF9F3;color:#12224A;border:4px solid #12224A;border-radius:14px}
 #view .pch-clock{position:absolute;top:-30px;left:50%;transform:translateX(-50%);box-sizing:border-box;height:50px;padding:0 14px;display:flex;align-items:center;background:#FBF9F3;border:4px solid #12224A;border-radius:10px}
 #view .pch-flip{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px;perspective:200px}
@@ -714,7 +702,6 @@ body.pc-wait #app{visibility:hidden}
 #view .pch-note{margin:8px 0 0;text-align:center;font-size:14px;color:#4a5266}
 body:not(.pc) #view .pch-scene{height:auto;margin:0 -14px 20px;padding:40px 12px 104px}
 body:not(.pc) #view :is(.pch-scene:first-child,.pcqr:first-child+.pch-scene){margin-top:-14px}
-body:not(.pc) #view .pch-art{width:1440px;height:310px}
 body:not(.pc) #view .pch-board{position:relative;left:0;top:0;transform:none;width:100%;height:auto;padding:24px 12px 12px;border-width:3px}
 body:not(.pc) #view .pch-clock{top:-24px;height:38px;padding:0 10px;border-width:3px}
 body:not(.pc) #view .pch-flip i{width:18px;font-size:16px;line-height:24px}
