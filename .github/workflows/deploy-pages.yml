@@ -1,6 +1,6 @@
 # 사이트 배포. GitHub 기본 배포(브랜치에서 바로 배포) 대신 이 파일이 배포해요.
 # - 시간당 10회 소프트 한도가 이 방식엔 적용되지 않아요(GitHub Pages 문서).
-# - 연달아 올라오면 앞 배포를 취소하고 마지막 것만 배포해요.
+# - 연달아 올라오면 하던 배포를 끝낸 뒤, 기다리던 것 중 마지막 것만 배포해요.
 # - 사이트에 필요한 파일만 골라 올려요. 저장소 자체는 공개라 다른 파일도 GitHub에서는 계속 보여요.
 # 처음 한 번: Settings › Pages › Source 를 "GitHub Actions"로 바꿔야 해요.
 name: 사이트 배포
@@ -8,11 +8,22 @@ name: 사이트 배포
 on:
   push:
     branches: [main]
-  # 뉴스 수집·날씨 수집·개발 기록 자동 추가는 GITHUB_TOKEN으로 커밋해서,
-  # GitHub 규칙상 그 커밋으로는 push 실행이 안 생겨요. 그래서 이 셋이 끝나면 따로 배포해요.
+  # 날씨 수집·개발 기록 자동 추가는 GITHUB_TOKEN으로 커밋해서,
+  # GitHub 규칙상 그 커밋으로는 push 실행이 안 생겨요. 그래서 이 둘이 끝나면 따로 배포해요.
   workflow_run:
-    workflows: ["주요 뉴스 수집", "구장 날씨 수집", "개발 기록 자동 추가"]
+    workflows: ["구장 날씨 수집", "개발 기록 자동 추가"]
     types: [completed]
+  # 뉴스 수집(news.yml)이 한 시간마다 부름. 뉴스를 새로 받아서 커밋 없이 바로 배포
+  workflow_call:
+    inputs:
+      fresh_news:
+        type: boolean
+        default: false
+    secrets:
+      NAVER_CLIENT_ID:
+        required: true
+      NAVER_CLIENT_SECRET:
+        required: true
   workflow_dispatch:          # Actions 탭에서 'Run workflow' 버튼으로 바로 배포
 
 permissions:
@@ -22,17 +33,17 @@ permissions:
 
 jobs:
   deploy:
-    # 뉴스·날씨 수집 코드를 고친 PR에서 결과만 확인하는 실행은 커밋이 없어서 배포하지 않아요.
+    # 날씨 수집 코드를 고친 PR에서 결과만 확인하는 실행은 커밋이 없어서 배포하지 않아요.
     # (개발 기록 자동 추가는 원래 PR 머지(pull_request) 때 도는 거라 배포해야 해요)
     # 수집이 실패한 실행도 커밋이 없어서 배포하지 않아요.
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
-      !((github.event.workflow_run.name == '주요 뉴스 수집' || github.event.workflow_run.name == '구장 날씨 수집') && github.event.workflow_run.event == 'pull_request'))
+      !(github.event.workflow_run.name == '구장 날씨 수집' && github.event.workflow_run.event == 'pull_request'))
     # 동시 실행 묶음은 작업(job)에 걸어요. 워크플로 전체에 걸면 건너뛴 실행도 앞 배포를 취소해 버려요.
     concurrency:
       group: pages
-      cancel-in-progress: true
+      cancel-in-progress: false   # 뉴스를 새로 받아 배포하는 중에 끊기면 그 시간 뉴스가 빠지므로 끝나길 기다림
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -42,6 +53,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main             # 수집 직후 배포할 때도 방금 올라간 최신 main으로
+      # 뉴스 목록은 저장소에 쌓지 않아요. 지금 사이트에 있는 목록을 그대로 옮기고, 뉴스 시각이면 새 목록으로 바꿔요.
+      - name: 사이트에 떠 있는 뉴스 목록 받기
+        run: python3 scripts/live_news.py
+      - if: inputs.fresh_news
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: inputs.fresh_news
+        run: pip install -r scraper/requirements.txt
+      - name: 주요 뉴스 새로 받기
+        if: inputs.fresh_news
+        run: python scraper/news.py
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: MLB 화면용 기사 새로 받기 (실패하면 있던 목록 그대로)
+        if: inputs.fresh_news
+        continue-on-error: true
+        run: python scraper/news_mlb.py
       - name: 있으면 안 되는 기록이 섞였는지 검사 (걸리면 배포하지 않음)
         run: python3 scripts/check_site.py
       - name: 사이트에 필요한 파일만 모으기

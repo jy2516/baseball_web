@@ -8,7 +8,7 @@ on:
     - cron: "17 1,7,13,19 * * *"   # 한국 시간 10:17, 16:17, 22:17, 04:17
   workflow_dispatch:                # Actions 탭에서 'Run workflow'로 바로 점검
   pull_request:
-    paths: ["scripts/check_fresh.py", ".github/workflows/health.yml"]
+    paths: ["scripts/check_fresh.py", "scripts/live_news.py", ".github/workflows/health.yml"]
 
 permissions:
   contents: read
@@ -20,5 +20,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: 사이트에 떠 있는 뉴스 목록 받기
+        run: python3 scripts/live_news.py
       - name: 마지막 갱신 시각 점검
         run: python3 scripts/check_fresh.py

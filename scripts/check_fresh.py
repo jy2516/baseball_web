@@ -5,6 +5,8 @@
 예약 실행기가 멈추면 GitHub에는 실행 기록 자체가 없어서 실패 메일이 오지 않아요.
 그래서 파일에 적힌 마지막 갱신 시각을 보고 너무 오래됐으면 알려요.
 
+뉴스 목록은 저장소에 없으니 scripts/live_news.py로 사이트에서 먼저 받아 두고 돌려요.
+
 사용: python scripts/check_fresh.py [--now 2027-01-05T15:00+09:00]
 """
 import argparse

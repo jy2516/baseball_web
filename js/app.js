@@ -114,7 +114,7 @@ function standingsHtml(){
       ${S.rows.map(s=>`<tr class="st-row${me.includes(s.team)?' me':''}"><td>${s.rank}</td><td><span class="tn">${tlogo(s.team)}${team(s.team).name}</span></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${fx(s.pct,3)}</td></tr>`).join('')}
     </table></div><div class="note" id="st-note">포스트시즌 결과를 반영한 최종 순위 · 승·패·무·승률은 정규시즌 · 출처 <a href="${esc(S.source)}" target="_blank" rel="noopener">KBO 공식 홈페이지</a></div>`;
 }
-/* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 둔 data/news.json.
+/* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 사이트에만 올리는 data/news.json (저장소에는 없음).
    신문 한 장에 제목·언론사·시간·원문 링크만 보여 줌. 받은 순서 그대로 */
 let NEWS_LIVE=null, NEWS_AT=null;
 const newsAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};

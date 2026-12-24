@@ -1,2 +1,5 @@
 __pycache__/
 node_modules/
+# 뉴스 목록은 저장소에 쌓지 않음 (사이트에만 배포)
+data/news.json
+data/mlb_news.json

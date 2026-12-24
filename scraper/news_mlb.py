@@ -1,7 +1,7 @@
-"""[MLB-01] MLB 화면(/mlb/)용 영어 뉴스를 GDELT 공개 파일로 받아 data/mlb_news.json에 저장해요.
+"""[MLB-01] MLB 화면(/mlb/)용 영어 뉴스를 GDELT 공개 파일로 받아 data/mlb_news.json에 적어요. 저장소에 커밋하지 않고 사이트에만 배포해요.
 
 KBO 홈 뉴스(scraper/news.py → data/news.json)와 섞이지 않게 출처·코드·저장 파일을 따로 둬요. 키는 필요 없어요.
-실행은 .github/workflows/news.yml (한 시간마다).
+실행은 .github/workflows/news.yml → deploy-pages.yml (한 시간마다).
 
 GDELT는 전 세계 기사의 제목·주소를 15분마다 파일(GKG 2.1)로 공개해요. 지난번 뒤에 새로 나온 파일만 받아요(한 개 약 4MB).
 이용 조건 (https://gdeltproject.org/about, 2026-12-23 확인): 상업·개인 용도 모두 무료, 다시 싣기 허용.
@@ -18,7 +18,7 @@ GDELT는 전 세계 기사의 제목·주소를 15분마다 파일(GKG 2.1)로 �
 지난 기사는 쌓지 않아요: 이틀 지난 기사는 파일에서 지워요.
 저장하는 것: 제목(영어 그대로)·언론사·원문 링크·GDELT가 기사를 찾은 시각. 본문과 사진은 저장하지 않아요.
 
-사용법: python scraper/news_mlb.py
+사용법: python scraper/news_mlb.py [--verbose]   # --verbose: 뺀 기사와 남긴 기사 제목 출력 (내 컴퓨터에서만)
 """
 import html
 import io
@@ -116,6 +116,7 @@ def read_file(when):
 
 
 def main():
+    verbose = '--verbose' in sys.argv
     now = datetime.now(KST)
     r = requests.get(BASE + 'lastupdate.txt', timeout=30)
     r.raise_for_status()
@@ -142,7 +143,8 @@ def main():
     for title, url, press, when in (x for g in got if g for x in g):
         w = why_not(title, url, now)
         if w:
-            print(f'뺌({w}): {title} <{url}>')
+            if verbose:
+                print(f'뺌({w}): {title} <{url}>')
         else:
             cand.append({'title': title, 'press': press, 'url': url, 'time': when.astimezone(KST).isoformat(timespec='minutes')})
     items = []
@@ -153,7 +155,7 @@ def main():
            sum((i['topic'], i['press']) == (c['topic'], c['press']) for i in items) < PER_PRESS and \
            not any(SequenceMatcher(None, c['title'].lower(), i['title'].lower()).ratio() >= 0.6 for i in items):
             items.append(c)
-    for i in items:
+    for i in items if verbose else []:
         print('남김:', i['time'], i['press'], i['topic'] or '전체에만', '|', i['title'])
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%dT%H:%M+09:00'), 'source': 'GDELT Project', 'read_to': last.isoformat(),
                                'items': items}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
