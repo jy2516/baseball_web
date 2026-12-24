@@ -228,7 +228,15 @@ def norm(t):
 
 def same_player(a, b, kbo):
     """같은 선수 이야기인지. 제목이 달라도 같은 소식을 여러 언론사가 쓴 경우가 많아서, 선수 한 명당 한 기사만"""
-    return any(n in a and n in b for n in kbo)
+    return any(n in a and n in b for n in kbo) or bool(short_names(a) & short_names(b))
+
+
+# 두 글자 이름('곽빈')은 다른 말 속에도 들어 있어서, 앞이 한글이 아니고 뒤가 조사이거나 한글이 아닐 때만 이름으로 봄
+SHORT_NAME = re.compile(r'(?<![가-힣])(' + '|'.join(n for n in words('kbo_players.txt') if len(n) == 2) + r')(?=(?:[은는이가을를과와의도]|에게)?(?![가-힣]))')
+
+
+def short_names(title):
+    return set(SHORT_NAME.findall(title))
 
 
 def similar(a, b):
