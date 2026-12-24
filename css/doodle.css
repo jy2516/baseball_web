@@ -8,7 +8,7 @@ html,body,#app{background:#F7F5EF;color:#111}
 /* 맨 위 줄과 아래 메뉴 */
 #topbar,body.team #topbar{border:0;background:var(--line1) bottom/100% 8px no-repeat #F7F5EF}
 #topbar h1{font-size:18px;font-weight:400;color:#111}
-#asof{border:0;padding:0;opacity:1;font-size:13px}
+#asof{border:0;padding:0;opacity:1;font-size:13px;white-space:nowrap}
 #tabbar{border:0;background:var(--line2) top/100% 8px no-repeat #F7F5EF}
 #tabbar a,#tabbar a.on,#tabbar .tab-main{font-size:16px;font-weight:400;line-height:1;color:#111}
 #tabbar a:not(.tab-main) .ic{display:none}

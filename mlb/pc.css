@@ -14,7 +14,7 @@ main{padding:0 var(--side)}
 #tabbar a .ic{display:none}
 #tabbar a:hover{color:#12224A}
 #tabbar a.on{box-shadow:inset 0 -3px #12224A}
-@media (max-width:1439px){#tabbar{left:max(50% - 357px,272px)}#tabbar a{padding:0 12px}} /* 272 = 로고와 KBO·MLB 단추 폭 */
+@media (max-width:1439px){#tabbar{left:max(50% - 357px,302px)}#tabbar a{padding:0 12px}} /* 302 = 로고와 KBO·MLB 단추 폭 */
 
 /* 뉴스: 두 줄로 나란히 */
 [data-p="news"] #mlb-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding:8px 24px}
