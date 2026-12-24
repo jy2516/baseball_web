@@ -318,3 +318,44 @@ body.pc #app #view h2{font-size:24px}
 body.pc #app #view :is(.pbitem,.lk,.lk-c,.an,.pb-art.big){padding:18px 28px}
 /* 제목은 형광펜 길이만큼만 넓어서 가운데로 가지 않게 본문 왼쪽 끝에 맞춤 */
 body.pc #app #view .pcx-read>:is(h2,.section-h){margin-left:calc((100% - 760px)/2)}
+
+/* [DOODLE-03] 폰 글씨: 손글씨는 획이 가늘어 작으면 흐려 보여서, 폰에서는 한 단계 크고 진하게. PC는 css/pc.css와 위 규칙 그대로
+   크기는 네 단계: 꼬리표 14.5px, 설명 15.5px, 본문 17px, 이름과 제목은 위 규칙. 그림 속 글씨는 그림과 같이 줄어드니 따로 정함 */
+body:not(.pc) #app #view{--sub:#2f2f2f;--sub2:#2f2f2f;--fs-tag:14.5px;word-spacing:-.1em;-webkit-text-stroke:.3px currentColor}
+body:not(.pc) #app #view :is(b,strong,h1,h2,h3){-webkit-text-stroke-width:.45px}
+body:not(.pc) #app #view h2 :is(small,.muted){font-size:15.5px!important;-webkit-text-stroke:.3px currentColor}
+body:not(.pc) #app #view :is(.fa-tag,.game .mid small,.gwx,.an-k,.pb-cat,.lg-tx small,.lk-src b,.ts-dt .rt,.ts-ms,.pk-rk,.pk-sub,.prc-h span,.mg-av,.nb-rule,.btn-reset,.lab-hint,.lab-reset,.lab-res dt,.pb-legend,.np-m span,.pch-st button,.pch-sl small,.pch-ft small){font-size:14.5px}
+body:not(.pc) #app #view :is(.muted,.note,.pb-intro,.off-note,.sched-note,.fa-r small,.fa-cp,.fa-lgd,.fa-lgd span,.fa-sec,.fa-gr,.gamehead,.site-foot,.an-d,.pb-desc,.lab-r,.lab-how p,.lab-how summary,.lab-ms li p,.lab-spin p,.lab-card small,.lab-name,.lab-act button:not(.lab-throw),.nb-msg,.mg-go,.ts-dt,.ts-g .w,.ts-c b,.pch-tabs a,.pch-st b,.pch-ft b,.md .ab-tx,.pb-anim figcaption){font-size:15.5px}
+body:not(.pc) #app #view th:where(:not(.nb-bd *)){font-size:15px}
+body:not(.pc) #app #view :is(table,.chip,.pk-chip,.pch-dd,.fa-more,.tp-item,.an-a a){font-size:16px}
+body:not(.pc) #app #view :is(.md,.pbitem,.pt-card>p,.an-a p,.lg-tx b,.pch-list b,.pch-team b){font-size:17px}
+body:not(.pc) #app #view :is(.muted,.note,.pb-intro,.pb-desc,.lab-how p,.pk-cap){line-height:1.5}
+body:not(.pc) #asof{font-size:14px;-webkit-text-stroke:.25px currentColor}
+body:not(.pc) #tabbar a{-webkit-text-stroke:.3px currentColor}
+/* 그림 속 글씨 */
+body:not(.pc) #app #view :is(.pa-h,.pa-side,.pbz-gt,.pbz-tag3,.pk-rl){fill:#222;stroke:#222;stroke-width:.25px}
+body:not(.pc) #app #view :is(.pa-h,.pa-side){font-size:13px}
+body:not(.pc) #app #view :is(.pbz-gt,.pbz-tag3,.pk-rl){font-size:12px}
+/* 전광판 이적 명단: 이름과 금액이 잘리지 않게 한 줄에 한 명 */
+body:not(.pc) #app #view .pch-list.mv{grid-template-columns:1fr;grid-auto-rows:52px;max-height:168px}
+body:not(.pc) #app #view .pch-list small{font-size:14.5px;line-height:1.25}
+body:not(.pc) #app #view .pch-list>*{padding-left:12px;gap:10px}
+body:not(.pc) #app #view :is(.pch-team span,.pch-ft span){font-size:14.5px;line-height:1.35}
+/* 분석 글: 길게 읽는 본문, 표, 그래프 숫자는 고딕. 제목과 꼬리표만 손글씨 */
+body:not(.pc) #app #view .an-post{font-family:var(--plain);word-spacing:0;-webkit-text-stroke:0}
+body:not(.pc) #app #view .an-post :is(h2,h3,.an-k){font-family:"Qrun Hand",var(--plain);word-spacing:-.1em}
+body:not(.pc) #app #view .an-post h3{font-size:20px;line-height:1.35}
+body:not(.pc) #app #view .an-post p{font-size:16px;line-height:1.7;letter-spacing:-.01em}
+body:not(.pc) #app #view .an-post :is(p,td,th,.lk-r) b,body:not(.pc) #app #view .an-post :is(.lk-r>b,.lk-t){font-weight:600;-webkit-text-stroke:0}
+body:not(.pc) #app #view .an-post :is(.lk-s,.lk-src p){font-size:13.5px;line-height:1.55;color:#444}
+body:not(.pc) #app #view .an-post .lk-r{font-size:14px}
+body:not(.pc) #app #view .an-post .lk-g text:not(.k,.b,.w){fill:#444}
+/* 누르는 이름은 테두리를 둘러 단추로 보이게, 여러 줄 설명은 왼쪽에 맞춤 */
+body:not(.pc) #app #view .chips .chip:not(.on){background:var(--box1) center/100% 100% no-repeat}
+body:not(.pc) #app #view .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+body:not(.pc) #app #view .chips .chip{min-height:46px;padding:5px 2px}
+body:not(.pc) #app #view :is(.pk-cap,.pk-n){text-align:left}
+body:not(.pc) #app #view h2 .muted{margin-left:.35em}
+body:not(.pc) #app #view .pch-sl small i{font-size:14px;color:var(--sub)}
+body:not(.pc) #app #view .pch-more{bottom:-22px}
+body:not(.pc) #app #view .pch-ft{margin-top:24px}
