@@ -31,15 +31,11 @@ def pick(c):
     return o
 def show(name, o): print(name, len(o), '개, 점수/시간:', ' '.join(f'{x[0]:.1f}/{x[1]:.0f}h' for _, x in o))
 base = {}
-for q, n, m in N.QUERIES:
+for q, n, m in [('프로야구',50,False),('KBO',50,False),('코리안 메이저리거',30,True),('메이저리그 한국인',30,True)]:
     a, b, c = look(get(q, n=n, sort='date'), m); base.update(c); print(f'date {q} {n}: 72h {a} 24h {b} 통과 {len(c)}')
 top = pick(base); show('지금 방식', top)
 allc = {}
-for q, s in [('프로야구',1),('프로야구',21),('KBO',1),('KBO',21),('KBO FA',1),('KBO 계약',1),('KBO 영입',1),('KBO 트레이드',1),('KBO 부상',1),('KBO 연봉',1),('KBO 감독',1),
-             (f'프로야구 {d}',1),(f'프로야구 {d}',21),(f'KBO {d}',1),(f'KBO FA {d}',1),(f'KBO 계약 {d}',1),(f'KBO 외국인 선수 {d}',1),(f'KBO 부상 {d}',1),(f'KBO 구단 {d} 발표',1)]:
-    a, b, c = look(get(q, s)); new = len(set(c) - set(allc)); allc.update(c)
-    print(f'sim {q} @{s}: 72h {a} 24h {b} 통과 {len(c)} 처음 나온 것 {new} | 단독 top', ' '.join(f'{x[0]:.1f}' for _, x in pick(c)))
-for q in ['코리안 메이저리거','메이저리그 한국인','이정후 김하성 부상 이적']:
-    a, b, c = look(get(q), True); print(f'sim MLB {q}: 72h {a} 24h {b} 통과 {len(c)}')
+for q, m in N.queries(now):
+    a, b, c = look(get(q), m); allc.update({u: x for u, x in c.items() if u not in allc}); print(f'sim {q}: 72h {a} 24h {b} 통과 {len(c)}')
 o = pick(allc); show('관련도순 전부', o)
 print('지금 5개 중 같은 소식이 관련도순에도 있음:', sum(any(N.similar(x[2], y[2]) or N.same_player(x[2], y[2], kbo) for y in allc.values()) for _, x in top))

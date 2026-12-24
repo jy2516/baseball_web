@@ -5,12 +5,13 @@ GitHub Actions(.github/workflows/news.yml → deploy-pages.yml)가 한국 시간
 키는 저장소 Secrets의 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET (코드·채팅에 적지 않기).
 
 고르는 규칙
-  - 검색어: 프로야구, KBO (최신순) + 메이저리그 한국 선수 주요 소식용 2개
+  - 검색어 9개를 관련도순으로 20개씩 받아서 72시간 안의 기사만 봄 (아래 queries)
   - 네이버 뉴스 제휴 언론사 기사만 (응답의 link가 네이버 뉴스 주소인 것)
   - 제목에 news_exclude.txt의 말이 있으면 뺌 (사진·영상 기사, 도박·광고, 일본 야구, 아마추어 야구, 치어리더, 기부·봉사)
   - KBO 기사만: 네이버는 본문까지 찾아서 '일본 프로야구', '미국 프로야구 메이저리그' 기사도 걸리고,
     제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
-      · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
+      · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구·일본 구단 이름 등)이 있으면 뺌
+      · 타이거즈·이글스·라이온즈·자이언츠는 일본 구단 이름이기도 해서 'KIA' 같은 말이 같이 있어야 KBO 기사로 봄
       · 제목·요약 어디에도 KBO 표시(KBO, 10개 구단 이름, 퓨처스 등)가 없으면 뺌
       · 구단 이름(KT·LG·삼성 등)은 회사 이름이기도 해서, 야구 말(야구·투수·홈런 등)이나 선수 이름이 없으면 뺌
       · 현재 KBO 선수 이름(data/teams/*/players.json, 세 글자 이상)도 KBO 표시로 봄.
@@ -45,12 +46,25 @@ HERE = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
 
 API = 'https://naverapihub.apigw.ntruss.com/search/v1/news'
-QUERIES = [  # (검색어, 받을 개수, 메이저리그용인지). 한 번 실행에 4번 호출 → 하루 16번 실행이면 64번
-    ('프로야구', 50, False),
-    ('KBO', 50, False),
-    ('코리안 메이저리거', 30, True),  # 메이저리그용 검색 결과는 전부 메이저리그 기사 규칙으로 봄
-    ('메이저리그 한국인', 30, True),
-]
+DISPLAY = 20   # 한 번에 받을 개수. 네이버가 2027-01-25 16시부터 20개까지만 주고 최신순(sort=date)도 없애서, 관련도순으로 나눠 받고 최근 기사는 여기서 고름
+
+
+def queries(now):
+    """(검색어, 메이저리그용인지). 한 번 실행에 9번 호출 → 하루 16번 실행이면 144번, 한 달(31일) 4,464번.
+    네이버 화면에 한 달 5,000번으로 정해 두어서 10개로 늘리면 거의 꽉 참"""
+    return [
+        ('프로야구', False),
+        ('KBO', False),
+        (f'KBO {now.day}일', False),  # 기사 본문에 '24일'처럼 날짜가 적혀서 오늘 기사가 많이 나옴
+        ('KBO FA', False),
+        ('KBO 계약', False),
+        ('KBO 영입', False),
+        ('KBO 트레이드', False),
+        ('KBO 연봉' if now.month in (11, 12, 1, 2) else 'KBO 부상', False),  # 비시즌에는 연봉, 시즌에는 부상 소식
+        ('메이저리그 한국인', True),  # 메이저리그용 검색 결과는 전부 메이저리그 기사 규칙으로 봄
+    ]
+
+
 KEEP = 5       # 파일에 남길 개수 = 홈에 보여 주는 개수. 실행할 때마다 파일을 통째로 새로 써서 지난 뉴스는 남지 않음
 MAX_AGE_H = 72  # 이보다 오래된 기사는 뺌
 
@@ -224,8 +238,8 @@ def similar(a, b):
     return SequenceMatcher(None, a, b).ratio() >= 0.6
 
 
-def fetch(query, display):
-    r = requests.get(API, params={'query': query, 'display': display, 'sort': 'date'}, timeout=15, headers={
+def fetch(query):
+    r = requests.get(API, params={'query': query, 'display': DISPLAY, 'sort': 'sim'}, timeout=15, headers={
         'X-NCP-APIGW-API-KEY-ID': os.environ['NAVER_CLIENT_ID'],
         'X-NCP-APIGW-API-KEY': os.environ['NAVER_CLIENT_SECRET'],
     })
@@ -252,9 +266,9 @@ def main():
             print('NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 없음', file=sys.stderr)
             return 1
         dumps = []
-        for q, n, mlb in QUERIES:
+        for q, mlb in queries(datetime.now(KST)):
             try:
-                items = fetch(q, n)
+                items = fetch(q)
             except Exception as e:  # 하나가 실패해도 나머지로 만듦
                 print(f'검색 실패: {q}: {e}', file=sys.stderr)
                 continue
@@ -314,7 +328,7 @@ def main():
         print('남은 기사 없음: 이전 news.json을 그대로 둠', file=sys.stderr)
         return 0
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%dT%H:%M+09:00'), 'source': '네이버 뉴스 검색', 'items': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'data/news.json: {len(out)}개')
+    print(f'data/news.json: {len(out)}개 (받은 {len(raw)}개 중 72시간 안의 서로 다른 기사 {len(seen)}개, 규칙 통과 {len(cand)}개)')
     return 0
 
 
