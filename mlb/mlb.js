@@ -10,14 +10,12 @@ const getNews=()=>fetch('../data/mlb_news.json',{cache:'no-cache'}).then(r=>{if(
 /* 신문: 1면은 최신 기사, 다음 면부터 항목별. 기사가 없는 항목은 면을 만들지 않음.
    면을 넘기면 종이 한 장(leaf)이 왼쪽을 축으로 넘어감. 앞으로 갈 때는 보던 면이, 뒤로 갈 때는 돌아올 면이 종이에 실려 움직임 */
 const TOPICS={경기:'game','이적·계약':'move',선수:'player',리그:'league'}; // 이름은 news_mlb.py의 topic 값과 같아야 함. 뒤는 그림 이름(Crayon.news)
-/* 1면 고르기: ① 한국 선수 기사 두 개까지 ② 항목마다 가장 새 기사 하나 ③ 남은 자리는 새 기사 순. 마이너리그 계약과 코치·직원 채용은 다른 기사가 모자랄 때만.
-   KR은 guide.js의 한국 선수(kr)가 바뀌면 같이 고치기 */
-const KR=/\b(Ha-?Seong|Hye-?Seong|Jung[- ]?Hoo|Sung[- ]?Mun)\b/i,MINOR=/minor[- ]league (deal|contract|pact)|\b(hir(e|es|ed|ing)|coach(es|ing)?|player development|front office)\b/i;
+/* 1면 고르기: ① 항목마다 가장 새 기사 하나 ② 남은 자리는 새 기사 순. 마이너리그 계약과 코치·직원 채용은 다른 기사가 모자랄 때만 */
+const MINOR=/minor[- ]league (deal|contract|pact)|\b(hir(e|es|ed|ing)|coach(es|ing)?|player development|front office)\b/i;
 function front(xs){ // xs: 새 기사 순. 고른 다섯 개를 앞에, 나머지를 뒤에(더보기) 둠
   const on=new Set(),add=(ys,n)=>ys.filter(x=>!on.has(x)).slice(0,n).forEach(x=>on.size<5&&on.add(x)),big=xs.filter(x=>!MINOR.test(x.title));
-  add(xs.filter(x=>KR.test(x.title)),2);const kr=[...on];
   Object.keys(TOPICS).forEach(t=>add(big.filter(x=>x.topic===t),1));add(big,5);add(xs,5);
-  return[...kr,...xs.filter(x=>on.has(x)&&!kr.includes(x)),...xs.filter(x=>!on.has(x))];
+  return[...xs.filter(x=>on.has(x)),...xs.filter(x=>!on.has(x))];
 }
 let npOn='1면'; // 구단페이지에 다녀와도 보던 면 그대로
 function newsPaper(box){
