@@ -1050,6 +1050,17 @@
    "detail": "현역 은퇴",
    "date": "2026-12-21",
    "source": "https://www.newspim.com/news/view/20261221001123"
+  },
+  {
+   "id": "50204",
+   "name": "박지훈",
+   "pos": "내야수",
+   "kind": "보상선수",
+   "from": "doosan",
+   "to": "lg",
+   "detail": "박동원 FA 보상선수",
+   "date": "2026-12-27",
+   "source": "http://www.spochoo.com/news/articleView.html?idxno=133289"
   }
  ],
  "foreign_note": "외국인·아시아쿼터 선수의 다음 시즌 계약 상태. status: 재계약(화면 '잔류'), 신규('영입'), 결별(보류 명단 제외·다른 리그 이적 등, '결별'), 미계약(보류 명단에 있지만 계약 발표 전). 공식 발표·보류선수 명단 공시 기사로 확인된 것만 적고, 금액·날짜가 기사에 없으면 비워 둠. id는 KBO 선수 id(새 선수는 없음). full: 아직 KBO 선수 id가 없는 선수의 풀네임(기사 표기). id가 있는 선수의 풀네임은 data/foreign_names.json.",
