@@ -1,7 +1,7 @@
 {
  "_note": "홈 관심 구단 카드의 비시즌 칸에 쓰는 파일. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). FA 이적·잔류는 fa_market.json에서 저절로 가져오니 여기엔 FA 말고 다른 이동만 적어요: 보상선수·트레이드·방출·외국인·입대·전역. moves의 from/to는 구단 코드(입대는 from만, 전역은 to만), date는 발표일, source는 기사. 한 줄을 적으면 from 구단엔 '나감', to 구단엔 '들어옴'으로 보여요. from과 to가 같으면(재계약) '잔류'. camps는 구단별 스프링캠프(1년에 한 번): first/second는 장소, depart/return은 출국·귀국일(발표 전이면 null, 그동안 note를 보여 줌). 개막일·개막전 상대는 schedule.json(KBO 일정)에서 저절로 계산하고, 개막일부터는 이 칸이 오늘 경기로 바뀌어요.",
  "season": 2027,
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "camps_source": "https://www.koreajoongangdaily.com/sports/only-two-kbo-teams-to-hold-2027-spring-training-in-the-us/13019278",
  "camps": {
   "samsung": {
@@ -1115,9 +1115,11 @@
    {
     "name": "사토시",
     "type": "아시아쿼터",
-    "status": "미계약",
-    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
-    "id": "56474"
+    "status": "결별",
+    "source": "https://www.newspim.com/news/view/20261216000660",
+    "id": "56474",
+    "date": "2026-12-15",
+    "note": "일본 니가타"
    }
   ],
   "kia": [
@@ -1154,7 +1156,8 @@
     "type": "아시아쿼터",
     "status": "재계약",
     "date": "2026-12-11",
-    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024124",
+    "term": "총액 20만 달러"
    }
   ],
   "lotte": [
@@ -1296,7 +1299,9 @@
     "id": "56719",
     "type": "아시아쿼터",
     "status": "재계약",
-    "source": "https://isplus.com/article/view/isp202611110107"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1012788",
+    "term": "총액 30만 달러",
+    "date": "2026-10-13"
    },
    {
     "name": "페라자",
@@ -1357,9 +1362,10 @@
     "type": "아시아쿼터",
     "status": "신규",
     "date": "2026-11-20",
-    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher",
+    "source": "https://www.mediapen.com/news/view/1138484",
     "full": "후쿠타니 코지",
-    "full_source": "https://www.xportsnews.com/article/2220949"
+    "full_source": "https://www.xportsnews.com/article/2220949",
+    "term": "연봉 20만 달러"
    },
    {
     "name": "유토",
@@ -1448,6 +1454,16 @@
     "full_source": "https://www.yna.co.kr/view/AKR20261218063551007"
    },
    {
+    "name": "우드포드",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 90만 달러",
+    "date": "2026-12-28",
+    "source": "https://www.news1.kr/sports/baseball/6400328",
+    "full": "제이크 우드포드",
+    "full_source": "https://www.news1.kr/sports/baseball/6400328"
+   },
+   {
     "name": "토다",
     "id": "56911",
     "type": "아시아쿼터",
@@ -1498,7 +1514,9 @@
     "id": "56212",
     "type": "아시아쿼터",
     "status": "재계약",
-    "source": "https://www.xportsnews.com/article/2224529"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1015605",
+    "term": "총액 22만 달러",
+    "date": "2026-10-27"
    },
    {
     "name": "잭로그",
@@ -1532,7 +1550,8 @@
     "type": "외국인",
     "status": "재계약",
     "term": "총액 200만 달러",
-    "source": "https://isplus.com/article/view/isp202612070138"
+    "source": "https://isplus.com/article/view/isp202612070138",
+    "date": "2026-11-12"
    },
    {
     "name": "톨허스트",
@@ -1550,7 +1569,8 @@
     "term": "총액 87만 8000달러",
     "source": "https://isplus.com/article/view/isp202612070138",
     "full": "트리스탄 벡",
-    "full_source": "https://isplus.com/article/view/isp202612070138"
+    "full_source": "https://isplus.com/article/view/isp202612070138",
+    "date": "2026-11-05"
    },
    {
     "name": "케네디",
