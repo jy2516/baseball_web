@@ -1,4 +1,3 @@
-// 표정 3개: 눈썹 + 점눈 + 입
 const EXPRESSIONS = [
   {
     id: "normal",

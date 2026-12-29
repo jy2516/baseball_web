@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>큐런 Qrun</title>
-<!-- [MLB-01] MLB 화면. KBO 화면(index.html, js/app.js)과 코드·데이터를 나눠 둬요. 같이 쓰는 건 css, 로고, 손그림(js/crayon.js)뿐이에요 -->
 <meta name="robots" content="nosnippet">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="큐런 Qrun">
@@ -21,9 +20,9 @@
 <link rel="preload" href="../assets/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/kr-0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="pc.css" media="(min-width:1024px) and (hover:hover) and (pointer:fine)"> <!-- [MLB-06] PC 배치. 기준은 js/pc.js의 pcMq와 같게 -->
-<link rel="stylesheet" href="../css/hand.css"> <!-- [DOODLE-01] 손글씨·로고·전환 단추. KBO 화면과 같이 씀 -->
-<link rel="stylesheet" href="doodle.css"> <!-- [MLB-07] 낙서 디자인. 맨 뒤에 두기 -->
+<link rel="stylesheet" href="pc.css" media="(min-width:1024px) and (hover:hover) and (pointer:fine)"> <!-- index.html의 pcMq와 같은 기준으로 맞추기 -->
+<link rel="stylesheet" href="../css/hand.css">
+<link rel="stylesheet" href="doodle.css">
 </head>
 <body>
 <div id="app">
@@ -37,7 +36,7 @@
     <a href="#playbook">플레이북</a>
   </nav>
 </div>
-<script src="../js/crayon.js"></script> <!-- [DOODLE-02] 신문 종이와 그림. KBO 화면과 같이 씀 -->
+<script src="../js/crayon.js"></script>
 <script src="guide.js"></script>
 <script src="history.js"></script>
 <script src="globe.js"></script>

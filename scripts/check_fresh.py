@@ -43,7 +43,7 @@ def main():
         try:
             v = json.loads(Path(rel).read_text(encoding="utf-8")).get(key)
             t = parse(v)
-        except Exception as e:  # 파일이 없거나 깨졌거나 시각이 없음
+        except Exception as e:
             problems.append(f"{what}: {rel}의 {key}를 읽지 못함 ({e})")
             continue
         age = (now - t).total_seconds() / 3600

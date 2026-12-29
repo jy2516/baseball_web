@@ -1,4 +1,4 @@
-"""[MLB-01] MLB 화면(/mlb/)용 영어 뉴스를 GDELT 공개 파일로 받아 data/mlb_news.json에 적어요. 저장소에 커밋하지 않고 사이트에만 배포해요.
+"""MLB 화면(/mlb/)용 영어 뉴스를 GDELT 공개 파일로 받아 data/mlb_news.json에 적어요. 저장소에 커밋하지 않고 사이트에만 배포해요.
 
 KBO 홈 뉴스(scraper/news.py → data/news.json)와 섞이지 않게 출처·코드·저장 파일을 따로 둬요. 키는 필요 없어요.
 실행은 .github/workflows/news.yml → deploy-pages.yml (한 시간마다).
@@ -65,7 +65,6 @@ TOPICS = [
 
 
 def topic_of(title):
-    """기사가 들어갈 탭 이름. 확실하지 않으면 None('전체'에만)."""
     if LEAGUE_FIRST.search(title):
         return '리그'
     return next((n for n, p in TOPICS if p.search(title)), None)
@@ -81,7 +80,6 @@ def press_of(url):
 
 
 def why_not(title, url, now):
-    """뺄 이유. 남길 기사면 None."""
     if re.search(r'\b(KBO|NPB)\b', title):
         return '다른 리그'
     if not re.search(r'\bMLB\b', title) and '/mlb/' not in url and not re.search(r'mlbtraderumors\.com/20\d\d/\d\d/', url):
@@ -95,7 +93,6 @@ def why_not(title, url, now):
 
 
 def read_file(when):
-    """15분 파일 하나에서 고른 언론사의 (제목, 주소, 언론사, 시각)을 꺼내요. 파일이 없으면 None."""
     r = requests.get(BASE + when.strftime('%Y%m%d%H%M%S') + '.gkg.csv.zip', timeout=60)
     if r.status_code == 404:  # GDELT가 가끔 한 칸을 건너뜀
         return None

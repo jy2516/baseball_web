@@ -1,4 +1,4 @@
-/* [MLB-03] 구단페이지용 지난 기록. 매일 수집하지 않고 시즌이 끝난 뒤 한 번 직접 적는 값이에요. 2026-12-23에 아래 공식 화면을 보고 확인.
+/* 구단페이지용 지난 기록. 매일 수집하지 않고 시즌이 끝난 뒤 한 번 직접 적는 값이에요. 2026-12-23에 아래 공식 화면을 보고 확인.
    MLB_2026: [구단 약자, 승, 패] 지구 순위 순서 (mlb.com/standings). 승률·게임 차는 화면에서 계산
    MLB_PS26: 2026 포스트시즌에서 마지막으로 뛴 단계 (mlb.com/postseason/history/2026)
    MLB_WS: 월드시리즈 우승 연도 (mlb.com/postseason/history/world-series). 연고지를 옮기기 전 우승도 지금 구단에 넣음 */
@@ -20,7 +20,6 @@ const MLB_WS={
   ATL:[1914,1957,1995,2021],DET:[1935,1945,1968,1984],CWS:[1906,1917,2005],MIN:[1924,1987,1991],BAL:[1966,1970,1983],CHC:[1907,1908,2016],
   CLE:[1920,1948],PHI:[1980,2008],NYM:[1969,1986],KC:[1985,2015],TOR:[1992,1993],MIA:[1997,2003],HOU:[2017,2022],
   AZ:[2001],LAA:[2002],WSH:[2019],TEX:[2023],MIL:[2026]};
-/* 뉴스 제목에서 찾을 구단 이름, 공식 홈페이지 주소(mlb.com/…) */
 const MLB_EN={NYY:'Yankees',BOS:'Red Sox',TOR:'Blue Jays',BAL:'Orioles',TB:'Rays',CLE:'Guardians',DET:'Tigers',CWS:'White Sox',MIN:'Twins',KC:'Royals',HOU:'Astros',TEX:'Rangers',SEA:'Mariners',LAA:'Angels',ATH:'Athletics',
   NYM:'Mets',PHI:'Phillies',ATL:'Braves',MIA:'Marlins',WSH:'Nationals',CHC:'Cubs',MIL:'Brewers',STL:'Cardinals',PIT:'Pirates',CIN:'Reds',LAD:'Dodgers',SD:'Padres',SF:'Giants',AZ:'Diamondbacks|D-backs',COL:'Rockies'};
 const MLB_SITE=a=>a==='AZ'?'dbacks':MLB_EN[a].replace(' ','').toLowerCase();

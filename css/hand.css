@@ -1,7 +1,5 @@
-/* [DOODLE-01] 손글씨와 손으로 그은 선: KBO 화면과 MLB 화면이 같이 씀. style.css, pc.css 뒤에 불러오기
-   글꼴 "Qrun Hand": 한글 나눔손글씨 갈맷글, 영어·숫자 Covered By Your Grace (둘 다 OFL, assets/fonts/LICENSE.txt).
-   손글씨는 원래 작게 나와서 글꼴 파일에서 미리 키워 둠. 그래서 글자 크기는 보통 글꼴처럼 적으면 됨.
-   화면에 쓰인 글자가 든 파일만 받아 옴. 글꼴에 없는 글자는 Pretendard로 나옴 */
+/* css/style.css, pc.css 뒤에 불러오기
+   글꼴 "Qrun Hand": 한글 나눔손글씨 갈맷글, 영어·숫자 Covered By Your Grace (둘 다 OFL, assets/fonts/LICENSE.txt) */
 :root{--plain:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   --ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M22 6C55 0 96 4 97 19 98 34 62 39 36 37 10 36 1 28 3 18 6 7 38 2 74 5' fill='none' stroke='%23111' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
   --ring2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M70 4C30 0 2 9 3 22 4 35 40 39 68 36 92 33 99 24 96 14 92 4 60 1 34 7' fill='none' stroke='%23111' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -13,10 +11,8 @@
   --vline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 200' preserveAspectRatio='none'%3E%3Cpath d='M3 4C1 40 5 80 3 120S2 170 4 196' fill='none' stroke='%23111' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
   --dbl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 11' preserveAspectRatio='none'%3E%3Cpath d='M1 3C60 1 120 5 200 2.5S340 4 399 2M2 9C80 7 160 10 240 8S350 10 398 8' fill='none' stroke='%23111' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E")}
 html,body{font-family:"Qrun Hand",var(--plain);font-synthesis:none}
-b,strong,h1,h2,h3{-webkit-text-stroke:.3px currentColor} /* 한 굵기뿐인 글꼴이라 굵은 글씨는 선만 살짝 두껍게 */
-/* 큐런 로고 */
+b,strong,h1,h2,h3{-webkit-text-stroke:.3px currentColor}
 #brand,#brand img{height:32px}
-/* KBO·MLB 전환 단추: 손으로 그린 동그라미 하나에 둘을 묶고, 지금 보는 쪽만 노란 크레파스로 칠함. 가운데는 손으로 그은 선 */
 .lg-sw{position:relative;gap:0;padding:0;background:none;border-radius:0;font-size:16px;font-weight:400;line-height:1.3;-webkit-text-stroke:0}
 .lg-sw::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 34' preserveAspectRatio='none'%3E%3Cpath d='M20 3C48 .8 92 1.4 112 2.6 124 3.6 128.5 10 128 17.5 127.5 27 122 31.6 110 32 84 33.2 42 32.6 18 31.8 7 31.2 1.8 25 2 17 2.3 8 8 3 24 2.2' fill='none' stroke='%23111' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .lg-sw>*{padding:6px 12px;color:#444;border-radius:0;font-weight:400}

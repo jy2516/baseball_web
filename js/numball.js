@@ -1,13 +1,8 @@
-/* [PLAY-05] 숫자야구: 서로 다른 숫자 3개(1~9)를 9회 안에 맞히는 게임. 게임 탭의 #g-num 안에 카드 한 장
- * - '이닝교체'를 누를 때마다 전광판 한 회가 채워짐. S = 숫자와 자리 모두 맞음, B = 숫자만 맞음, 둘 다 0이면 아웃
- * - 끝나면 바로 새 숫자로 계속할 수 있음 (무작위, 직전 정답은 빼고 뽑음)
- * - 하던 판은 다른 탭에 다녀와도 그대로, 새로고침하면 새 판. 최고 기록(가장 빨리 맞힌 회)만 이 브라우저에 저장('nb-best') */
 (function(){
   const INN=9;
-  // 픽셀 숫자(5×7칸): 줄마다 왼쪽부터 켜진 칸. 글꼴을 따로 받지 않고 직접 그림
   const DOT={0:'01110 10001 10011 10101 11001 10001 01110',1:'00100 01100 00100 00100 00100 00100 01110',2:'01110 10001 00001 00110 01000 10000 11111',3:'01110 10001 00001 00110 00001 10001 01110',4:'00010 00110 01010 10010 11111 00010 00010',5:'11111 10000 11110 00001 00001 10001 01110',6:'01110 10000 10000 11110 10001 10001 01110',7:'11111 00001 00010 00100 01000 01000 01000',8:'01110 10001 10001 01110 10001 10001 01110',9:'01110 10001 10001 01111 00001 00001 01110','←':'00000 00100 01000 11111 01000 00100 00000',S:'01111 10000 10000 01110 00001 00001 11110',B:'11110 10001 10001 11110 10001 10001 11110'};
   const px=c=>c in DOT?`<svg class="px" viewBox="0 0 5 7" aria-hidden="true"><path d="${DOT[c].split(' ').map((r,y)=>[...r].map((v,x)=>v==='1'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg><span class="px-t">${c}</span>`:'';
-  let answer='', log=[], cur='', over=false; // log: [{n:'371', s:1, b:1}]
+  let answer='', log=[], cur='', over=false;
   const best={get(){try{return +localStorage.getItem('nb-best')||0}catch(e){return 0}},
     save(n){const b=this.get();if(!b||n<b)try{localStorage.setItem('nb-best',n)}catch(e){}}};
   function fresh(){
@@ -37,12 +32,12 @@
       const last=log.at(-1),n=log.length;
       msg.textContent=!last?'숫자 3개 고르기':last.s===3?`${n}회에 정답! ${answer}`:over?`경기 끝 · 정답 ${answer}`:
         `${n}회 · `+(last.s||last.b?[last.s&&`${last.s}스트라이크`,last.b&&`${last.b}볼`].filter(Boolean).join(' '):'아웃! 셋 다 없는 숫자');
-      const out=log.filter(l=>!l.s&&!l.b).map(l=>l.n).join(''); // 아웃으로 없는 게 확실해진 숫자
+      const out=log.filter(l=>!l.s&&!l.b).map(l=>l.n).join('');
       at.querySelectorAll('[data-d]').forEach(b=>{b.setAttribute('aria-pressed',cur.includes(b.dataset.d));b.classList.toggle('no',out.includes(b.dataset.d)&&!cur.includes(b.dataset.d))});
       go.textContent=over?'새 숫자로 다시 하기':'이닝교체';go.setAttribute('aria-disabled',!over&&cur.length<3);
       $('.nb-best').textContent=best.get()?`최고 기록 ${best.get()}회`:`${INN}회 안에 맞히기`;
     }
-    function put(d){if(over)return;cur=cur.includes(d)?cur.replace(d,''):cur.length<3?cur+d:cur;draw()} // 고른 숫자를 다시 누르면 빠짐
+    function put(d){if(over)return;cur=cur.includes(d)?cur.replace(d,''):cur.length<3?cur+d:cur;draw()}
     function del(){if(!over){cur=cur.slice(0,-1);draw()}}
     function pitch(){
       if(over){fresh();return draw()}
@@ -52,7 +47,6 @@
       draw();
     }
     at.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.d?put(b.dataset.d):'del' in b.dataset?del():pitch()});
-    // PC 자판: 이 카드를 누른 뒤에는 숫자, 지우기, 엔터로도
     const card=$('.nb');card.tabIndex=-1;card.style.outline='none';
     card.addEventListener('keydown',e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;

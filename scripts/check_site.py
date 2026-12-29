@@ -80,7 +80,6 @@ def check_parks():
 
 
 def check_code():
-    """화면 코드가 이 사이트에 없는 데이터 파일을 읽지 않는지"""
     for p in [ROOT / "index.html", *(ROOT / "js").rglob("*.js")]:
         t = p.read_text(encoding="utf-8")
         for f in re.findall(r"""(?:getJSON\('|fetch\('data/)([\w/]+\.json)""", t):

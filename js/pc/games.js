@@ -1,16 +1,13 @@
-/* [PC-03] PC 경기 탭 (#/games): 왼쪽 전국 지도(그날 경기 / 지금 날씨), 가운데 그날 경기, 오른쪽 달력, 아래 주요 경기.
-   데이터·계산은 휴대폰 경기 탭과 같은 것을 써요: 일정 gamesOn, 달력 tsDraw(구단 일정 달력), 날씨 wxCardHtml·gameWx, 아래 칸은 games()가 그린 것을 옮김.
-   맨 위 비시즌 한 줄(시즌 종료·개막 D-day)은 PC에서는 뺌 */
+/* 휴대폰 화면이 그린 칸을 옮겨 씀 → 그쪽을 고치면 PC도 같이 바뀜 */
 (()=>{
-  let month=null, club=null, view=null, seen=null; // 보고 있는 달, 달력 구단, 지도 보기('g' 경기 / 'w' 날씨), 마지막으로 그린 날짜
+  let month=null, club=null, view=null, seen=null;
   const POHANG={n:'포항',full:'포항야구장',at:[36.0081,129.3592],o:[262,140]}; // 삼성 제2구장. 좌표는 scraper/weather.py와 같은 값
   const PARKS=[...PARK_INFO,POHANG];
-  // 날씨 이름표 자리 (지도 300×439 기준). 이름표가 커서 구장 도감의 자리(o) 대신 따로 둠
   const WX_AT={문학:[42,96],고척:[62,42],잠실:[190,56],수원:[216,123],대전:[100,206],대구:[260,188],광주:[62,284],창원:[176,312],사직:[262,307]};
   const wday=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   const mine=()=>fav.get().teams.filter(team);
   const isMine=g=>mine().includes(g.home)||mine().includes(g.away);
-  const name=c=>team(c)?.name||c; // 올스타전은 '드림'·'나눔'
+  const name=c=>team(c)?.name||c;
   const logo=(c,big)=>jersey(c,'',big);
   const mid=g=>g.time||'';
   const parkFull=(n,d)=>(PARK_CHANGE.find(p=>p.n===n&&+d.slice(0,4)>=p.y)||PARKS.find(p=>p.n===n))?.full||n||'';
@@ -25,12 +22,12 @@
       const here=gs.filter(g=>g.stadium===p.n);
       if(!here.length){if(p!==POHANG){const [x,y]=pkXY(p.at);lines+=`<circle cx="${x}" cy="${y}" r="2" fill="#b9bfbd"/>`}continue}
       lines+=pin(p,p.o);
-      const g=here[0]; // 더블헤더는 같은 두 구단이라 유니폼은 한 번, 시각은 나란히
+      const g=here[0];
       pins+=`<div class="pcg-pin${here.some(isMine)?' me':''}" data-s="${p.n}" style="${at(p.o)}"><span>${logo(g.away)}${logo(g.home)}</span><b>${esc(p.n)} ${here.map(x=>esc(mid(x))).join(' · ')}</b></div>`;
     }
     return mapBox(lines,pins);
   }
-  function wxMap(){ // 휴대폰 '구장 날씨' 카드가 계산한 값을 그대로 읽어 지도로 옮김
+  function wxMap(){
     const t=document.createElement('div');t.innerHTML=wxCardHtml();
     let lines='',pins='';
     for(const r of t.querySelectorAll('.wx-row')){
@@ -49,7 +46,7 @@
       return `<div class="pcg-g${f?' me':''}" data-s="${esc(g.stadium||'')}"${f?` style="--c:${team(f).color}"`:''}>${side(g.away,'원정')}<div class="m"><b>${esc(mid(g))}</b><small>${esc(parkFull(g.stadium,schedDate))}</small>${w}</div>${side(g.home,'홈')}</div>`}).join('');
     return rows+(wx?'<p class="gwx-note">경기 시작 시각 날씨 · 기상청 단기예보</p>':'');
   }
-  function plainCal(){ // 관심 구단이 없거나 그 구단 경기가 없는 달: 날짜별 경기 수
+  function plainCal(){
     const [Y,M]=month.split('-').map(Number),first=new Date(Date.UTC(Y,M-1,1)).getUTCDay(),last=new Date(Date.UTC(Y,M,0)).getUTCDate();
     const cell=n=>{const d=`${month}-${String(n).padStart(2,'0')}`,k=gamesOn(d).length,c=`ts-c${d===kstToday()?' td':''}${d===schedDate?' sel':''}`;
       return k?`<button type="button" class="${c} a" data-d="${d}"><i>${n}</i><small class="n">${k}경기</small></button>`:`<div class="${c}"><i>${n}</i></div>`};
@@ -60,12 +57,11 @@
     const box=document.getElementById('ts-cal');
     if(club&&tsData(club,month.slice(0,4)).some(o=>o.d.startsWith(month))){Object.assign(TS,{c:club,y:month.slice(0,4),sel:schedDate,m:month});tsDraw()}
     else box.innerHTML=plainCal();
-    // 달 넘기기·날짜 고르기는 이 화면이 맡음 (구단 달력은 한 시즌 안에서만 넘어가서)
     const ms=months(),i=ms.indexOf(month),nav=box.querySelectorAll('.ts-nav button');
     [ms[i-1],ms[i+1]].forEach((m,k)=>{nav[k].removeAttribute('onclick');nav[k].disabled=!m;if(m)nav[k].dataset.m=m});
     box.querySelectorAll('.ts-c[onclick]').forEach(b=>{b.dataset.d=b.getAttribute('onclick').match(/\d{4}-\d\d-\d\d/)[0];b.removeAttribute('onclick')});
   }
-  function draw(top,dir=0,pins=false){ // [MOTION-01] dir: 날짜를 넘긴 방향(1 다음, -1 이전, 0 그대로), pins: 지도 이름표가 바뀜
+  function draw(top,dir=0,pins=false){
     top.style.setProperty('--dir',dir);top.classList.toggle('mv-l',!!dir);top.classList.toggle('mv-p',pins);
     const my=mine(),gs=gamesOn(schedDate),[,M,D]=schedDate.split('-').map(Number),w=view==='w';
     if(!my.includes(club)) club=my[0];
@@ -78,7 +74,7 @@
     drawCal();
   }
   PC_PAGES['games']=()=>{
-    games(); // 휴대폰 화면을 먼저 그리고 주요 경기를 가져다 씀
+    games();
     if(!dataOk()) return false;
     const kids=[...$view.children],cut=t=>{const i=kids.findIndex(e=>e.tagName==='H2'&&e.textContent.includes(t));if(i<0)return[];
       let j=i+1;while(j<kids.length&&kids[j].tagName!=='H2')j++;return kids.slice(i,j)};
@@ -86,7 +82,7 @@
     const top=el('pcg-top'),wrap=el('pch-wrap pcg',top,document.getElementById('sched').nextElementSibling,el('pcg-bt',el('',...cut('주요 경기'))));
     document.body.classList.add('pc');
     if(schedDate!==seen) month=schedDate.slice(0,7);
-    if(!view) view=(new Date(schedDate)-new Date(kstToday()))/864e5>3?'w':'g'; // 예보가 닿지 않는 먼 경기만 남은 비시즌엔 날씨 먼저
+    if(!view) view=(new Date(schedDate)-new Date(kstToday()))/864e5>3?'w':'g';
     $view.replaceChildren(wrap);draw(top);
     top.onclick=e=>{
       const {v,c,m,d}=e.target.closest('button')?.dataset||{},d0=schedDate,v0=view;

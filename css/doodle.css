@@ -1,11 +1,7 @@
-/* [DOODLE-02] KBO 화면의 낙서 디자인: 아이보리 바탕에 검정 손글씨, 흰 박스 없이 손으로 그은 선, 색은 크레파스로 칠한 자국만.
-   화면 구성은 js 그대로이고 여기서는 겉모습만 바꿈. 맨 뒤에 불러오기
-   --ring, --line1 같은 선은 css/hand.css, --cr-yel(형광펜) 같은 크레파스 자국은 js/crayon.js가 넣음
-   그대로 두는 것: 게임(#play)과 구종 실험실의 그림, 픽셀 아바타 */
+/* css/style.css, pc.css, hand.css 뒤에 불러오기 */
 html,body,#app{background:#F7F5EF;color:#111}
 #app #view{--sub:#4a4a4a;--sub2:#555;--line:transparent;--soft:transparent;--fs-tag:13px;word-break:keep-all}
 
-/* 맨 위 줄과 아래 메뉴 */
 #topbar,body.team #topbar{border:0;background:var(--line1) bottom/100% 8px no-repeat #F7F5EF}
 #topbar h1{font-size:18px;font-weight:400;color:#111}
 #asof{border:0;padding:0;opacity:1;font-size:13px;white-space:nowrap}
@@ -23,18 +19,15 @@ body.pc #tabbar a.on{background:var(--ring2) center/100% 42px no-repeat}
 body.pc #tabbar .tab-main{justify-content:center;padding-bottom:0}
 body.pc #tabbar a:hover{color:#111}
 
-/* 원래 박스와 선 지우기 */
 #app #view :where(.card,.an,.row,.note,.game,.gamehead,.datebar button,.fa-r,.fa-lgd,.fa-tag,.sched-note,.off-note,.lg-row,th,td,.chip,.pb-art,.pb-feed,.pb-formula,.lk,.lk-c,.lk-src,.pb-anim,.ts-nav button,.ts-c,.ts-dt,.wx-head,.wx-row,.fold,.prc,.md-fold,.md-hr,.md h2,.section-h,.site-foot,.tp-item,.fo-box,.a2hs,.pcqr,.fb-btn,.btn-ok,.btn-reset,.pk-chip,.pk-mb,.pk-pf,.pcg-top,.pcg-top section,.pcg-nav button,.pcg-g,.pcg-tt button,.pcg-sw,.pcg-sw button,.pcg-pin,.pcg-w,.lab-view):where(:not(.nb-bd *)){border:0;border-radius:0;background:none;box-shadow:none}
 #app #view .card{padding:2px 0}
 
-/* 제목: 크레파스 형광펜 */
 #app #view :is(h2,.section-h){display:table;margin:28px 0 10px;padding:0 10px 2px 3px;font-size:22px;font-weight:400;line-height:1.25;color:#111;background:var(--cr-yel) left bottom/100% 17px no-repeat}
 #app #view h2:first-child{margin-top:4px}
 #app #view h2 :is(small,.muted){font-size:14px!important;-webkit-text-stroke:0}
 #app #view :is(h3,b,th,button,strong){font-weight:400;letter-spacing:0}
 #app #view h3{font-size:18px}
 
-/* 목록 사이 줄 */
 #app #view :is(.row,.fa-r,.game,.lg-row,.wx-row,.pb-art,.fold,.md-fold,table tr):where(:not(.nb-bd *)){background:var(--line1) bottom/100% 7px no-repeat}
 #app #view :is(.row,.fa-r,.game,.lg-row,.wx-row,.pb-art,.fold,table tr):where(:not(.nb-bd *)):nth-child(even){background-image:var(--line2)}
 #app #view :is(.row,.fa-r,.game,.lg-row,.wx-row,.pb-art,table tr):where(:not(.nb-bd *)):last-child{background:none}
@@ -45,18 +38,15 @@ body.pc #tabbar a:hover{color:#111}
 #app #view :is(.muted,.note,.pb-intro,.off-note,.sched-note){font-size:14px;color:var(--sub)}
 #app #view .note{padding:4px 0}
 
-/* 표 */
 #app #view table{font-size:15px}
 #app #view th:where(:not(.nb-bd *)){font-size:14px;color:var(--sub)}
 #app #view :is(th,td):where(:not(.nb-bd *)){padding:7px 4px 10px}
 #app #view table tr.me:nth-child(n){background:var(--line1) bottom/100% 7px no-repeat,var(--cr-yel) center 40%/100% 74% no-repeat}
 
-/* 홈: 야구장과 전광판 */
 .cr{position:absolute;pointer-events:none}
 #app #view .pch-scene{background:none}
 #app #view .cr-scene{left:0;top:0}
 body:not(.pc) #app #view .pch-scene{padding-bottom:190px}
-/* 누르는 야구장 (js/ballpark.js): 관중석 단추, 야구장 단추, 던진 구종 이름표 */
 #app #view :is(.pk-stand,.pk-field){position:absolute;left:0;right:0;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #app #view .pk-field{bottom:0}
 #app #view :is(.pk-stand,.pk-field):focus-visible{outline:2px dashed #111;outline-offset:-5px}
@@ -84,7 +74,6 @@ body.pc #app #view .pk-say b{font-size:24px}
 #app #view .pch-tabs button{border:0;color:#111;font-size:16px;background:none}
 #app #view .pch-tabs button.on{color:#111;font-weight:400;background:var(--ring2) center/100% 100% no-repeat}
 #app #view .pch-tabs a{color:#111;font-size:14px;background:#F7F5EF}
-/* 스토브리그 단추: 들어옴 초록, 나감 빨강, 잔류·미계약 파랑. 아래 명단의 이름표와 같은 색 */
 #app #view .pch-st button{--st:var(--cr-sky)}
 #app #view .pch-st button[data-stove="in"]{--st:var(--cr-grn)}
 #app #view .pch-st button[data-stove="out"]{--st:var(--cr-red)}
@@ -102,7 +91,6 @@ body.pc #app #view .pk-say b{font-size:24px}
 #app #view .fo-box{background:var(--box2) center/100% 100% no-repeat}
 #app #view .fo-tabs button.on{border-color:transparent;font-weight:400;background:var(--under) bottom/90% 8px no-repeat}
 
-/* 홈: 신문 한 장. 종이와 그림은 js/crayon.js */
 #app #view .np{position:relative;margin:22px -4px 6px;padding:18px 18px 28px}
 #app #view .cr-paper{left:-6px;top:-6px}
 #app #view .np>:not(canvas){position:relative}
@@ -138,9 +126,8 @@ body.pc #app #view .np-g b{font-size:20px}
 body.pc #app #view .np-a small{font-size:15px}
 @media (hover:hover){#app #view .np-a:hover b{text-decoration:underline;text-underline-offset:4px}}
 
-/* 홈: FA 시장, 순위 */
 #app #view .fa-sec{font-size:14px;color:var(--sub)}
-#app #view .fa-card .fa-r{padding:8px 0;background:none} /* 선수 사이 줄은 없음. 줄은 미계약·계약 완료 사이와 더 보기 위아래에만 */
+#app #view .fa-card .fa-r{padding:8px 0;background:none}
 #app #view .fa-r .tx b{font-size:17px}
 #app #view :is(.fa-r small,.fa-cp,.fa-lgd,.fa-lgd span){font-size:13.5px}
 #app #view .fa-gr{width:22px;height:22px;line-height:22px;border-radius:0;font-size:14px;font-weight:400;color:#111;-webkit-text-stroke:0;background:var(--cr-A) center/100% 100% no-repeat}
@@ -152,18 +139,16 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .fa-lgd{padding-top:14px;background:var(--line2) top/100% 7px no-repeat}
 #app #view .fa-more{margin-top:8px;padding-top:15px;font-size:15px;color:#111;background:var(--line1) top/100% 7px no-repeat}
 
-/* 누르는 단추: 큰 단추는 노란 크레파스에 손으로 그린 칸, 고르는 단추는 동그라미 */
 #app #view :is(.btn-ok,.fb-btn,.a2hs-go,.fail-act>*,.lab-act .lab-throw){border:0;border-radius:0;box-shadow:none;font-weight:400;color:#111!important;background:var(--box1) center/100% 100% no-repeat,var(--cr-btn) center/calc(100% - 4px) calc(100% - 4px) no-repeat}
 #app #view :is(.btn-retry,.btn-reset,.lab-act button:not(.lab-throw)){border:0;border-radius:0;color:#111!important;font-weight:400;background:var(--box2) center/100% 100% no-repeat}
 #app #view .lab-act .lab-slow[aria-pressed=true]{background:var(--box2) center/100% 100% no-repeat,var(--cr-sky) center/calc(100% - 4px) calc(100% - 4px) no-repeat}
 #app #view :is(.chip,.pk-chip,.pcg-tt button){color:#111;font-size:15px;font-weight:400;padding:5px 14px}
 #app #view :is(.chip,.pk-chip,.pcg-tt button,.pcg-sw button).on{color:#111;font-weight:400;background:var(--ring) center/100% 100% no-repeat}
 #app #view .chip.tc.on{background:var(--ring) center/100% 100% no-repeat,var(--cr-sky) center/calc(100% - 12px) calc(100% - 10px) no-repeat}
-#app #view .pk-chip.on{color:#fff!important;border-radius:99px 80px 95px 85px} /* 색은 아래 그림의 선 색과 같음 */
+#app #view .pk-chip.on{color:#fff!important;border-radius:99px 80px 95px 85px}
 #app #view .pk-chip.off{color:#8a8a8a}
 #app #view :is(.datebar,.ts-nav,.pcg-nav) button{color:#111;font-size:24px}
 
-/* 경기 */
 #app #view .datebar .date{font-size:21px;font-weight:400}
 #app #view .gamehead{font-size:14px}
 #app #view .game{height:auto;padding:10px 0 14px}
@@ -180,7 +165,6 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .wx-row{height:auto;padding:9px 0 13px;font-size:15px}
 #app #view .wx-row :is(.pk,.t){font-weight:400}
 
-/* 구단 일정 달력 */
 #app #view .hero.hx{border:0;border-radius:0;background:var(--box1) center/100% 100% no-repeat}
 #app #view .hx-nm{font-weight:400}
 #app #view .ts-cal{padding:8px 0}
@@ -199,7 +183,6 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .ts-dt{padding-top:14px;background:var(--line1) top/100% 7px no-repeat}
 #app #view .ts-ha{border:0;border-radius:0;color:#111;background:var(--ring) center/100% 100% no-repeat;padding:2px 8px}
 
-/* 플레이북 */
 #app #view .pbf{position:relative}
 #app #view .cr-field{left:0;top:0}
 #app #view .pbf svg{position:relative}
@@ -253,7 +236,6 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .pbz-obj .pbz-seat{fill:url(#cr-sky)}
 #app #view :is(.pbz-gt,.pbz-tag3,.pa-h){font-weight:400;fill:#111}
 
-/* 구장 */
 #app #view .pk-mb{background:var(--box1) center/100% 100% no-repeat #F7F5EF}
 #app #view .pk-mb span{color:#111}
 .pk-sheet{border-radius:0;background:var(--line1) top/100% 8px no-repeat #F7F5EF}
@@ -261,7 +243,6 @@ body.pc #app #view .np-a small{font-size:15px}
 .pk-sheet b{font-weight:400}
 .pk-sheet .pk-dim5 span{border-radius:0;background:var(--box1) center/100% 100% no-repeat}
 
-/* 구종 실험실: 던지는 화면은 그대로, 둘레만 */
 #app #view .lab-view{background:#F7F5EF}
 #app #view .lab-act{border-color:transparent}
 #app #view .lab-side{border-color:#111}
@@ -276,10 +257,8 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .lab-card{padding:12px 22px;border:0;border-radius:0;color:#111;background:var(--box1) center/100% 100% no-repeat}
 #app #view .lab-card *{color:#111}
 
-/* 게임: 픽셀 그림은 그대로 */
 #app #view #play section>.card{border:2px solid #111}
 
-/* 더보기 */
 #app #view .site-foot{padding-top:18px;font-size:14px;background:var(--line1) top/100% 7px no-repeat}
 #app #view .tp-item{font-size:15px;background:var(--box1) center/100% 100% no-repeat}
 #app #view .tp-item:nth-child(even){background-image:var(--box2)}
@@ -291,7 +270,6 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .md code{border-radius:0;font-family:inherit}
 #app #view .data-msg>p{font-size:17px}
 
-/* 떠 있는 창 */
 #asof-pop,#termtip,#share-toast{border:0;border-radius:0;box-shadow:none;color:#111;font-size:15px;background:var(--box1) center/100% 100% no-repeat #F7F5EF}
 #asof-pop{padding:14px 18px}
 #asof-pop b,#termtip b{font-size:16px;font-weight:400}
@@ -299,7 +277,6 @@ body.pc #app #view .np-a small{font-size:15px}
 #termtip{padding:14px 16px}
 #termtip a{color:#1F4E9E;font-size:14px}
 
-/* PC 경기 화면 */
 body.pc #app #view .pcg-top .mp{background:none}
 body.pc #app #view .pcg-top .cl{background:var(--vline) left/6px 100% no-repeat}
 body.pc #app #view :is(.pcg-day b,.pcg-g .m b,.pcg-nav b,.pcg-nav button,.pcg-sw button,.pcg-pin b,.pcg-w){color:#111;font-weight:400}
@@ -314,13 +291,9 @@ body.pc #app #view .pcg-nav button{font-size:15px}
 body.pc #app #view h2{font-size:24px}
 @media (max-width:1279px){body.pc #app #view .pcg-top .cl{background:var(--line1) top/100% 7px no-repeat}}
 
-/* PC에서는 손으로 그은 칸이 커서 글씨가 선에 닿지 않게 안쪽을 더 띄움 */
 body.pc #app #view :is(.pbitem,.lk,.lk-c,.an,.pb-art.big){padding:18px 28px}
-/* 제목은 형광펜 길이만큼만 넓어서 가운데로 가지 않게 본문 왼쪽 끝에 맞춤 */
 body.pc #app #view .pcx-read>:is(h2,.section-h){margin-left:calc((100% - 760px)/2)}
 
-/* [DOODLE-03] 폰 글씨: 손글씨는 획이 가늘어 작으면 흐려 보여서, 폰에서는 한 단계 크고 진하게. PC는 css/pc.css와 위 규칙 그대로
-   크기는 네 단계: 꼬리표 14.5px, 설명 15.5px, 본문 17px, 이름과 제목은 위 규칙. 그림 속 글씨는 그림과 같이 줄어드니 따로 정함 */
 body:not(.pc) #app #view{--sub:#2f2f2f;--sub2:#2f2f2f;--fs-tag:14.5px;word-spacing:-.1em;-webkit-text-stroke:.3px currentColor}
 body:not(.pc) #app #view :is(b,strong,h1,h2,h3){-webkit-text-stroke-width:.45px}
 body:not(.pc) #app #view h2 :is(small,.muted){font-size:15.5px!important;-webkit-text-stroke:.3px currentColor}
@@ -332,16 +305,13 @@ body:not(.pc) #app #view :is(.md,.pbitem,.pt-card>p,.an-a p,.lg-tx b,.pch-list b
 body:not(.pc) #app #view :is(.muted,.note,.pb-intro,.pb-desc,.lab-how p,.pk-cap){line-height:1.5}
 body:not(.pc) #asof{font-size:14px;-webkit-text-stroke:.25px currentColor}
 body:not(.pc) #tabbar a{-webkit-text-stroke:.3px currentColor}
-/* 그림 속 글씨 */
 body:not(.pc) #app #view :is(.pa-h,.pa-side,.pbz-gt,.pbz-tag3,.pk-rl){fill:#222;stroke:#222;stroke-width:.25px}
 body:not(.pc) #app #view :is(.pa-h,.pa-side){font-size:13px}
 body:not(.pc) #app #view :is(.pbz-gt,.pbz-tag3,.pk-rl){font-size:12px}
-/* 전광판 이적 명단: 이름과 금액이 잘리지 않게 한 줄에 한 명 */
 body:not(.pc) #app #view .pch-list.mv{grid-template-columns:1fr;grid-auto-rows:52px;max-height:168px}
 body:not(.pc) #app #view .pch-list small{font-size:14.5px;line-height:1.25}
 body:not(.pc) #app #view .pch-list>*{padding-left:12px;gap:10px}
 body:not(.pc) #app #view :is(.pch-team span,.pch-ft span){font-size:14.5px;line-height:1.35}
-/* 누르는 이름은 테두리를 둘러 단추로 보이게, 여러 줄 설명은 왼쪽에 맞춤 */
 body:not(.pc) #app #view .chips .chip:not(.on){background:var(--box1) center/100% 100% no-repeat}
 body:not(.pc) #app #view .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 body:not(.pc) #app #view .chips .chip{min-height:46px;padding:5px 2px}
@@ -351,7 +321,6 @@ body:not(.pc) #app #view .pch-sl small i{font-size:14px;color:var(--sub)}
 body:not(.pc) #app #view .pch-more{bottom:-22px}
 body:not(.pc) #app #view .pch-ft{margin-top:24px}
 
-/* [DOODLE-04] 읽는 글은 Pretendard: 분석 글, 서비스 소개, 플레이북 설명 (폰과 PC 모두). 제목, 꼬리표, 단추는 손글씨 그대로 */
 #app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pb-formula,.pt-card>p,.pbz-t,.lab-how p){font-family:var(--plain);word-spacing:0;letter-spacing:-.01em;-webkit-text-stroke:0}
 #app #view :is(.an-post,.md.rd) :is(h2,h3,.an-k,.md-fold>summary){font-family:"Qrun Hand",var(--plain);letter-spacing:0}
 #app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pt-card>p,.pbz-t) :is(b,strong):not(h2 *,h3 *,summary *){font-weight:600;-webkit-text-stroke:0}

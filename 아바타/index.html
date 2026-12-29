@@ -8,10 +8,8 @@
 </head>
 <body>
   <main class="layout">
-    <!-- 왼쪽: 캐릭터 미리보기 -->
     <section class="preview-panel">
       <div class="stage">
-        <!-- 캐릭터는 이 canvas(그림판)에 그려집니다 -->
         <canvas id="avatar-canvas"></canvas>
       </div>
       <p id="summary" class="summary"></p>
@@ -21,7 +19,6 @@
       </div>
     </section>
 
-    <!-- 오른쪽: 파츠 고르기. 버튼들은 js/app.js가 자동으로 만들어 넣습니다 -->
     <section class="options-panel">
       <nav id="tabs" class="tabs"></nav>
       <div id="options" class="options"></div>
@@ -31,7 +28,6 @@
   <!-- 스크립트 순서가 중요합니다: 색표 → 파츠 데이터 → 모으기 → 그리기 → 화면 동작 -->
   <script src="js/palette.js"></script>
 
-  <!-- 공통 파츠 -->
   <script src="common/body/body.js"></script>
   <script src="common/shoes/shoes.js"></script>
   <script src="common/face/faces.js"></script>
@@ -40,7 +36,6 @@
   <script src="common/hair/hairs.js"></script>
   <script src="common/outfit/outfits.js"></script>
 
-  <!-- 팀별 파츠 (유니폼, 모자) -->
   <script src="js/teams.js"></script>
   <script src="teams/lg/team.js"></script>
   <script src="teams/doosan/team.js"></script>
