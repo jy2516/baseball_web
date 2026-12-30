@@ -67,7 +67,7 @@ const Ballpark=(()=>{
       if(trail){const n=26;for(let i=1;i<=n*trail.to;i++){if(i%3===0)continue;const p=trail.road((i-1)/n),q=trail.road(i/n);ink(pc,[[p[0],p[1]],[q[0],q[1]]],{w:3.6*Math.sqrt(u),col:trail.hue,wob:0})}}
       stand('b',mood[1],P.box);
       b=b||last;if(b)ball(pc,b[0],b[1],b[2],Math.max(1.2,1.3*Math.sqrt(u)));
-      if(word){const z=clamp((t-word.at)/160),fs=(P.W>600?30:22)*(1.25-.25*z);pc.font=`${fs}px "Qrun Hand",Pretendard,sans-serif`;pc.textAlign='right';pc.textBaseline='middle';pc.lineJoin='round';const X=P.box[0]-P.mh*.55,Y=P.box[1]-P.mh*.75;
+      if(word){const z=clamp((t-word.at)/160),fs=(P.W>600?30:22)*(1.25-.25*z);pc.font=`${fs}px LeeSeoyun,sans-serif`;pc.textAlign='right';pc.textBaseline='middle';pc.lineJoin='round';const X=P.box[0]-P.mh*.55,Y=P.box[1]-P.mh*.75;
         pc.strokeStyle='#F7F5EF';pc.lineWidth=7;pc.strokeText(word.t,X,Y);pc.fillStyle='#111';pc.fillText(word.t,X,Y);if(z<1)on=true}
       if(hint!==false){const n=Math.floor((t-hint)/230);if(n<14){mood[0]=n%2?'hi2':'hi';on=true}else{hint=false;store.set();mood[0]='set';return drawPlay(t)}}
       return on}
@@ -102,7 +102,7 @@ const Ballpark=(()=>{
         if(!store.get()&&!calm())new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!box.isConnected||busy||store.get())return;hint=now();const s=document.createElement('span');s.textContent='투수 눌러 공 던지기';say.replaceChildren(s);run()}},{threshold:.9}).observe(bField)}
       run()};
     const ro=new ResizeObserver(put);ro.observe(box);
-    document.fonts?.load('20px "Qrun Hand"','헛스윙안타홈런!').catch(()=>{});
+    document.fonts?.load('20px LeeSeoyun','헛스윙안타홈런!').catch(()=>{});
     return{team:setTeam}}
   let kept={};
   return{mount};

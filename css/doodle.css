@@ -24,7 +24,7 @@ body.pc #tabbar a:hover{color:#111}
 
 #app #view :is(h2,.section-h){display:table;margin:28px 0 10px;padding:0 10px 2px 3px;font-size:22px;font-weight:400;line-height:1.25;color:#111;background:var(--cr-yel) left bottom/100% 17px no-repeat}
 #app #view h2:first-child{margin-top:4px}
-#app #view h2 :is(small,.muted){font-size:14px!important;-webkit-text-stroke:0}
+#app #view h2 :is(small,.muted){font-size:14px!important}
 #app #view :is(h3,b,th,button,strong){font-weight:400;letter-spacing:0}
 #app #view h3{font-size:18px}
 
@@ -95,7 +95,7 @@ body.pc #app #view .pk-say b{font-size:24px}
 #app #view .cr-paper{left:-6px;top:-6px}
 #app #view .np>:not(canvas){position:relative}
 #app #view .np-m{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:13px;background:var(--dbl) bottom/100% 11px no-repeat}
-#app #view .np-m b{flex:none;font-size:31px;line-height:1;-webkit-text-stroke-width:.7px}
+#app #view .np-m b{flex:none;font-size:31px;line-height:1;-webkit-text-stroke-width:1.6px}
 #app #view .np-m span{font-size:13.5px;line-height:1.25;text-align:right}
 #app #view .np-a{display:block}
 #app #view .np-a b{display:block;line-height:1.25}
@@ -130,7 +130,7 @@ body.pc #app #view .np-a small{font-size:15px}
 #app #view .fa-card .fa-r{padding:8px 0;background:none}
 #app #view .fa-r .tx b{font-size:17px}
 #app #view :is(.fa-r small,.fa-cp,.fa-lgd,.fa-lgd span){font-size:13.5px}
-#app #view .fa-gr{width:22px;height:22px;line-height:22px;border-radius:0;font-size:14px;font-weight:400;color:#111;-webkit-text-stroke:0;background:var(--cr-A) center/100% 100% no-repeat}
+#app #view .fa-gr{width:22px;height:22px;line-height:22px;border-radius:0;font-size:14px;font-weight:400;color:#111;background:var(--cr-A) center/100% 100% no-repeat}
 #app #view .fa-gr.B{background-image:var(--cr-B)}
 #app #view .fa-gr.C{background-image:var(--cr-C)}
 #app #view .fa-tag{padding:1px 9px;font-size:13px;color:#111;background:var(--ring) center/100% 100% no-repeat}
@@ -294,17 +294,15 @@ body.pc #app #view h2{font-size:24px}
 body.pc #app #view :is(.pbitem,.lk,.lk-c,.an,.pb-art.big){padding:18px 28px}
 body.pc #app #view .pcx-read>:is(h2,.section-h){margin-left:calc((100% - 760px)/2)}
 
-body:not(.pc) #app #view{--sub:#2f2f2f;--sub2:#2f2f2f;--fs-tag:14.5px;word-spacing:-.1em;-webkit-text-stroke:.3px currentColor}
-body:not(.pc) #app #view :is(b,strong,h1,h2,h3){-webkit-text-stroke-width:.45px}
-body:not(.pc) #app #view h2 :is(small,.muted){font-size:15.5px!important;-webkit-text-stroke:.3px currentColor}
+body:not(.pc) #app #view{--sub:#2f2f2f;--sub2:#2f2f2f;--fs-tag:14.5px}
+body:not(.pc) #app #view h2 :is(small,.muted){font-size:15.5px!important}
 body:not(.pc) #app #view :is(.fa-tag,.game .mid small,.gwx,.an-k,.pb-cat,.lg-tx small,.lk-src b,.ts-dt .rt,.ts-ms,.pk-rk,.pk-sub,.prc-h span,.mg-av,.nb-rule,.btn-reset,.lab-hint,.lab-reset,.lab-res dt,.pb-legend,.np-m span,.pch-st button,.pch-sl small,.pch-ft small){font-size:14.5px}
 body:not(.pc) #app #view :is(.muted,.note,.pb-intro,.off-note,.sched-note,.fa-r small,.fa-cp,.fa-lgd,.fa-lgd span,.fa-sec,.fa-gr,.gamehead,.site-foot,.an-d,.pb-desc,.lab-r,.lab-how p,.lab-how summary,.lab-ms li p,.lab-spin p,.lab-card small,.lab-name,.lab-act button:not(.lab-throw),.nb-msg,.mg-go,.ts-dt,.ts-g .w,.ts-c b,.pch-tabs a,.pch-st b,.pch-ft b,.md .ab-tx,.pb-anim figcaption){font-size:15.5px}
 body:not(.pc) #app #view th:where(:not(.nb-bd *)){font-size:15px}
 body:not(.pc) #app #view :is(table,.chip,.pk-chip,.pch-dd,.fa-more,.tp-item,.an-a a){font-size:16px}
 body:not(.pc) #app #view :is(.md,.pbitem,.pt-card>p,.an-a p,.lg-tx b,.pch-list b,.pch-team b){font-size:17px}
 body:not(.pc) #app #view :is(.muted,.note,.pb-intro,.pb-desc,.lab-how p,.pk-cap){line-height:1.5}
-body:not(.pc) #asof{font-size:14px;-webkit-text-stroke:.25px currentColor}
-body:not(.pc) #tabbar a{-webkit-text-stroke:.3px currentColor}
+body:not(.pc) #asof{font-size:14px}
 body:not(.pc) #app #view :is(.pa-h,.pa-side,.pbz-gt,.pbz-tag3,.pk-rl){fill:#222;stroke:#222;stroke-width:.25px}
 body:not(.pc) #app #view :is(.pa-h,.pa-side){font-size:13px}
 body:not(.pc) #app #view :is(.pbz-gt,.pbz-tag3,.pk-rl){font-size:12px}
@@ -321,9 +319,6 @@ body:not(.pc) #app #view .pch-sl small i{font-size:14px;color:var(--sub)}
 body:not(.pc) #app #view .pch-more{bottom:-22px}
 body:not(.pc) #app #view .pch-ft{margin-top:24px}
 
-#app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pb-formula,.pt-card>p,.pbz-t,.lab-how p){font-family:var(--plain);word-spacing:0;letter-spacing:-.01em;-webkit-text-stroke:0}
-#app #view :is(.an-post,.md.rd) :is(h2,h3,.an-k,.md-fold>summary){font-family:"Qrun Hand",var(--plain);letter-spacing:0}
-#app #view :is(.an-post,.md.rd,.pb-intro,.pbitem p,.pt-card>p,.pbz-t) :is(b,strong):not(h2 *,h3 *,summary *){font-weight:600;-webkit-text-stroke:0}
 #app #view .an-post h3{font-size:20px;line-height:1.35}
 #app #view :is(.an-post p,.md.rd,.pbitem p,.pt-card>p){font-size:16px;line-height:1.7}
 #app #view :is(.pb-intro,.pbz-t,.pb-formula,.md.rd .ab-tx,.lab-how p){font-size:15px;line-height:1.6}
@@ -331,7 +326,6 @@ body:not(.pc) #app #view .pch-ft{margin-top:24px}
 #app #view .an-post .lk-t{font-weight:600}
 #app #view .an-post .lk-r{font-size:14px}
 #app #view .an-post .lk-g text:not(.k,.b,.w){fill:#444}
-body:not(.pc) #app #view :is(.an-post,.md.rd) :is(h2,h3,.an-k){word-spacing:-.1em;-webkit-text-stroke:.45px currentColor}
 body:not(.pc) #app #view :is(.pb-intro,.pbz-t,.pb-formula,.lab-how p){font-size:15px;line-height:1.6}
 body:not(.pc) #app #view .md.rd{font-size:16px}
 body.pc #app #view :is(.an-post p,.md.rd,.pt-card>p):not(.lk-s,.lk-src p){font-size:17px;line-height:1.75}

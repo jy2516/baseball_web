@@ -24,7 +24,7 @@ const TEAMS = {
   await page.setContent(`<link rel="stylesheet" href="file://${ROOT}/css/hand.css">`);
   await page.addScriptTag({ path: path.join(ROOT, 'js/crayon.js') });
   const files = await page.evaluate(async teams => {
-    await document.fonts.load('27px "Qrun Hand"', Object.values(teams).map(t => t.name).join(''));
+    await document.fonts.load('27px LeeSeoyun', Object.values(teams).map(t => t.name).join(''));
     const url = c => c.toDataURL('image/webp', .86).split(',')[1];
     return Object.entries(teams).flatMap(([code, t], i) =>
       [[code, url(Crayon.jersey(t, t.name, i + 3, 3))], [code + '-s', url(Crayon.jersey(t, '', i + 3, 1))]]);
