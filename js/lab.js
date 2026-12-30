@@ -92,7 +92,7 @@ const Lab=(()=>{
       back={w,h,d,c};return c}
     function draw(){
       if(!front.clientWidth||!front.clientHeight) return; // 화면이 아직 자리를 못 잡음. 자리를 잡으면 아래 ResizeObserver가 그림
-      const {ball:b,base:n}=S.r,t=b.t*S.u,label=(g,s,x,y,al)=>{g.font='13px "Qrun Hand","Pretendard Variable",Pretendard,sans-serif';g.textAlign=al;g.fillStyle='#4a5470';g.fillText(s,x,y)};
+      const {ball:b,base:n}=S.r,t=b.t*S.u,label=(g,s,x,y,al)=>{g.font='13px LeeSeoyun,sans-serif';g.textAlign=al;g.fillStyle='#4a5470';g.fillText(s,x,y)};
       {const [g,w,h,d]=fit(front),k=Math.min(w/1.75,h/1.66),X=w/2,Y=h-12,hz=Y-EYE*k; // k: 홈플레이트 앞에서 1m의 픽셀
         const pr=p=>{const s=k*(HOME+CAM)/(p[1]+CAM);return[X+p[0]*s,hz+(EYE-p[2])*s,s]};
         g.drawImage(scene(w,h,d,pr,hz),0,0,w,h);
