@@ -185,7 +185,7 @@ const Crayon=(()=>{
     if(name){if(u.trim)for(const s of[-1,1])ink(x,[[60+s*48.5,31.5],[60+s*36.5,52]],{w:2.6,col:u.trim,wob:.4});
       if(u.sleeve!==u.body)for(const s of[-1,1])ink(x,[[60+s*18,11],[60+s*29,45]],{w:1.5,wob:.4})}
     ink(x,all,{close:true,w:lw,wob:.7});
-    if(name){x.font=`${/^[A-Z]{3}$/.test(name)?23:25}px "Qrun Hand"`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+    if(name){x.font=`${/^[A-Z]{3}$/.test(name)?23:25}px LeeSeoyun`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
       if(u.pin){x.strokeStyle='#fff';x.lineWidth=7;x.strokeText(name,60,62)}
       x.strokeStyle=x.fillStyle=u.text;x.lineWidth=1.5;x.fillText(name,60,62);x.strokeText(name,60,62)}
     return c}
