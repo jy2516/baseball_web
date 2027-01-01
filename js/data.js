@@ -1,5 +1,5 @@
 /* ===== 기본 틀 =====
- * [DATA-00] 가짜(샘플) 기록은 절대 화면에 보여 주지 않아요. 실제 데이터(js/real.js가 data/*.json에서 불러옴)가 오기 전이나
+ * 가짜(샘플) 기록은 절대 화면에 보여 주지 않아요. 실제 데이터(js/real.js가 data/*.json에서 불러옴)가 오기 전이나
  * 못 불러왔을 때는 빈 칸으로 두고 '불러오는 중' / '불러오지 못함'을 그대로 알려요.
  * 여기에는 구단 이름·색·구장처럼 바뀌지 않는 정보와 플레이북 글만 둬요.
  */
@@ -16,13 +16,9 @@ const TEAMS = [
   {code:'kiwoom',  name:'키움', full:'키움 히어로즈',  color:'#820024'},
 ];
 
-/* 구장 (홈팀 기준) */
-const STADIUMS = {lg:'잠실', doosan:'잠실', kia:'광주', samsung:'대구', lotte:'사직', hanwha:'대전', ssg:'문학', nc:'창원', kt:'수원', kiwoom:'고척'};
-
-/* 경기 일정: data/schedule.json이 오면 real.js가 바꿔 끼움. 오기 전엔 경기 없음 */
 let gamesOn = dateStr => [];
 
-/* [PB-09] 구장 분석: 홈구장 규격·위치. 값마다 출처를 적고, 확인하지 못한 값은 null로 비워 둬요 (지어내지 않기).
+/* 구장 분석: 홈구장 규격·위치. 값마다 출처를 적고, 확인하지 못한 값은 null로 비워 둬요 (지어내지 않기).
    d: 홈플레이트에서 담장까지 [좌, 좌중간, 중앙, 우중간, 우] (m) · fh: 담장 높이 · at: [위도, 경도] (scraper/weather.py와 같음)
    o: 지도에서 유니폼을 놓을 자리 (assets/korea-map.svg 좌표, 300×439). 수도권처럼 붙어 있으면 옆으로 빼고 선으로 이어요
    2026-12-19 출처를 열어 값 확인함. 
@@ -65,7 +61,6 @@ const PITCH_AVG={base:'MLB 2026 시즌 오른손 투수 평균',types:[
   {id:'changeup', name:'체인지업',   mph:86.8, rpm:1793, act:87, dir:-81, hb:14.19, fall:32.71},
   {id:'fork',     name:'스플리터',   mph:86.9, rpm:1420, act:82, dir:-82, hb:11.21, fall:33.43}]};
 
-/* 플레이북 */
 const PLAYBOOK = {
   pitch: {title:'구종 분석', items:[
     {id:'fastball',  name:'직구 (포심 패스트볼)', tip:'가장 빠르고 곧게 들어오는 공. 역회전이 많아 타자 눈에는 떠오르는 것처럼 보인다.', body:'가장 빠르고 곧게 들어오는 공. 실밥 네 줄이 회전에 걸려 역회전이 많아서, 타자 눈에는 덜 떨어지고 떠오르는 것처럼 보인다. 대부분 투수의 기본 구종이다.'},
@@ -76,8 +71,7 @@ const PLAYBOOK = {
     {id:'curve',     name:'커브', body:'위에서 아래로 크게 떨어지는 느린 공. 직구와 속도 차이로 타이밍을 뺏는다.'},
     {id:'changeup',  name:'체인지업', body:'직구와 같은 팔 동작으로 던지지만 느리게 오다 가라앉는 공. 타자가 직구 타이밍에 나오게 만든다. 반대 손 타자에게 많이 쓴다.'},
     {id:'fork',      name:'포크볼 (스플리터)', body:'검지·중지를 벌려 잡아 회전을 줄인 공. 직구처럼 오다 홈플레이트 앞에서 뚝 떨어진다. 손가락을 덜 벌리고 더 빠르게 던지면 스플리터라고 부른다.'},
-  ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
-    // 2026-12-08 링크를 열어 제목·설명이 실제 내용과 맞는지 점검함
+  ], links:[
     {name:'공이 움직이는 이유 (Why Pitches Move)', head:'커브는 왜 휠까? 회전을 직접 바꿔 보며 이해하는 구종', src:'Trajectory Simulator', ic:'↷', rank:8, url:'https://skill-vis.github.io/MyTrajectorySimulator/article/why-pitches-curve-en.html', desc:'회전축 슬라이더로 직구·커브·스위퍼 등 구종별 궤적이 어떻게 바뀌는지 보는 인터랙티브 글 (영문)'},
     {name:'ESPN 투구 해부 제작기 (Anatomy of a Pitch)', head:'ESPN은 투수의 주무기를 어떻게 보여줬나, 인터랙티브 제작기', src:'Viget', ic:'⏱', rank:9, url:'https://www.viget.com/work/anatomy-of-a-pitch', desc:'애리조나 투수들의 주무기를 네 방향 영상과 투구 동작으로 풀어낸 ESPN 인터랙티브를 제작사가 소개한 글 (영문)'},
     {name:'Baseball Savant 피처 플링코 (Pitcher Plinko)', head:'투수의 한 시즌, 공을 떨어뜨리듯 결과로 갈라 보기', src:'Baseball Savant', ic:'⋮', rank:7, url:'https://baseballsavant.mlb.com/visuals/pitch-plinko', desc:'시즌을 골라 투수의 투구 결과가 갈라지는 모습을 애니메이션으로 보는 MLB 공식 시각화 (영문)'},
@@ -145,9 +139,8 @@ const PLAYBOOK = {
     {id:'xr',    name:'XR (추정 득점)', formula:'0.50×단타 + 0.72×2루타 + 1.04×3루타 + 1.44×홈런 + 0.34×(몸에 맞는 공 + 볼넷 − 고의4구) + 0.25×고의4구 + 0.18×도루 − 0.32×도루 실패 − 0.090×(타수 − 안타 − 삼진) − 0.098×삼진 − 0.37×병살 + 0.37×희생플라이 + 0.04×희생번트', tip:'타자가 한 일마다 득점 가치를 곱해 더한, 혼자 만들어 낸 점수 추정치. KBO 공식 기록실 값.', body:'안타 종류·볼넷·도루처럼 타자가 한 일 하나하나에 평균 득점 가치를 곱해 더한 값이다. 타석이 많을수록 커지는 누적 기록이라, 많이 뛴 좋은 타자일수록 높다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
     {id:'gpa',   name:'GPA', formula:'(1.8 × 출루율 + 장타율) ÷ 4', tip:'출루율에 더 큰 무게를 둔 OPS. 타율과 비슷한 눈금이라 읽기 쉽다. KBO 공식 기록실 값.', body:'OPS는 출루율과 장타율을 그냥 더해서 출루의 가치를 덜 쳐준다. GPA는 출루율에 1.8배 무게를 두고 4로 나눠, 타율처럼 읽히는 눈금으로 만든 값이다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
     {id:'pf',    name:'파크팩터 (Park Factor)', formula:'(이 구장 경기의 경기당 양 팀 득점) ÷ (이 구장 홈팀의 원정경기 경기당 양 팀 득점) × 100', tip:'구장이 점수를 얼마나 잘 나게 하는지. 100이 리그 평균이고, 크면 타자에게, 작으면 투수에게 유리한 구장이다.', body:'같은 팀이 홈과 원정에서 낸 점수(실점 포함)를 견줘 구장 효과만 남긴 값. 100이 평균이고, 110이면 그 구장에서 평균보다 점수가 10% 더 난다는 뜻이다. 한 시즌만 보면 크게 흔들려서 최근 3시즌을 합쳐 계산한다. 구장을 새로 짓거나 담장을 바꾼 해부터만 센다. 큐런 계산값이라 스탯티즈 등 보정식을 쓰는 곳과 조금 다를 수 있다.'},
-  ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
+  ], links:[
     {name:'Baseball Savant 일러스트레이터 (Savant Illustrator)', head:'MLB 공식 데이터로 나만의 야구 차트 만들기', src:'Baseball Savant', ic:'◎', rank:6, url:'https://baseballsavant.mlb.com/illustrator', desc:'30여 가지 차트 틀에 Statcast 데이터를 넣어 직접 시각화하고 무료로 내보낼 수 있는 도구 (영문)'},
-    // 규정 미달 선수를 어떻게 비교하나. 링크를 열어 내용 확인함
     {name:'FanGraphs 표본 크기 (Sample Size)', head:'기록은 몇 타석부터 믿을 만할까', src:'FanGraphs', ic:'∑', rank:2, url:'https://library.fangraphs.com/principles/sample-size', desc:'삼진 비율은 60타석, 볼넷 비율은 120타석, 출루율은 460타석쯤 지나야 안정된다는 기준과, 표본이 쌓일수록 조금씩 믿을 만해진다는 설명 (영문)'},
     {name:'무작위성·안정화·회귀 (Randomness, Stabilization, & Regression)', head:'표본이 적은 선수의 기록은 리그 평균 쪽으로 보정해서 읽기', src:'FanGraphs · 2013', ic:'≈', rank:3, url:'https://blogs.fangraphs.com/randomness-stabilization-regression', desc:'기록이 안정되는 타석 수를 세 가지 방법으로 구해 비교하고, 적은 표본을 평균 쪽으로 당겨 읽는 회귀를 설명한 글 (영문)'},
     {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 순위표와 들어가는 기준', src:'Baseball Savant', ic:'▮', rank:1, url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 팀 경기 수 × 2.1타석(투수는 1.25타자) 이상이면 들어감 (영문)'},
@@ -155,11 +148,9 @@ const PLAYBOOK = {
   ]},
 };
 
-/* 구단 공식 홈페이지 (KBO 공식 홈페이지에 걸린 주소 그대로) */
 const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.com/', kia:'http://www.tigers.co.kr/', samsung:'http://www.samsunglions.com/',
   lotte:'http://www.giantsclub.com/html/', hanwha:'http://www.hanwhaeagles.co.kr/', ssg:'http://www.ssglanders.com/', nc:'https://www.ncdinos.com/',
   kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
-/* 홈 '야구 뉴스·커뮤니티' 링크 (새 창): KBO 공식 → 네이버 → 다음 → 야구공작소 → 엠팍 */
 const HOME_LINKS = [
   {name:'KBO 공식 최신 뉴스', url:'https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx', murl:'https://m.koreabaseball.com/News/BreakingNews/List.aspx', desc:'KBO 공식 홈페이지 뉴스'},
   {name:'네이버 스포츠 야구', url:'https://sports.news.naver.com/kbaseball/index', desc:'KBO 뉴스·중계·기록'},
@@ -171,7 +162,7 @@ const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
 ];
 
-/* [GAME-02] 2026 구단별 주요 경기: 기사로 날짜 확인, 영상은 TVING 공식 유튜브 하이라이트 (yt = 영상 id) */
+/* 2026 구단별 주요 경기: 기사로 날짜 확인, 영상은 TVING 공식 유튜브 하이라이트 (yt = 영상 id) */
 const LEGEND_GAMES = [
   {team:'samsung', date:'11/8 KS 5차전', title:'12년 만의 우승 확정, 5회 8득점 빅이닝',        yt:'H8ydwy0nGOI'},
   {team:'kt',      date:'6/20 수원',     title:'9회말 5점 차 뒤집기, 힐리어드 끝내기',          yt:'__NH6DQasHw'},

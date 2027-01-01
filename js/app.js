@@ -1,21 +1,13 @@
-/* ===== 큐런: 해시 라우터 + 화면 렌더링 =====
- * 화면ID는 사이트맵.xlsx와 같아요 (주석 [HOME-01] 등).
- */
 const $view=document.getElementById('view'), $title=document.getElementById('title'), $back=document.getElementById('back'), $menu=document.getElementById('menu');
-// 실제 데이터(real.js가 채움). app.js가 첫 화면을 그릴 때는 real.js가 아직 안 읽혀서, 여기서 먼저 선언해 둠
-let REAL=null; // {schedule, standings}
+// real.js가 채움. app.js가 첫 화면을 그릴 때는 real.js가 아직 안 읽혀서 여기서 먼저 선언해 둠
+let REAL=null;
 const team=c=>TEAMS.find(t=>t.code===c);
-/* [DATA-00] 실제 데이터가 없을 때 빈 칸에 쓰는 안내 (가짜 값은 절대 채우지 않음). DATA_STATE는 real.js */
-// [UX-11] 불러오지 못함: 문구는 가운데, 그 아래에 '다시 불러오기' · '홈으로 가기' 두 버튼
-// inline = 홈 화면 안의 한 칸(순위). 칸마다 같은 버튼이 되풀이되지 않게 문구만 (맨 위 배지가 '불러오기 실패'를 알려요)
 const failMsg=(what,inline)=>inline?`<p class="muted data-msg inline">${what}</p>`:`<div class="data-msg fail"><p class="muted">${what}</p><div class="fail-act"><button type="button" class="btn-retry" onclick="location.reload()">다시 불러오기</button><a class="btn-home" href="#/home">홈으로 가기</a></div></div>`;
 const dataMsg=(what,inline)=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?failMsg(what+' 불러오지 못함',inline):`<p class="muted data-msg${inline?' inline':''}">${what} 불러오는 중…</p>`;
 const dataOk=()=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='ok';
 const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[]}}catch(e){return{teams:[]}}},
   set(v){localStorage.setItem('fav',JSON.stringify(v))},
   toggle(kind,id){const f=fav.get();const a=f[kind];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);fav.set(f)}};
-/* [COMMON] 누르는 느낌: 관심 구단으로 고르면 누른 자리에서 구단 색이 퍼짐 (끌 때는 효과 없음).
-   누르면 화면을 다시 그리므로, 누른 자리를 적어 뒀다가 새로 그려진 같은 data-ink 칸에 효과를 붙여요. 모양은 css .ink */
 { let tap=null;
   const inkOn=e=>e.matches('.on');
   document.addEventListener('click',e=>{const b=e.target.closest?.('button[data-ink]');
@@ -27,15 +19,12 @@ const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[]}}
     el.style.setProperty('--ix',at(t.x,r.left,r.width)+'px');el.style.setProperty('--iy',at(t.y,r.top,r.height)+'px');
     el.classList.add('ink');el.addEventListener('animationend',()=>el.classList.remove('ink'),{once:true})});
 }
-const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-'; // 기록이 없으면 '-'
-/* [DOODLE-04] 구단 그림: 공식 로고 대신 큐런이 그린 유니폼 (assets/teams/, 그리는 법은 scripts/draw_teams.js).
-   이름이 적힌 큰 그림(big)과, 구단 색만 칠한 작은 그림. 작은 그림만으로는 구단을 알기 어려우니 곁에 구단이나 구장 이름을 적음 */
+const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-';
 const jersey=(c,cls='',big=false)=>team(c)?`<img${cls?` class="${cls}"`:''} src="assets/teams/${c}${big?'':'-s'}.webp" alt="" loading="lazy">`:'';
 // KBO 공식 사이트는 휴대폰으로 www 주소를 열면 모바일 첫 화면으로 보내서, 휴대폰에서는 모바일 주소(murl)로 바로 열어요
 const IS_PHONE=/iphone|android/i.test(navigator.userAgent)&&/mobile/i.test(navigator.userAgent);
 const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}" onclick="return termTip(event,this,'concept','${id}')">${label}</a>`;
-const sterm=(id,label)=>`<a class="term" href="#/playbook/saber/${id}" onclick="return termTip(event,this,'saber','${id}')">${label}</a>`; // 세이버메트릭스 용어
-// ⓘ 용어: 플레이북으로 넘어가지 않고 그 자리에 짧은 설명을 띄워요(tip이 있으면 tip, 3줄 이내). 자세히 보기만 플레이북으로 가요.
+const sterm=(id,label)=>`<a class="term" href="#/playbook/saber/${id}" onclick="return termTip(event,this,'saber','${id}')">${label}</a>`;
 function termTip(ev,el,sec,id){
   ev.preventDefault();ev.stopPropagation();
   const old=document.getElementById('termtip');if(old){const same=old.dataset.k===sec+id;old.remove();if(same)return false}
@@ -57,32 +46,28 @@ function setTheme(code){
   else{document.body.classList.remove('team');document.body.style.removeProperty('--team')}
 }
 function page(title,html,{tab,back=false,teamCode=null,pc=false}={}){
-  document.body.classList.toggle('pc',pc||document.body.classList.contains('pc-wait')); // [PC-01] PC 전용 화면만 pc:true (js/pc.js). 준비 중(pc-wait)에는 PC 틀 유지
+  document.body.classList.toggle('pc',pc||document.body.classList.contains('pc-wait'));
   $title.textContent=title;$view.innerHTML=html;
-  $view.querySelectorAll('.an-th').forEach(Crayon.thumb);const pf=$view.querySelector('.pbf');if(pf)Crayon.mount(pf,'field',(w,h,k)=>Crayon.field(w,k)); // [DOODLE-02] 분석 글 막대와 야구장은 크레파스로
-  // [MLB-01] 아래 메뉴의 다섯 첫 화면은 로고 옆 같은 자리에 KBO·MLB 단추. 지금 화면 이름은 아래 메뉴에 표시되니 화면 읽기 도구에만 남김. MLB는 따로 만든 화면(mlb/index.html)
+  $view.querySelectorAll('.an-th').forEach(Crayon.thumb);const pf=$view.querySelector('.pbf');if(pf)Crayon.mount(pf,'field',(w,h,k)=>Crayon.field(w,k));
   if(['Qrun 홈','경기','플레이북','게임','더보기'].includes(title)) $title.innerHTML=`<span class="vh">${title}</span><span class="lg-sw"><b aria-current="true">KBO</b><a href="mlb/">MLB<i class="lg-beta">beta</i></a></span>`;
-  // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+KBO·MLB 단추, 안쪽 화면은 ‹+이름. 공유 버튼은 오른쪽 끝
-  document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 안쪽 화면에는 사이트 로고 안 붙임
-  // [UX-09] 오른쪽 위: 구단 일정 화면에만 공유 버튼. 탭 첫 화면은 비움 (화면 이동은 아래 탭바)
+  document.getElementById('brand').style.display=back||teamCode?'none':'flex';
   $menu.style.display=teamCode?'flex':'none';
   $back.style.display=back?'block':'none';
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
-// [UX-11] ‹ 버튼: 사이트 안에서 들어온 화면이면 뒤로가기, 공유 링크 등으로 바로 들어온 화면이면 한 단계 위 화면으로 (사이트 밖으로 나가지 않게)
 // navD = 이 탭에서 사이트 안으로 몇 번 들어왔는지. 방문 기록(history.state)에 같이 적어 두고, 뒤로·앞으로 갈 때 그 값을 다시 읽어요
 let navD=history.state?.d??0, navLen=history.length;
 if(history.state?.d==null) history.replaceState({...history.state,d:0},'');
 function navTrack(){
-  if(history.state?.d!=null) navD=history.state.d;          // 뒤로·앞으로: 적어 둔 값
-  else{ if(history.length>navLen) navD++;                     // 새 화면으로 들어옴 (location.replace는 기록 수가 그대로라 그대로 둠)
+  if(history.state?.d!=null) navD=history.state.d;
+  else{ if(history.length>navLen) navD++;
     history.replaceState({...history.state,d:navD},'') }
   navLen=history.length;
 }
-function upHash(){ // 한 단계 위 화면
+function upHash(){
   const [, a, b, c]=(location.hash||'#/home').split('/');
-  if(a==='playbook'&&b==='pitch') return '#/playbook'; // 구종은 한 화면 안의 탭이라 바로 플레이북으로
+  if(a==='playbook'&&b==='pitch') return '#/playbook';
   if(a==='playbook') return b&&c&&b!=='at'?'#/playbook/'+b:'#/playbook';
   if(a==='games') return '#/games';
   if(a==='more') return '#/more';
@@ -90,21 +75,19 @@ function upHash(){ // 한 단계 위 화면
 }
 $back.onclick=()=>navD>0?history.back():location.replace(upHash());
 
-/* ---------- 홈 ---------- */
-function home(){ // [HOME-01]
+function home(){
   page('Qrun 홈',`
     ${pcQrHtml()}${a2hsHtml()}
-    <div class="pch-scene"></div> <!-- [HOME-02] js/board.js -->
-    <section class="np" aria-label="주요 뉴스">${newsPaper()}</section> <!-- [HOME-08] 네이버 검색 API 뉴스: 손으로 그린 신문 한 장 -->
-    ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
+    <div class="pch-scene"></div>
+    <section class="np" aria-label="주요 뉴스">${newsPaper()}</section>
+    ${faMarketHtml()}
     ${standingsHtml()}
-    <h2 id="sec-links">야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->
+    <h2 id="sec-links">야구 뉴스·커뮤니티</h2>
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
   Board.mount(document.querySelector('.pch-scene'));newsMount();
 }
-/* [HOME-12] KBO 최종 순위: 끝난 시즌의 공식 최종 순위 한 표 (data/standings.json, 자동으로 바뀌지 않음).
-   KBO 최종 순위는 포스트시즌 결과를 반영해서(한국시리즈 우승팀 1위, 준우승팀 2위) 승률 순과 다를 수 있음 → 다시 정렬하지 않음 */
+/* KBO 최종 순위는 포스트시즌 결과를 반영해서(한국시리즈 우승팀 1위, 준우승팀 2위) 승률 순과 다를 수 있음 → 다시 정렬하지 않음 */
 function standingsHtml(){
   const S=REAL?.standings;if(!S)return`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위',true)}</div>`;
   const me=fav.get().teams;
@@ -113,8 +96,6 @@ function standingsHtml(){
       ${S.rows.map(s=>`<tr class="st-row${me.includes(s.team)?' me':''}"><td>${s.rank}</td><td><span class="tn">${tlogo(s.team)}${team(s.team).name}</span></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${fx(s.pct,3)}</td></tr>`).join('')}
     </table></div><div class="note" id="st-note">포스트시즌 결과를 반영한 최종 순위 · 승·패·무·승률은 정규시즌 · 출처 <a href="${esc(S.source)}" target="_blank" rel="noopener">KBO 공식 홈페이지</a></div>`;
 }
-/* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 사이트에만 올리는 data/news.json (저장소에는 없음).
-   신문 한 장에 제목·언론사·시간·원문 링크만 보여 줌. 받은 순서 그대로 */
 let NEWS_LIVE=null, NEWS_AT=null;
 const newsAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
 function newsPaper(){
@@ -122,9 +103,8 @@ function newsPaper(){
   const art=(x,cls='')=>`<a class="np-a${cls}" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><small>${esc(x.press)} · ${newsAgo(x.time)}</small>${cls?'<span class="np-pic" aria-hidden="true"></span>':''}</a>`;
   return `<div class="np-m"><b>야구 신문</b><span>네이버 뉴스 검색 결과${day?`<br>${+day.slice(5,7)}월 ${+day.slice(8)}일 ${'일월화수목금토'[new Date(day+'T00:00:00Z').getUTCDay()]}요일`:''}</span></div>`
     +(list.length?`<div class="np-w">${art(list[0],' np-top')}<div class="np-g">${list.slice(1).map(x=>art(x)).join('')}</div></div>`
-    :`<p class="np-no">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</p>`); // [DATA-00] 비었으면 가짜 줄 없이
+    :`<p class="np-no">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</p>`);
 }
-/* 뉴스를 한 번만 받아 오고, 종이와 그림(js/crayon.js)을 깖. 그림은 특정 기사와 상관없는 도시 속 볼파크 */
 function newsMount(){
   const box=document.querySelector('.np');if(!box)return;
   if(!NEWS_LIVE) fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))
@@ -133,12 +113,8 @@ function newsMount(){
   const pic=box.querySelector('.np-pic');if(pic)Crayon.mount(pic,'city',Crayon.city);
 }
 
-/* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 data/schedule.json에서). data/fa_market.json은 직접 적는 파일이에요.
-   미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기'
-   [HOME-11] FA 등급: 이름 옆 A·B·C 배지(KBO 공시 grade, 잔류 줄은 보상이 없어 뺌), 등급별 보상 규정은 카드 아래 범례로 한 번만.
-   다른 구단으로 옮긴 줄에만 실제 보상 한 줄(signed.comp: 구단 공식 발표 기준). 발표 전이면 '보상 발표 전' */
+/* data/fa_market.json은 직접 적는 파일. 실제 보상(signed.comp)은 구단 공식 발표 기준 */
 let FA_MKT=null;
-// 스토브리그 '기준' 날짜: offseason.json의 updated와, 두 파일(offseason·fa_market)에 적힌 가장 최근 발표일 중 늦은 날.
 // FA 계약만 fa_market.json에 적으면 offseason.json의 updated가 그대로라 기준 날짜가 실제 목록보다 이르게 보이던 것을 막음
 function stoveAsOf(O,M){const ds=[O?.updated];
   for(const p of M||[])ds.push(p.signed?.date,p.signed?.comp?.date);
@@ -147,8 +123,7 @@ function stoveAsOf(O,M){const ds=[O?.updated];
   return ds.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d||'')).sort().pop()||''}
 function faMarketHtml(){
   const m=FA_MKT;if(!m||!m.players?.length)return'';
-  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10); // 한국 날짜
-  // FA 기간 끝: 그 시즌 정규시즌 개막일 (data/schedule.json)
+  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   const opening=Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(m.season+'-'));
   if(today<m.announced||(opening&&today>=opening))return'';
   const lg=c=>jersey(c,'fa-lg');
@@ -176,9 +151,7 @@ function faMarketHtml(){
   </div>`;
 }
 
-/* [HOME-09] 전광판(js/board.js)이 꺼내 쓰는 구단별 값: 비시즌엔 개막 D-day·스프링캠프·스토브리그, 개막일부터는 오늘(다음) 경기.
-   data/offseason.json은 직접 적는 파일(캠프·보상선수·트레이드·입대·전역). FA 이적·잔류는 fa_market.json에서 가져옴.
-   개막일·개막전 상대·구장은 schedule.json(KBO 발표 일정)에서 계산 */
+/* data/offseason.json은 직접 적는 파일. FA 이적·잔류는 fa_market.json에서 가져옴 */
 let OFFSEASON=null;
 const regOpening=y=>Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(y+'-'));
 const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
@@ -193,7 +166,6 @@ function favSlotHtml(c){
   const lastPrev=days.filter(d=>d.startsWith((season-1)+'-')).pop();
   const lg=x=>jersey(x);
   const nm=x=>team(x)?.name||x;
-  // 시즌 중: 정규시즌 마지막 경기 날까지, 또는 다음 시즌 개막일부터
   if((opening&&today>=opening)||(lastPrev&&today<=lastPrev)){
     const d=days.find(d=>d>=today&&mine(d));if(!d)return'';
     const x=mine(d),op=x.home===c?x.away:x.home,wd='일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
@@ -201,37 +173,31 @@ function favSlotHtml(c){
       <div class="fo-game"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
       <span class="r"><b>${esc(x.time||'')}</b><small>${d===today?'':mdDot(d)+' ('+wd+') · '}${esc(x.stadium||'')}</small></span></div></a>`;
   }
-  const wdOf=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
-  // 비시즌: 개막 D-day + 스프링캠프
   let open;
   if(opening){const x=mine(opening)||mine(days.find(d=>d.startsWith(season+'-')&&mine(d))),op=x&&(x.home===c?x.away:x.home);
     const n=Math.round((new Date(opening)-new Date(today))/864e5);
     open=`<a class="fo-box fo-link" href="#/games/team/${c}/${season}"><span class="k">${season} 개막까지<i>전체 일정 ›</i></span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</a>`;
   }else open=`<div class="fo-box"><span class="k">${season} 개막</span><span class="v sm">일정 발표 전</span><small>KBO 발표 후 D-day 표시</small></div>`;
-  const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,''); // 1차·2차 둘 다면 나라 이름은 빼고 도시만 (칸이 좁아서)
+  const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,'');
   const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+((place(cp.first)+place(cp.second)).length>9?'<br>→ ':' → ')+esc(place(cp.second)):esc(cp.first)}</span>
     <small>${cp.depart?(today>=cp.depart&&(!cp.return||today<=cp.return)?'캠프 진행 중':mdDot(cp.depart)+' 출국')+(cp.return?' · '+mdDot(cp.return)+' 귀국':''):esc(cp.note||'')}</small>`:`<span class="v sm">발표 전</span>`}</div>`;
-  // 스토브리그: 이 구단에 들어온 사람 / 나간 사람 / 남은 사람 (최근 순)
   const rows=[];const M=FA_MKT&&FA_MKT.season===season?FA_MKT.players:[];
   for(const p of M){const s=p.signed;
     if(!s){if(p.from===c)rows.push({p,t:'st',tag:'미계약',sub:`FA 미계약 · ${esc(p.pos||'')}`,d:''});continue}
     if(s.to===c&&p.from===c)rows.push({p,t:'st',tag:'잔류',sub:`FA ${esc(s.term)}`,d:s.date});
     else if(s.to===c)rows.push({p,t:'in',tag:'영입',sub:`${nm(p.from)}에서 · FA ${esc(s.term)}`,d:s.date});
     else if(p.from===c)rows.push({p,t:'out',tag:'이적',sub:`→ ${nm(s.to)} · FA ${esc(s.term)}`,d:s.date});}
-  // 구단 사이를 옮긴 이동(보상선수·트레이드 등)은 FA처럼 들어오면 '영입', 나가면 '이적'. 어떤 이동인지는 설명 줄에 (입대·전역·방출은 그대로)
   const own=['입대','전역','방출','은퇴'];
   for(const m of O?.moves||[]){const det=' · '+esc(m.detail||m.kind);
-    if(m.to===c&&m.from===c)rows.push({p:m,t:'st',tag:'잔류',sub:esc(m.detail||m.kind),d:m.date}); // 같은 구단 재계약(외국인 등)
+    if(m.to===c&&m.from===c)rows.push({p:m,t:'st',tag:'잔류',sub:esc(m.detail||m.kind),d:m.date});
     else if(m.to===c)rows.push({p:m,t:'in',tag:own.includes(m.kind)?m.kind:'영입',sub:(m.from?`${nm(m.from)}에서`:esc(m.detail||m.kind))+(m.from?det:''),d:m.date});
     else if(m.from===c)rows.push({p:m,t:'out',tag:own.includes(m.kind)?m.kind:'이적',sub:(m.to?`→ ${nm(m.to)}`:esc(m.detail||m.kind))+(m.to?det:''),d:m.date});}
-  // 외국인·아시아쿼터(모두 단년 계약): 재계약은 '잔류', 새로 데려오면 '영입', 보류 명단 제외는 '결별', 보류 명단에만 있으면 '미계약'
   for(const f of O?.foreign?.[c]||[]){const tm=f.term?' · '+esc(f.term):'';
     if(f.status==='재계약')rows.push({p:f,t:'st',tag:'잔류',sub:`${esc(f.type)} 재계약${tm}`,d:f.date||''});
     else if(f.status==='신규')rows.push({p:f,t:'in',tag:'영입',sub:`${esc(f.type)} 신규${tm}`,d:f.date||''});
     else if(f.status==='결별')rows.push({p:f,t:'out',tag:'결별',sub:esc(f.type)+(f.note?' · '+esc(f.note):''),d:f.date||''});
     else if(f.status==='미계약')rows.push({p:f,t:'st',tag:'미계약',sub:esc(f.type),d:''});}
-  const ord=r=>r.tag==='미계약'?3:{in:0,out:1,st:2}[r.t];rows.sort((a,b)=>ord(a)-ord(b)||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류 → 미계약, 같은 칸은 최근 순
-  // 스토브리그는 들어옴 / 나감 / 잔류·미계약 탭으로 나눠 한 번에 한 칸만 보여 줌. 처음엔 선수가 있는 첫 탭을 열어 둠(고른 탭은 기억하지 않음)
+  const ord=r=>r.tag==='미계약'?3:{in:0,out:1,st:2}[r.t];rows.sort((a,b)=>ord(a)-ord(b)||(b.d||'').localeCompare(a.d||''));
   const grp=r=>r.t==='in'||r.t==='out'?r.t:'st';
   const tab=FO_TABS.map(x=>x[0]).find(g=>rows.some(r=>grp(r)===g))||'in';
   return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
@@ -243,15 +209,10 @@ function favSlotHtml(c){
   </div>`;
 }
 
-/* [APP-01] 홈 화면에 추가 안내: 폰에서만 홈 맨 위(PC QR 안내와 같은 자리), 이미 앱으로 열었거나 닫은 적이 있으면 안 보여요.
-   첫 방문에는 안 보이고 두 번째 방문부터 보여요. 나갔다가 30분 넘게 지나 다시 오면 새 방문으로 세고, 새로고침은 세지 않아요.
-   안드로이드 크롬은 버튼을 누르면 바로 설치 창이 뜨고, 아이폰은 사파리에서 하는 방법을 보여줘요 */
-let A2HS=null; // 안드로이드 크롬의 설치 창 (beforeinstallprompt)
+let A2HS=null;
 const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const VISIT_GAP=30*60*1000;
-/* 이 브라우저에 남기는 값: visit-last 마지막으로 본 시각, visit-again 두 번째 방문부터 '1'.
-   방문 기록이 생기기 전부터 쓰던 사람(관심 설정 있음)은 다시 온 사람으로 봐요 */
 function markVisit(){
   const last=+localStorage.getItem('visit-last');
   if(last?Date.now()-last>VISIT_GAP:localStorage.getItem('fav'))localStorage.setItem('visit-again','1');
@@ -268,11 +229,9 @@ function a2hsHtml(){
     <div><b>큐런을 홈 화면에 추가하기</b><span>앱처럼 아이콘을 눌러 바로 열기</span>
     ${!IS_IOS&&A2HS?`<button class="a2hs-go" onclick="a2hsGo()">홈 화면에 추가</button>`:`<small>${how}</small>`}</div></div>`;
 }
-let FULL_NAMES={}; // 외국인·아시아쿼터 풀네임: id → {full} (data/foreign_names.json)
+let FULL_NAMES={};
 const fullName=(id,name)=>FULL_NAMES[String(id)]?.full||name;
-/* [MORE-12] 관심 구단 초기화 */
 function favReset(){fav.set({...fav.get(),teams:[]});more('fav')}
-/* [HOME-07] PC 안내: 마우스로 보는 넓은 화면(PC)에서만 홈 맨 위에 휴대폰으로 여는 QR. 보이는 조건은 css .pcqr, ×로 닫으면 다시 안 나옴 */
 function pcQrHtml(){
   if(IS_PHONE||isApp()||localStorage.getItem('pcqr-off'))return'';
   return `<div class="pcqr" id="pcqr"><button class="a2hs-x" aria-label="닫기" onclick="pcQrOff()">×</button>
@@ -286,21 +245,16 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HS=e;if(d
 window.addEventListener('appinstalled',a2hsOff);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-/* 순위표 팀 이름 옆 작은 유니폼 */
 const tlogo=c=>jersey(c,'tlogo');
-/* [HOME-03] 경기 일정 (경기 탭): ‹ 날짜 › + 달력. 줄 수는 그날 경기 수만큼 */
 let schedDate=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-/* 경기가 있는 날 찾기: dir=1 다음, -1 이전. from 당일 포함 여부는 incl. 1년 안에 없으면 null */
 function findGameDay(from,dir,incl){
   const d=new Date(from+'T00:00:00'); if(!incl) d.setDate(d.getDate()+dir);
   for(let i=0;i<400;i++,d.setDate(d.getDate()+dir)) if(gamesOn(ymd(d)).length) return ymd(d);
   return null;
 }
-/* 처음 열 때: 오늘부터 경기가 있는 첫날. 비시즌이면 그게 곧 개막일.
-   남은 경기가 없으면(다음 시즌 일정 발표 전) 마지막 경기일 */
 function defaultSchedDate(){const t=ymd(new Date());return findGameDay(t,1,true)||findGameDay(t,-1,true)||t}
-const nextSeason=()=>REAL?.schedule?.season||new Date().getFullYear(); // 발표된 일정의 시즌
+const nextSeason=()=>REAL?.schedule?.season||new Date().getFullYear();
 function scheduleHtml(){
   if(!schedDate) schedDate=defaultSchedDate();
   const today=ymd(new Date()), d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
@@ -318,13 +272,10 @@ function scheduleHtml(){
       <button onclick="moveDate(1)" aria-label="다음 경기일"${next?'':' disabled'}>›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
-function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}} // 경기 없는 날은 건너뛰고 가장 가까운 경기일로
+function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}}
 function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
 
-/* ---------- 플레이북 ---------- */
-/* [PB-05] 플레이북 맨 위 야구장 그림: 마운드 → 구종 분석, 홈플레이트 → 작전 분석 (두 항목은 아래 목록에서 뺌) */
 const PB_FIELD={pitch:{x:160,y:186,lx:160,ly:156},tactic:{x:160,y:240,lx:160,ly:270}};
-// [PB-07] 야구장 위치별 버튼: 마운드는 구종 화면, 나머지는 그 위치의 작전·예외 상황 화면(#/playbook/at/위치)을 엶
 const PB_SPOTS=[
   {k:'bat',  t:'타석',x:160,y:240,lx:160,ly:272},
   {k:'run',  t:'주루',x:214,y:184,lx:262,ly:214},
@@ -335,7 +286,7 @@ function pbField(){
   const tag=(x,y,t)=>`<g class="pbf-tag"><rect class="pbf-hit" x="${x-40}" y="${y-22}" width="80" height="44"/><rect x="${x-34}" y="${y-12}" width="68" height="24" rx="12"/><text x="${x}" y="${y+4.5}">${t} ›</text></g>`;
   const f=PB_FIELD.pitch;
   const spot=o=>`<a class="pbf-spot" href="#/playbook/at/${o.k}" aria-label="${o.t}">
-    ${o.x?`<circle class="pbf-ring" cx="${o.x}" cy="${o.y}" r="16"/><circle cx="${o.x}" cy="${o.y}" r="28" fill="transparent"/>`:''}${tag(o.lx,o.ly,o.t)}</a>`; // 위치 표시가 필요 없는 수비·벤치·구장은 동그라미 없이 이름표만
+    ${o.x?`<circle class="pbf-ring" cx="${o.x}" cy="${o.y}" r="16"/><circle cx="${o.x}" cy="${o.y}" r="28" fill="transparent"/>`:''}${tag(o.lx,o.ly,o.t)}</a>`;
   return `<div class="pbf"><svg viewBox="0 32 320 254" role="img" aria-label="야구장 그림">
     <a class="pbf-spot" href="#/playbook/pitch" aria-label="${PLAYBOOK.pitch.title}">
       <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/>
@@ -343,10 +294,7 @@ function pbField(){
     ${PB_SPOTS.map(spot).join('')}
   </svg></div>`;
 }
-/* [PB-06] 구종 분석: 구종마다 궤적 애니메이션 (오른손 투수 기준, 회색 점선 = 직구)
-   왼쪽 = 포수 시점(옆 움직임), 오른쪽 = 옆에서 본 모습(위아래 움직임), 아래 = 실밥 있는 공의 회전 방향.
-   처음엔 던지기 전 모습, 누르면 한 번 던짐.
-   아이폰 '동작 줄이기'를 켜도 누를 때는 움직임 (직접 누른 동작이라서. 켜 두면 도착 모습으로 바로 넘어가 버려 애니메이션이 안 보였음) */
+/* 아이폰 '동작 줄이기'를 켜도 누를 때는 움직임 (켜 두면 도착 모습으로 바로 넘어가 버려 애니메이션이 안 보였음) */
 // c: 포수 시점 곡선(릴리스 64,22 → 홈플레이트), t: 날아가는 시간(초, 느린 공일수록 길게)
 // d: 공 앞면(포수 쪽)이 도는 방향 = 공이 휘는 방향 [가로, 세로(아래 +)], g: 총알처럼 도는 정도(자이로), r: 화면에 보이는 회전 속도
 const PITCH_MOVE={
@@ -360,18 +308,16 @@ const PITCH_MOVE={
   fork:    {c:[69,26,79,36,80,133],t:.86,d:[0,-1],g:.3,r:.12,spin:'회전이 적음 · 앞에서 뚝 떨어짐'}};
 const PA_HOLD=1.4, PA_N=60;
 function paPt(c,u){const v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;return [a*64+b*c[0]+d*c[2]+e*c[4],a*22+b*c[1]+d*c[3]+e*c[5]]}
-const PA_SIDE_DROP=30; // 옆 그림의 릴리스 높이를 낮추는 값 (가로를 압축해서 그대로 두면 너무 높아 보임)
-const paSide=(u,y)=>[16+u*128,y+(1-u)*PA_SIDE_DROP]; // 옆 그림: 왼쪽 마운드 → 오른쪽 홈플레이트, 도착 높이는 포수 시점과 같은 값
-// 실밥: 테니스공 곡선(구면 위 8자), 회전축 둘레로 돌려 앞면만 그림
+const PA_SIDE_DROP=30;
+const paSide=(u,y)=>[16+u*128,y+(1-u)*PA_SIDE_DROP];
 const PA_SEAM=Array.from({length:96},(_,i)=>{const t=i/96*2*Math.PI,a=.7,b=.3;return [a*Math.cos(t)+b*Math.cos(3*t),a*Math.sin(t)-b*Math.sin(3*t),2*Math.sqrt(a*b)*Math.sin(2*t)]});
 function paSeam(m,ang,R,side){
-  // m.spin3: 직접 던져 보기이 회전축 세 방향을 그대로 넘길 때 (js/lab.js)
   const d=Math.hypot(...m.d)||1, w=m.spin3!=null?[-m.d[1],m.d[0],m.spin3]:[-m.d[1]/d*(1-m.g),m.d[0]/d*(1-m.g),m.g], n=Math.hypot(...w)||1, k=w.map(x=>x/n);
   const C=Math.cos(ang),S=Math.sin(ang);
-  const rot=p0=>{const p=[p0[0]*.8-p0[2]*.6,p0[1],p0[0]*.6+p0[2]*.8]; // 보기 좋게 살짝 비튼 기본 자세
+  const rot=p0=>{const p=[p0[0]*.8-p0[2]*.6,p0[1],p0[0]*.6+p0[2]*.8];
     const kp=k[0]*p[0]+k[1]*p[1]+k[2]*p[2],x=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];
     const q=p.map((v,i)=>v*C+x[i]*S+k[i]*kp*(1-C));
-    return side?[q[2],q[1],q[0]]:q}; // 옆 그림: 1루 쪽에서 본 모습 (포수 쪽 = 오른쪽)
+    return side?[q[2],q[1],q[0]]:q};
   let path='',on=false;
   PA_SEAM.concat([PA_SEAM[0]]).forEach(p=>{const [x,y,z]=rot(p);if(z>0){path+=(on?'L':'M')+(x*R).toFixed(2)+' '+(y*R).toFixed(2);on=true}else on=false});
   return path;
@@ -400,11 +346,10 @@ function pitchAnim(id,name){
     <figcaption><svg class="pa-spin" viewBox="-12 -12 24 24" aria-hidden="true">${paBall(10.5)}</svg><span>${m.spin}</span><span class="pa-hint" aria-hidden="true"><svg class="pa-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pa-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.5v5.5h-5.5z"/></svg></span></figcaption>
   </figure>`;
 }
-// 처음엔 던지기 전 모습으로 멈춰 있고, 크림색 상자를 누르면 한 번 던짐 (다시 누르면 처음부터). 다른 화면으로 가면 저절로 멈춤
 let paRaf=0;
 function pitchAnimStart(){
   const figs=[...document.querySelectorAll('.pb-anim')]; if(!figs.length) return;
-  const SPIN_END=PA_HOLD; // 도착 뒤 SPIN_END초 더 돌다 멈춤
+  const SPIN_END=PA_HOLD;
   const st=figs.map(f=>{const m=PITCH_MOVE[f.dataset.pitch],P=Array.from({length:PA_N+1},(_,i)=>paPt(m.c,i/PA_N));
     return {f,m,P,S:P.map((p,i)=>paSide(i/PA_N,p[1])),v:f.querySelector('.pa-v'),s:f.querySelector('.pa-s'),b:f.querySelector('.pa-spin'),t0:null}});
   const ball=(svg,x,y,R,ang,m,side)=>{const g=svg.querySelector('.pa-b'),d=paSeam(m,ang,R*.98,side);
@@ -433,21 +378,16 @@ function pbGroups(items,card,item){
   const gs=[];items.forEach(i=>{let g=gs.find(x=>x.n===i.g);if(!g)gs.push(g={n:i.g,a:[]});g.a.push(i)});
   return gs.map(g=>`<h2 class="pb-gh">${g.n}</h2>`+g.a.map(i=>pbCard(i,item)).join('')).join('');
 }
-// 위치 화면: 작전과 예외 상황을 바로 펼쳐서 보여 줌
 function pbSpotPage(k){
   const o=PB_SPOTS.find(x=>x.k===k);if(!o){location.hash='#/playbook';return}
   const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?`<h2 class="pb-gh">${lab}</h2>`+a.map(i=>pbCard(i)).join(''):''};
   if(k==='park'){loadPF();page('구장 분석',parkHtml()+part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});return}
   page(o.t,part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});
 }
-/* [PB-09] 구장 분석 (플레이북 야구장 그림의 '구장' 이름표 → #/playbook/at/park)
-   - 홈구장 지도: assets/korea-map.svg 위에 구장 위치(점)와 구단 유니폼. 누르면 아래에서 규격 창이 올라옴
-   - 담장 거리 겹쳐 보기: 구장을 골라 [좌, 좌중간, 중앙, 우중간, 우] 거리를 겹쳐 그림. 좌·중·우만 공개된 구장은 점선
-   - 득점 파크팩터: data/park_factors.json. 큐런이 계산해 둔 값, 식은 js/metrics.js park.pf_r. 화면은 저장된 값만 보여 줌
-   규격 값은 js/data.js PARK_INFO (출처 포함, 모르는 값은 null → '–' / '확인 중') */
+/* 규격 값은 js/data.js PARK_INFO (모르는 값은 null). 파크팩터는 큐런 계산값, 식은 js/metrics.js park.pf_r */
 let PF=null; // null: 불러오는 중, false: 불러오지 못함
 function loadPF(){
-  if(loadPF.p||typeof getJSON==='undefined')return; // 이 주소로 바로 들어오면 real.js가 받은 뒤 다시 그릴 때 불러옴
+  if(loadPF.p||typeof getJSON==='undefined')return;
   loadPF.p=getJSON('park_factors.json').then(d=>{PF=d&&d.parks&&Object.keys(d.parks).length?d:false}).catch(()=>{PF=false})
     .finally(()=>{if(location.hash.startsWith('#/playbook/at/park')){const y=scrollY;route();scrollTo(0,y)}});
 }
@@ -456,10 +396,10 @@ PK_MAP.s=PK_MAP.w/((129.7-PK_MAP.lon0)*PK_MAP.k);
 const pkXY=([la,lo])=>[(lo-PK_MAP.lon0)*PK_MAP.k*PK_MAP.s,(PK_MAP.lat1-la)*PK_MAP.s];
 const PK_DIR=['좌','좌중','중','우중','우'];
 const pkColor=p=>(TEAMS.find(t=>t.code===p.t[0])||{}).color||'#111';
-const pkCan=p=>!!(p.d[0]&&p.d[2]&&p.d[4]); // 겹쳐 보기: 좌·중·우 거리는 있어야 그림
+const pkCan=p=>!!(p.d[0]&&p.d[2]&&p.d[4]);
 let PK_SEL=['잠실','대구'];
 function pkBar(v,c){
-  const w=v==null?0:Math.min(50,Math.abs(v-100)); // 막대 반쪽 = 50점 차이
+  const w=v==null?0:Math.min(50,Math.abs(v-100));
   return `<span class="pk-bar"><i class="pk-mid"></i>${v==null?'':`<i class="pk-v" style="${v>=100?'left':'right'}:50%;width:${w}%;background:${c}"></i>`}</span>`;
 }
 function pkMapHtml(){
@@ -493,7 +433,7 @@ const pfYears=()=>[...new Set(Object.values(PF.parks).flatMap(v=>v.years))].sort
 function pkPfHtml(){
   if(PF===null) return '<p class="muted">파크팩터 불러오는 중…</p>';
   if(PF===false) return '<p class="muted">파크팩터 불러오지 못함</p>';
-  const rows=PARK_INFO.filter(p=>PF.parks[p.n]).sort((a,b)=>PF.parks[b.n].pf_r-PF.parks[a.n].pf_r), used=pfYears(); // used: 실제로 계산에 들어간 시즌
+  const rows=PARK_INFO.filter(p=>PF.parks[p.n]).sort((a,b)=>PF.parks[b.n].pf_r-PF.parks[a.n].pf_r), used=pfYears();
   const short=rows.filter(p=>PF.parks[p.n].years[0]>used[0]), wait=PF.waiting||[];
   return `<div class="card">${rows.map(p=>{const v=PF.parks[p.n];return `<button type="button" class="pk-rk" onclick="pkOpen('${p.n}')"><span class="pk-rn">${p.n}${short.includes(p)?'<sup>*</sup>':''}</span>${pkBar(v.pf_r,pkColor(p))}<b>${v.pf_r}</b></button>`}).join('')}
     <p class="muted pk-cap">100 = 리그 평균 · 크면 점수가 많이 나는 구장, 작으면 적게 나는 구장${short.map(p=>{const y=PF.parks[p.n].years;return ` · * ${p.n}: ${y[0]}년부터 ${y.length}시즌 (구장이 바뀐 해부터)`}).join('')}${wait.map(n=>` · ${n}: 새 구장이라 홈경기 30경기 뒤부터 표시`).join('')}</p></div>`;
@@ -523,7 +463,7 @@ function pkOpen(n){
 function pkClose(){document.querySelectorAll('.pk-dim,.pk-sheet').forEach(e=>e.remove())}
 addEventListener('keydown',e=>{if(e.key==='Escape')pkClose()});
 addEventListener('hashchange',pkClose);
-// [PB-08] 내 키로 보는 스트라이크존: KBO ABS는 타자 키에 비례해 존 위·아래를 정함 (좌우는 키와 상관없이 같음)
+// 내 키로 보는 스트라이크존: KBO ABS는 타자 키에 비례해 존 위·아래를 정함 (좌우는 키와 상관없이 같음)
 // 2026 시즌 값(2025년과 같음): 위 = 키의 55.75%, 아래 = 키의 27.04%, 좌우 폭 47.18cm(홈플레이트 43.18cm + 양쪽 2cm)
 // 판정: 홈플레이트 중간면과 끝면 두 곳에서 모두 존을 지나야 스트라이크
 const ABS_ZONE={top:.5575,bot:.2704,w:47.18,base:'2026 시즌 KBO 기준'};
@@ -534,20 +474,15 @@ function pbZone(){
     <p id="pbz-t" class="pbz-t"></p>
     <p class="muted pbz-src">${ABS_ZONE.base} · 위 키의 ${(ABS_ZONE.top*100).toFixed(2)}%, 아래 ${(ABS_ZONE.bot*100).toFixed(2)}% · 좌우 ${ABS_ZONE.w}cm</p></div>`;
 }
-/* 타자 픽토그램: 관절을 실제 3차원 위치(cm)로 잡고 존과 같은 시점(pr)으로 투영 → 몸·팔·배트의 앞뒤가 맞음. 플레이북 스트라이크존과 게임 '스트라이크? 볼?'(js/umpire.js)이 같이 씀
-   우타자: 홈플레이트 왼쪽 타석에서 플레이트(오른쪽)를 보고 섬. 오른쪽 어깨·뒷발이 포수 쪽(보는 사람 쪽), 왼발이 투수 쪽
-   돌려주는 값: 뒤에서 앞 순서로 그릴 조각. w가 있으면 그 굵기의 선, 없으면 채운 모양 */
 function batterParts(h,pr){
   const f=n=>n.toFixed(1), sc=h/175, J=(x,yy,z)=>pr(-80+x*sc, yy*h, 20+z*sc).map(f).join(' ');  // x: 플레이트 쪽 +, yy: 키 비율, z: 투수 쪽 +
   const seg=(w,...q)=>({w:w*sc,d:'M'+q.map(v=>J(...v)).join(' L')});
   const [cx,cy]=pr(-80+7*sc,.885*h,20-1*sc), r=10.5*sc, R=r*1.08, yb=cy-r*.25;
   return[
-    // 팔: 먼 쪽(왼)팔은 가슴 앞을 지나 팔꿈치가 플레이트 쪽으로, 가까운 쪽(오른)팔은 팔꿈치를 포수 쪽 뒤로 듦. 두 손은 오른쪽 어깨 위에서 배트를 잡음
     seg(14,[-2,.47,9],[10,.265,22],[2,.035,27]),
     seg(8.5,[5,.735,12],[20,.645,-2],[-3,.81,-20]),
     seg(26,[-4,.48,1],[4,.735,0]),
     {d:`M${f(cx-r)} ${f(cy)} A${f(r)} ${f(r)} 0 1 0 ${f(cx+r)} ${f(cy)} A${f(r)} ${f(r)} 0 1 0 ${f(cx-r)} ${f(cy)} Z`},
-    // 타자 헬멧: 머리를 덮는 둥근 윗부분 + 투수 쪽 챙, 경계는 흰 선
     {d:`M${f(cx-R)} ${f(yb)} A${f(R)} ${f(R)} 0 0 1 ${f(cx+R)} ${f(yb)} L${f(cx+R+r*.75)} ${f(yb+r*.05)} Q${f(cx+R+r*.85)} ${f(yb+r*.32)} ${f(cx+R)} ${f(yb+r*.3)} L${f(cx-R)} ${f(yb+r*.3)} Z`},
     {k:'pbz-helm-line',w:1.2,d:`M${f(cx-R)} ${f(yb+r*.32)} L${f(cx+R+r*.6)} ${f(yb+r*.32)}`},
     seg(14,[-4,.47,-6],[8,.265,-20],[-2,.035,-26]),
@@ -556,7 +491,6 @@ function batterParts(h,pr){
 }
 function pbZoneDraw(){
   const inp=document.getElementById('pbz-h');if(!inp)return;
-  // 포수 뒤 왼쪽 위에서 비스듬히 본 입체 그림(우타자 기준). 1cm = 1칸, 투수 쪽(깊이)은 오른쪽 위로 비스듬히
   const h=+inp.value, Z=ABS_ZONE, CX=178, G=232;
   const pr=(X,Y,Zd)=>[CX+X+Zd*.62, G-Y-Zd*.38];      // Zd: 홈플레이트 뒤 끝에서 투수 쪽으로 cm
   const pt=(X,Y,Zd)=>pr(X,Y,Zd).map(v=>v.toFixed(1)).join(' ');
@@ -565,7 +499,6 @@ function pbZoneDraw(){
   const edge=(X,Y)=>`M${pt(X,Y,43.18)} L${pt(X,Y,0)}`;
   const plate=`<path class="pbz-plate3" d="M${pt(-21.59,0,43.18)} L${pt(21.59,0,43.18)} L${pt(21.59,0,21.59)} L${pt(0,0,0)} L${pt(-21.59,0,21.59)} Z"/>`;
   const man=`<g class="pbz-man">${batterParts(h,pr).map(p=>p.w?`<path class="${p.k||'pbz-limb'}" style="stroke-width:${p.w.toFixed(1)}" d="${p.d}"/>`:`<path d="${p.d}"/>`).join('')}</g>`;
-  // 비교용 물건: 실제 크기의 보통 의자(좌판 높이 약 45cm, 등받이 위 약 85cm), 홈플레이트 오른쪽
   const cp=(X,Y,Zd)=>pt(X,Y,Zd), c0=50;
   const chair=`<g class="pbz-obj">
     <path d="M${cp(c0,0,18)} L${cp(c0,45,18)} M${cp(c0+40,0,18)} L${cp(c0+40,45,18)} M${cp(c0,0,50)} L${cp(c0,45,50)} M${cp(c0+40,0,50)} L${cp(c0+40,85,50)} M${cp(c0,45,50)} L${cp(c0,85,50)}"/>
@@ -573,8 +506,7 @@ function pbZoneDraw(){
     <path class="pbz-seat" d="M${cp(c0,62,50)} L${cp(c0+40,62,50)} L${cp(c0+40,85,50)} L${cp(c0,85,50)} Z"/>
     <text class="pbz-gt off" x="${pr(c0+20,85,50)[0]}" y="${(pr(0,85,50)[1]-20).toFixed(1)}" text-anchor="middle"><tspan>보통 의자</tspan><tspan x="${pr(c0+20,85,50)[0]}" dy="12">앉는 높이 45cm</tspan></text>
   </g>`;
-  // 존 위·아래 높이를 타자 쪽으로 잇는 점선
-  const [zlx,zty]=pr(-hw,top,21.59), zby=pr(-hw,bot,21.59)[1]; // 타자와 같은 깊이인 중간면에 맞춤
+  const [zlx,zty]=pr(-hw,top,21.59), zby=pr(-hw,bot,21.59)[1];
   const guide=`<path class="pbz-guide" d="M4 ${zty.toFixed(1)} H${zlx.toFixed(1)} M4 ${zby.toFixed(1)} H${zlx.toFixed(1)}"/>
     <text class="pbz-gt" x="4" y="${(zty-4).toFixed(1)}">키의 ${(Z.top*100).toFixed(2)}%</text>
     <text class="pbz-gt" x="4" y="${(zby-4).toFixed(1)}">키의 ${(Z.bot*100).toFixed(2)}%</text>`;
@@ -587,12 +519,9 @@ function pbZoneDraw(){
     <rect class="pbz-pl on" x="222" y="10" width="12" height="10"/><text class="pbz-tag3" x="239" y="19">중간면·끝면 판정</text>
     <rect class="pbz-pl off" x="222" y="26" width="12" height="10"/><text class="pbz-tag3 off" x="239" y="35">앞면 판정 안 함</text>`;
   document.getElementById('pbz-v').textContent=h+'cm';
-  const d=(top-bot);
   document.getElementById('pbz-t').innerHTML=`땅에서 <b>${bot.toFixed(1)}~${top.toFixed(1)}cm</b> 높이, 존 높이 <b>${(top-bot).toFixed(1)}cm</b>. 공이 <b>중간면과 끝면 두 곳 모두</b>에서 이 높이 안을 지나야 스트라이크`;
 }
-/* [PB-10] 분석 글 (글은 js/analysis.js). 첫 화면엔 최신 글 2개까지 최신순으로, 3개부터 '전체 보기' */
 const anSorted=()=>[...ANALYSES].sort((a,b)=>b.date.localeCompare(a.date));
-// 카드는 질문(q). 누르면 그 자리에서 답(a)과 근거 한 줄(more)이 먼저 나오고, 글은 그 아래 링크로. 셋 다 글에 있는 내용만 씀
 const anCard=a=>`<details class="an"><summary><span class="an-tx"><span class="an-k">${a.season} 시즌 기준</span><b>${a.q}</b><span class="an-d">답 보기</span></span>${a.thumb?`<span class="an-th" aria-hidden="true">${a.thumb}</span>`:''}</summary><div class="an-a"><b>${a.a}</b><p>${a.more}</p><a href="#/playbook/analysis/${a.id}">분석 글 ‘${a.title}’ 읽기 ›</a></div></details>`;
 function anSlot(){
   const l=anSorted();if(!l.length)return'';
@@ -603,8 +532,6 @@ function anPage(id){
   const a=ANALYSES.find(x=>x.id===id);
   page('큐런 분석',`<article class="an-post"><span class="an-k">${a.season} 시즌 기준 · ${a.date.replaceAll('-','.')}</span><h2>${a.title}</h2><p class="an-lead">${a.lead}</p>${a.body}</article>`,{tab:'playbook',back:true});
 }
-/* [PB-11] 구종 화면 (#/playbook/pitch, #/playbook/pitch/구종): 구종별 탭 하나에 궤적 애니메이션과 설명, 그 아래 직접 던져 보기(js/lab.js)
-   탭을 누르면 설명과 던져 보기의 공이 함께 바뀜. 예전 실험실 주소(#/playbook/lab)로 들어오면 같은 화면을 열고 던져 보기 자리로 내려 줌 */
 function pitchPage(id,toLab){
   const items=PLAYBOOK.pitch.items;let cur=items.find(i=>i.id===id)||items[0];
   page(PLAYBOOK.pitch.title,`<div class="pt"><div class="lab-types" role="group" aria-label="구종 고르기">${items.map(i=>`<button type="button" class="chip" data-pt="${i.id}">${i.name.split(' (')[0]}</button>`).join('')}</div>
@@ -615,7 +542,7 @@ function pitchPage(id,toLab){
     pitchAnimStart();
     box.querySelectorAll('[data-pt]').forEach(b=>{const on=b.dataset.pt===cur.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
       if(on){const row=b.parentNode;row.scrollLeft=b.offsetLeft-(row.clientWidth-b.offsetWidth)/2}})};
-  const keep=()=>history.replaceState(history.state,'','#/playbook/pitch/'+cur.id); // 새로고침·공유해도 고른 구종 그대로
+  const keep=()=>history.replaceState(history.state,'','#/playbook/pitch/'+cur.id);
   box.querySelector('.lab-types').onclick=e=>{const b=e.target.closest('[data-pt]');if(!b)return;cur=items.find(i=>i.id===b.dataset.pt);show();lab.pick(cur.id);keep()};
   show();
   if(toLab){keep();requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('pt-throw')?.scrollIntoView()))}
@@ -624,44 +551,36 @@ function playbook(sec,item){
   if(sec==='at') return pbSpotPage(item);
   if(sec==='analysis') return anPage(item);
   if(sec==='pitch'||sec==='lab') return pitchPage(item,sec==='lab');
-  if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
-    const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title}))).sort((a,b)=>(a.rank??99)-(b.rank??99)); // [PB-05] rank: 사이트를 만들 때 참고한 중요도 순 (1이 맨 위 큰 글)
+  if(!sec){
+    const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title}))).sort((a,b)=>(a.rank??99)-(b.rank??99));
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
-    // [UX-04] 준비 중인 칸은 숨김 (자료가 없으면 제목째 빼고, 항목이 없는 분류도 목록에서 뺌)
     page('플레이북',pbField()+anSlot()+pbZone()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<details class="fold pb-more"><summary><b>영어 자료 ${feed.length-1}개 더 보기</b></summary><div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div></details>`:'')+`
       <h2>용어·개념 정리</h2>
       <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&k!=='rare'&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});pbZoneDraw();
     return;
   }
-  const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
+  const s=PLAYBOOK[sec];
   page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}<p style="margin:6px 0 0">${i.body}</p></div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
     '',{tab:'playbook',back:true});
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
 
-/* 구단 순서: 한글 가나다 → 영문 abc */
 const teamOrder=()=>[...TEAMS].sort((a,b)=>{const h=t=>/^[가-힣]/.test(t.name)?0:1;return h(a)-h(b)||a.name.localeCompare(b.name,'ko')});
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* [UX-09] 오른쪽 위 공유 버튼 */
 $menu.onclick=shareHere;
 function shareHere(){
   const url=location.href,title=document.title;
-  if(navigator.share){navigator.share({title,url}).catch(()=>{});return} // 휴대폰: 카톡·문자 등 공유 창
+  if(navigator.share){navigator.share({title,url}).catch(()=>{});return}
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>shareToast('링크 복사됨'),()=>shareToast('복사 실패 · 주소창에서 복사하기'));
 }
 function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=document.createElement('div');el.id='share-toast';document.body.appendChild(el)}
   el.textContent=t;el.classList.add('on');clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 
-/* ---------- 게임 ---------- */
-// [PLAY-01] 게임 탭. 칸마다 게임 하나: js/minigame.js(타이밍 타격), js/umpire.js(스트라이크? 볼?), js/numball.js(숫자야구). 경기 일정은 games
 function play(){page('게임','<div id="play"><section id="g-bat"></section><section id="g-ump"></section><section id="g-num"></section></div><h2>플레이북에서 놀기</h2>'+Lab.card(),{tab:'play'});
   window.mountMinigame?.();window.mountUmpire?.();window.mountNumball?.()}
 
-/* ---------- 더보기 ---------- */
-// [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.
-// 같은 탭에서 새로고침하거나 화면을 옮겨 다니는 건 다시 세지 않아요(탭을 새로 열면 1회). 초기화 없이 계속 쌓여요.
 // 실제 주소(qrunkbo.com)를 사람이 연 것만 세요. 내 컴퓨터·점검용 주소와 자동 브라우저(navigator.webdriver)는 숫자를 읽기만 해요.
 const VIEWS_API='https://abacus.jasoncameron.dev';
 let viewCount=null;
@@ -680,12 +599,12 @@ function mdHtml(t){
     .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   let out='',lv=0;const close=n=>{while(lv>n){out+='</ul>';lv--}};
   let tb=null;const endTb=()=>{if(tb){out+=`<div class="card scroll md-tb"><table>${tb.join('')}</table></div>`;tb=null}};
-  let sl=null; // [MORE-15] '::: 넘기기' ~ ':::' 사이: 그림 한 줄마다 카드 한 장, 옆으로 넘기기 (서비스 소개 주요 기능)
+  let sl=null; // '::: 넘기기' ~ ':::' 사이: 그림 한 줄마다 카드 한 장, 옆으로 넘기기 (서비스 소개 주요 기능)
   for(const line of t.split('\n')){
     if(sl){if(line.trim()===':::'){out+=sl.fold!=null?`<details class="md-fold"><summary>${inl(sl.fold)}</summary>${mdHtml(sl.join('\n'))}</details>`:mdSlides(sl,mdHtml);sl=null}else sl.push(line);continue}
     if(line.trim()==='::: 넘기기'){close(0);endTb();sl=[];continue}
     if(/^::: 접기 /.test(line.trim())){close(0);endTb();sl=[];sl.fold=line.trim().slice(7);continue} // '::: 접기 제목' ~ ':::': 눌러야 펼쳐지는 칸
-    if(/^\|.*\|\s*$/.test(line)){ // 표: | 칸 | 칸 | (둘째 줄 |---| 는 구분선)
+    if(/^\|.*\|\s*$/.test(line)){
       const c=line.trim().slice(1,-1).split('|').map(x=>x.trim());
       if(c.every(x=>/^:?-+:?$/.test(x)))continue;
       const tag=tb?'td':'th';(tb=tb||[]).push(`<tr>${c.map(x=>`<${tag}>${inl(x)}</${tag}>`).join('')}</tr>`);continue}
@@ -693,10 +612,10 @@ function mdHtml(t){
     const m=line.match(/^(\s*)- (.*)$/);
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
-    const IMG=/!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)/g; // [MORE-14] 그림만 있는 줄: ![설명](assets/…). 한 줄에 여러 개면 나란히
+    const IMG=/!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)/g;
     if(line.trim()&&!line.replace(IMG,'').trim()){const ims=[...line.matchAll(IMG)].map(m=>`<img class="md-img${/doodle/.test(m[2])?' md-wm':''}" src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">`);
       out+=ims.length>1?`<div class="md-imgs">${ims.join('')}</div>`:ims[0];continue}
-    if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue} // 구분선: ---
+    if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue}
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
     else if(/^※ /.test(line)) out+=`<p class="md-sm">${inl(line)}</p>`; // ※ 로 시작하면 작은 글씨 안내
@@ -709,15 +628,14 @@ function mdSlides(lines,md){
   if(!cards.length)return'';
   return `<div class="ab-sl"><div class="ab-track">${cards.map(c=>`<div class="ab-card"><div class="ab-shot"><img src="${esc(c.src)}" alt="${esc(c.alt)}" loading="lazy"></div><div class="ab-tx">${md(c.tx.join('\n'))}</div></div>`).join('')}</div><div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(cards.length)}</div></div>`;
 }
-function abSlider(root){ // 넘기기 카드 아래 점: 지금 보이는 카드 표시
+function abSlider(root){
   root.querySelectorAll('.ab-sl').forEach(box=>{const tr=box.querySelector('.ab-track'),dots=[...box.querySelectorAll('.news-dots b')],cards=[...tr.children];
     const mark=()=>{const w=cards[0].offsetWidth+10,cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
     tr.addEventListener('scroll',mark,{passive:true});mark()});
 }
-// [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
 function mdFold(t,unit){
   const parts=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').split(/^## /m), intro=parts.shift().trim();
-  const secs=[],seen={}; // 같은 제목(날짜) 칸이 두 번 나오면 하나로 합침
+  const secs=[],seen={};
   for(const x of parts){const i=x.indexOf('\n'),h=(i<0?x:x.slice(0,i)).trim(),body=i<0?'':x.slice(i+1);
     if(seen[h])seen[h].body=seen[h].body.trimEnd()+'\n'+body;else secs.push(seen[h]={h,body})}
   const day=h=>(h.match(/^\d{4}-\d\d-\d\d/)||[''])[0];
@@ -725,8 +643,6 @@ function mdFold(t,unit){
   const cnt=b=>(b.match(/^- /gm)||[]).length;
   return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${typeof unit==='function'?(unit(x.h)?`<span>${unit(x.h)}</span>`:''):unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
 }
-// [MORE-12] 개발 기록 맨 위: 날짜별 PR 횟수 막대그래프. n = {'2026-12-23': 3, …} (null이면 불러오지 못함)
-// 첫 기록 날부터 오늘까지, 기록 없는 날도 0회로 자리를 둠
 function prChart(n){
   const head=s=>`<div class="prc"><div class="prc-h"><b>날짜별 PR 횟수</b><span>${s}</span></div>`;
   if(!n) return head('불러오지 못함')+'</div>';
@@ -735,7 +651,6 @@ function prChart(n){
   for(let c=Date.parse(ds[0]),end=Date.parse(last);c<=end;c+=864e5){const k=new Date(c).toISOString().slice(0,10);pts.push({x:`${+k.slice(5,7)}/${+k.slice(8)}`,v:n[k]||0})}
   return `${head(`지금까지 ${pts.reduce((a,p)=>a+p.v,0)}회`)}${lineChart(pts,{bar:true,compact:true,min:0,max:Math.max(1,...pts.map(p=>p.v)),fmt:v=>v+'회'})}</div>`;
 }
-// [MORE-07] 개발 기록 화면: 그래프는 pr_counts.json(배포할 때 scripts/pr_counts.py가 날짜와 횟수만 셈), 목록은 UPDATE.md(날짜별 주요 업데이트)
 function logPage(){
   page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   const get=(f,as)=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r[as]()});
@@ -744,7 +659,6 @@ function logPage(){
     box.innerHTML=prChart(n)+'<h2 class="log-info">주요 업데이트</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>');
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
-// [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요. 저장소에서 파일을 고치면 바로 반영돼요
 function aboutPage(){
   page('서비스 소개','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
@@ -754,25 +668,20 @@ function aboutPage(){
     abSlider(box);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
-/* [GAME-01] 경기 탭: 발표된 경기 일정(경기 시각 날씨 포함) + 구단별 주요 경기 */
-/* [UX-03] 개막 전에는 맨 위에 한 줄 안내(개막 D-day)만 */
 function offSeasonNote(){
   const today=kstToday(), ns=nextSeason(), opening=regOpening(ns);
   return opening&&today<opening?`<p class="off-note">${ns-1} 시즌 종료 · ${ns} 개막 <b>D-${Math.round((new Date(opening)-new Date(today))/864e5)}</b> (${mdDot(opening)})</p>`:'';
 }
-/* [GAME-07] 일정 기준일: 이 사이트의 일정은 자동으로 바뀌지 않아서, 언제 확인한 일정인지와 KBO 링크를 항상 같이 보여 줌 */
 const schedSrc=()=>{const S=REAL.schedule;return`<div class="note">${mdDot(S.asof)} 확인한 KBO 발표 일정 · 취소·시각 변경·결과는 <a href="${esc(S.source)}" target="_blank" rel="noopener">KBO 공식 일정</a>에서 확인</div>`};
 function games(){
   loadWx();
-  if(!dataOk()){page('경기',dataMsg('경기 일정'),{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
-  page('경기',`${offSeasonNote()}<h2>경기 일정</h2> <!-- [HOME-03] -->
+  if(!dataOk()){page('경기',dataMsg('경기 일정'),{tab:'games'});return}
+  page('경기',`${offSeasonNote()}<h2>경기 일정</h2>
     <div class="card" id="sched">${scheduleHtml()}</div>
     ${schedSrc()}
     ${legendHtml()}`,{tab:'games'});
 }
-/* [GAME-05] 구단 한 시즌 일정 (달력): 홈 관심 구단 카드를 누르면 열림.
-   발표된 일정에서 그 구단 경기만 골라 한 달씩 달력으로. 색칠한 칸은 홈, 흰 칸은 원정. 날짜를 누르면 아래에 그날 경기.
-   KBO는 잔여 경기를 시즌 중에 따로 발표해서, 144경기보다 적으면 그 사실만 알림 */
+/* KBO는 잔여 경기를 시즌 중에 따로 발표해서, 144경기보다 적으면 그 사실만 알림 */
 const TS={};
 function tsData(c,y){
   const g=REAL.schedule.games;
@@ -813,10 +722,6 @@ function tsDraw(){
       <span class="op">vs ${tlogo(o.op)}<b>${esc(team(o.op)?.name||o.op)}</b></span>
       <span class="rt">${esc(o.x.time||'')} · ${esc(o.x.stadium||'')}</span></div>`).join('')}</div>`:''}`;
 }
-/* [GAME-04] 구장 날씨: GitHub Actions(scraper/weather.py)가 기상청 단기예보 조회서비스로 받아 둔 data/weather.json.
-   시즌 중 낮에는 매시간, 그 밖에는 3시간마다 갱신. 경기 탭을 열 때만 불러와요.
-   - 구장 날씨 카드: 홈 구장 9곳의 지금 날씨 (기온·바람은 초단기실황, 하늘·강수확률은 이번 시간 예보)
-   - 경기 줄: 경기 시작 시각 예보 (3일 뒤까지). 고척은 돔이라 '돔 구장' */
 let WX=null; // null: 아직 안 불러옴, false: 못 불러옴
 function loadWx(){
   if(WX!==null||loadWx.p)return;
@@ -824,8 +729,8 @@ function loadWx(){
     .then(d=>{WX=d&&d.parks?d:false;if(location.hash.startsWith('#/games')){const y=scrollY;route();scrollTo(0,y)}});
 }
 const WX_PARKS=['잠실','문학','고척','수원','대전','대구','광주','창원','사직'];
-const kstNow=()=>new Date(Date.now()+9*3600e3); // 보는 사람이 해외에 있어도 한국 시간 기준
-const wxKey=d=>d.toISOString().slice(0,13).replace(/[-T]/g,''); // 'YYYYMMDDHH' (kstNow 값 기준)
+const kstNow=()=>new Date(Date.now()+9*3600e3);
+const wxKey=d=>d.toISOString().slice(0,13).replace(/[-T]/g,'');
 function wxIcon(sky,pty,hour){
   if(pty==1||pty==5)return'🌧️'; if(pty==2||pty==6)return'🌨️'; if(pty==3||pty==7)return'❄️'; if(pty==4)return'🌦️';
   const night=hour<6||hour>=19;
@@ -852,66 +757,62 @@ function wxCardHtml(){
     if(p.dome)return`<div class="wx-row"><span class="pk">${name}</span><span class="wx-dome">돔 구장 · 날씨 영향 없음</span></div>`;
     const h=p.h?.[key];if(!h)return'';
     any=true;
-    const n=p.now&&p.now.tmp!=null&&key-p.now.at<=2?p.now:null; // 실황은 2시간 안의 것만
+    const n=p.now&&p.now.tmp!=null&&key-p.now.at<=2?p.now:null;
     const [ht,sky,hp,pop,hw,hv]=h, tmp=n?n.tmp:ht, pty=n&&n.pty!=null?n.pty:hp, wsd=n&&n.wsd!=null?n.wsd:hw, vec=n&&n.vec!=null?n.vec:hv;
     return`<div class="wx-row"><span class="pk">${name}</span><span class="ic" title="${WX_PTY[pty]||WX_SKY[sky]||''}">${wxIcon(sky,pty,hour)}</span><span class="t">${Math.round(tmp)}°</span><span class="r${pop>=60?' hi':''}">${pop??'-'}%</span><span class="w">${wxDir(vec)} ${wsd!=null?Math.round(wsd):'-'}</span></div>`;
   }).join('');
-  if(!any)return''; // 받아 둔 예보가 너무 오래됐으면 숨김
+  if(!any)return'';
   const u=WX.updated?.match(/\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)/);
   return`${head}<div class="card wx-card"><div class="wx-head"><span>구장</span><span></span><span>기온</span><span>강수확률</span><span>바람(m/s)</span></div>${rows}</div>
     <div class="note">기상청 단기예보${u?` · ${+u[1]}월 ${+u[2]}일 ${u[3]} 갱신`:''}</div>`;
 }
-/* [GAME-02] 2026 구단별 주요 경기: 최종 순위 순, 누르면 TVING 하이라이트(유튜브) 새 탭 */
 function legendHtml(){
-  const st=REAL?.standings?.season===2026?REAL.standings.rows:[], rank=c=>{const i=st.findIndex(x=>x.team===c);return i<0?99:i}; // 2026 최종 순위 순
+  const st=REAL?.standings?.season===2026?REAL.standings.rows:[], rank=c=>{const i=st.findIndex(x=>x.team===c);return i<0?99:i};
   const rows=[...LEGEND_GAMES].sort((a,b)=>rank(a.team)-rank(b.team)).map(g=>
     `<a class="lg-row" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener">${jersey(g.team)}<span class="lg-tx"><b>${esc(g.title)}</b><small>${team(g.team).name} · ${g.date}</small></span><span class="lg-play" aria-label="하이라이트 보기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span></a>`).join('');
   return `<h2>2026 구단별 주요 경기</h2><div class="card">${rows}</div><div class="note">영상: TVING 공식 유튜브 · 2026 최종 순위 순</div>`;
 }
 function more(sub,arg){
-  if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
+  if(!sub){
     page('더보기',`<div class="card list">
       <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
       <a class="row" href="#/more/fav"><span>관심 구단 설정</span></a></div>
-      <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
+      <div class="section-h">관련 사이트</div>
       <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>
-      <div class="section-h">기타</div> <!-- [MORE-07] -->
+      <div class="section-h">기타</div>
       <div class="card list"><a class="row" href="#/more/about"><span>서비스 소개</span></a><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
-      <footer class="site-foot"> <!-- [MORE-06] -->
+      <footer class="site-foot">
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
         <p>순위·일정 출처: KBO 공식 홈페이지</p>
         <p>문의 <a href="mailto:qrunkbo@gmail.com">qrunkbo@gmail.com</a></p>
-        <a class="fb-btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><b>피드백 구글폼(익명)</b></a> <!-- [MORE-08] -->
+        <a class="fb-btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><b>피드백 구글폼(익명)</b></a>
         <p id="view-count" class="view-count">${viewCount!=null?`누적 조회수 ${viewCount.toLocaleString('ko-KR')}`:''}</p>
       </footer>`,{tab:'more'});
-  }else if(sub==='avatar'){ // [MORE-02] 아바타 화면을 안에 띄움(하단 탭바 유지)
+  }else if(sub==='avatar'){
     page('아바타 설정',`<iframe class="avatar-frame" src="아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
-  }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로
+  }else if(sub==='fav'){
     const f=fav.get();
     page('관심 구단',`<h2>관심 구단</h2><div class="chips">${teamOrder().map(t=>`<button class="chip tc ${f.teams.includes(t.code)?'on':''}" data-ink="t:${t.code}" style="--c:${t.color}" onclick="fav.toggle('teams','${t.code}');more('fav')">${t.name}</button>`).join('')}</div>
       <div class="fav-act"><button class="btn-reset" ${f.teams.length?'':'disabled'} onclick="favReset()">초기화</button><a class="btn-ok" href="#/home">확인</a></div>
       <div class="note">이 브라우저에만 저장(로그인 없음). 홈 화면 맨 위에 표시</div>`,{tab:'more',back:true});
-  }else if(sub==='homepages'){ // [MORE-05] 유니폼을 누르면 그 구단 공식 홈페이지 (새 창)
+  }else if(sub==='homepages'){
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener">${jersey(t.code,'',true)}<b>${t.full}</b></a>`).join('')}</div>`,{tab:'more',back:true});
-  }else if(sub==='about'){ // [MORE-11] 서비스 소개(NOTICES.md)
+  }else if(sub==='about'){
     aboutPage();
-  }else if(sub==='log'){ // [MORE-07]
+  }else if(sub==='log'){
     logPage();
   }else notFound();
 }
 
-/* [UX-11] 찾는 화면 없음: 없는 주소, 화면 오류, 사이트 밖 없는 파일(404.html이 이리로 보냄) 모두 이 화면 하나.
-   사이트 로고 + 홈으로 가기만 */
 function notFound(){
   page('찾는 화면 없음',`<div class="lost"><img class="lost-logo" src="assets/qrun-doodle.svg" alt="Qrun">
     <a class="btn-ok" href="#/home">홈으로 가기</a></div>`,{back:true});
 }
-/* ---------- 라우터 ---------- */
 function route(){
   const [, a='home', b, c, d, e]=(location.hash||'#/home').split('/');
   window.scrollTo(0,0);
-  try{ // [UX-11] 없는 주소·화면 오류는 빈 화면 대신 '찾는 화면 없음'으로 (오류가 바깥까지 번지면 맨 위 배지가 '불러오기 실패'로 잘못 바뀌어요)
-  if(window.pcPage&&pcPage(a||'home',b,c,d,e)); // [PC-01] PC 전용 화면이 있으면 그걸로, 없으면 아래 지금 화면
+  try{ // 오류가 바깥까지 번지면 맨 위 배지가 '불러오기 실패'로 잘못 바뀜
+  if(window.pcPage&&pcPage(a||'home',b,c,d,e));
   else if(a==='home') home();
   else if(a==='games') b==='team'?teamSched(c,d):b?notFound():games();
   else if(a==='playbook') (b==='analysis'?!ANALYSES.length||c&&!ANALYSES.some(x=>x.id===c):b==='lab'?!Lab.has(c):b&&b!=='at'&&!PLAYBOOK[b])?notFound():playbook(b,c);
@@ -920,7 +821,7 @@ function route(){
   else notFound();
   }catch(err){console.error(err);notFound()}
 }
-// [UX-10] 탭·페이지를 옮기면 항상 맨 위부터. 브라우저가 예전 스크롤을 되살리거나, 휴대폰 관성 스크롤이 남는 경우까지 그린 뒤 한 번 더 맨 위로
+// 브라우저가 예전 스크롤을 되살리거나 휴대폰 관성 스크롤이 남는 경우가 있어, 그린 뒤 한 번 더 맨 위로
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{navTrack();route();requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}))});
 route();

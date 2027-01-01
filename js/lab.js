@@ -1,8 +1,4 @@
-/* [LAB-01] 직접 던져 보기: 플레이북 구종 화면(js/app.js pitchPage)의 아래 칸. 구속과 회전을 바꿔 던지면 공의 길을 계산해서 그림
- * - 계산식과 상수는 js/metrics.js의 pitch, 구종별 MLB 평균은 js/data.js의 PITCH_AVG. 화면에 나오는 거리·시간은 큐런 계산값
- * - 좌표(m): x = 1루 쪽(+), y = 홈플레이트에서 투수 쪽, z = 위. 오른손 투수를 포수 뒤에서 본 모습
- * - 회전 없는 공이 존 가운데로 가는 방향을 먼저 찾고 같은 방향으로 던짐. 그 공과 벌어진 거리가 회전으로 휜 거리
- * - 미션 성공은 이 브라우저에만 저장. 구종 탭의 공을 그대로 던지면 세지 않음 */
+/* 좌표(m): x = 1루 쪽(+), y = 홈플레이트에서 투수 쪽, z = 위. 오른손 투수를 포수 뒤에서 본 모습. 계산식과 상수는 js/metrics.js의 pitch */
 const Lab=(()=>{
   const M=METRICS.pitch, C=M.const, HOME=.43, REL={x:-.55,y:16.76,z:1.8}, GOAL={x:0,z:.725}, RAD=Math.PI/180; // HOME: 홈플레이트 앞면, REL: 공을 놓는 곳, GOAL: 회전 없는 공이 닿는 곳
   const K=.5*C.air*Math.PI*C.radius**2/C.mass;
@@ -59,24 +55,23 @@ const Lab=(()=>{
     const box=document.getElementById('lab');if(!box)return;
     prepare();
     const $=s=>box.querySelector(s),front=$('.lab-front'),side=$('.lab-side'),dial=$('.lab-dial'),won=store.get();
-    const S={kmh:0,rpm:0,act:0,dir:0,type:null,slow:true,u:1,ang:.6,r:null,hit:0};let raf=0,back=null,first='fastball'; // first: 탭에서 고른 구종
+    const S={kmh:0,rpm:0,act:0,dir:0,type:null,slow:true,u:1,ang:.6,r:null,hit:0};let raf=0,back=null,first='fastball';
 
-    /* 그리기 */
     function fit(c){const d=Math.min(window.devicePixelRatio||1,3),w=c.clientWidth,h=c.clientHeight,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h,d]}
     const at=(P,t)=>{let i=Math.min(P.length-1,Math.max(1,Math.round(t/.002)));while(i<P.length-1&&P[i][0]<t)i++;const a=P[i-1],b=P[i],f=Math.min(1,Math.max(0,(t-a[0])/((b[0]-a[0])||1)));return[1,2,3].map(k=>a[k]+(b[k]-a[k])*f)};
     const upto=(P,t)=>[...P.filter(p=>p[0]<t).map(p=>p.slice(1)),at(P,t)];
     function line(g,P,f,dash,col,w){g.beginPath();P.forEach((p,i)=>{if(i%4&&i<P.length-1)return;const q=f(p);g[i?'lineTo':'moveTo'](q[0],q[1])});g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke();g.setLineDash([])}
-    function ball(g,x,y,R){ // 실밥은 구종 분석 그림과 같은 것 (js/app.js paSeam)
+    function ball(g,x,y,R){
       g.beginPath();g.arc(x,y,R,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=Math.max(1.2,R*.05);g.strokeStyle='#12224A';g.stroke();if(R<4)return;
       const a=S.dir*RAD,e=S.act/100,seam=new Path2D(paSeam({d:[Math.sin(a)*e,-Math.cos(a)*e],spin3:Math.sqrt(1-e*e)},S.ang,R*.97));
       g.save();g.translate(x,y);g.strokeStyle='#D7443E';g.lineWidth=Math.max(.8,R*.03);g.stroke(seam);if(R>9){g.lineWidth=R*.17;g.setLineDash([R*.035,R*.11]);g.lineCap='butt';g.stroke(seam)}g.restore()}
-    function mitt(g,x,y,s){ // s: 1m의 픽셀
+    function mitt(g,x,y,s){
       g.save();g.translate(x,y);g.scale(s/100,s/100);g.lineJoin='round';g.lineWidth=2;g.strokeStyle='#7a4a22';g.fillStyle='#b9763c';
       g.beginPath();g.moveTo(-15,8);g.bezierCurveTo(-20,-6,-14,-20,0,-20);g.bezierCurveTo(14,-20,20,-8,17,6);g.bezierCurveTo(14,18,-8,20,-15,8);g.fill();g.stroke();
       g.beginPath();g.ellipse(-16,-3,5,11,-.5,0,7);g.fill();g.stroke();
       g.fillStyle='#d79a5b';g.beginPath();g.ellipse(1,0,11,12,0,0,7);g.fill();g.restore()}
     const CAM=1.6,EYE=1.15;
-    function scene(w,h,d,pr,hz){ // 움직이지 않는 배경은 한 번만 그려 둠
+    function scene(w,h,d,pr,hz){
       if(back&&back.w===w&&back.h===h&&back.d===d)return back.c;
       const c=document.createElement('canvas');c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.scale(d,d);
       g.fillStyle='#E8EDF3';g.fillRect(0,0,w,hz);const cols=['#d6dad8','#c3dab2','#b9bfbd','#94b888'];
@@ -91,9 +86,9 @@ const Lab=(()=>{
       poly([[-.216,.43,0],[.216,.43,0],[.216,.216,0],[0,0,0],[-.216,.216,0]],'#fff');
       back={w,h,d,c};return c}
     function draw(){
-      if(!front.clientWidth||!front.clientHeight) return; // 화면이 아직 자리를 못 잡음. 자리를 잡으면 아래 ResizeObserver가 그림
+      if(!front.clientWidth||!front.clientHeight) return;
       const {ball:b,base:n}=S.r,t=b.t*S.u,label=(g,s,x,y,al)=>{g.font='13px LeeSeoyun,sans-serif';g.textAlign=al;g.fillStyle='#4a5470';g.fillText(s,x,y)};
-      {const [g,w,h,d]=fit(front),k=Math.min(w/1.75,h/1.66),X=w/2,Y=h-12,hz=Y-EYE*k; // k: 홈플레이트 앞에서 1m의 픽셀
+      {const [g,w,h,d]=fit(front),k=Math.min(w/1.75,h/1.66),X=w/2,Y=h-12,hz=Y-EYE*k;
         const pr=p=>{const s=k*(HOME+CAM)/(p[1]+CAM);return[X+p[0]*s,hz+(EYE-p[2])*s,s]};
         g.drawImage(scene(w,h,d,pr,hz),0,0,w,h);
         const zone={w:ABS_ZONE.w/200,top:1.75*ABS_ZONE.top,bot:1.75*ABS_ZONE.bot},zt=pr([0,HOME,zone.top])[1],e=pr(b.end),o=pr(n.end),go=Math.min(1,Math.max(0,(S.u-.35)/.55)),ease=go*go*(3-2*go);
@@ -113,7 +108,6 @@ const Lab=(()=>{
       if(S.rpm){const x=Math.sin(S.dir*RAD),y=-Math.cos(S.dir*RAD),p=(r,o=0)=>[c+x*r-y*o,c+y*r+x*o];g.strokeStyle=g.fillStyle='#12224A';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(...p(-R*.45));g.lineTo(...p(R+2));g.stroke();g.beginPath();g.moveTo(...p(R+17));g.lineTo(...p(R,11));g.lineTo(...p(R,-11));g.fill()}
     }
 
-    /* 글자 */
     const like=()=>{let b=[36];for(const t of TYPES){const d=Math.hypot(t.r.side-S.r.side,t.r.lift-S.r.lift,(t.kmh-S.kmh)*1.5);if(d<b[0])b=[d,t]}return b[1]};
     function text(){
       const r=S.r,t=TYPES.find(x=>x.id===S.type),l=like(),dir=S.rpm?DIRS[Math.round((S.dir+360)%360/45)%8]:'';
@@ -130,7 +124,6 @@ const Lab=(()=>{
       $('ol').innerHTML=MISSIONS.map((m,i)=>`<li class="${won.has(i)?'ok':''}${now.includes(i)?' new':''}"><b>${m.t}</b><p>${won.has(i)?m.why:m.d}</p></li>`).join('');
     }
 
-    /* 던지기 */
     function change(o,type=null){cancelAnimationFrame(raf);raf=0;S.u=1;S.hit=0;Object.assign(S,o);S.type=type;S.r=calc(S);box.classList.remove('flying');text();draw()}
     function land(){
       box.classList.remove('flying');if(S.type)return;
@@ -154,11 +147,10 @@ const Lab=(()=>{
     dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))turnTo(e)};
     dial.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();change({dir:(S.dir+d+540)%360-180})}};
     $('table').innerHTML='<tr><th>구종</th><th>옆 실제</th><th>옆 계산</th><th>낙하 실제</th><th>낙하 계산</th></tr>'+TYPES.map(t=>`<tr><td>${t.name}</td><td>${cm(t.sideReal)}cm</td><td>${cm(t.r.side)}cm</td><td>${cm(t.dropReal)}cm</td><td>${cm(t.r.drop)}cm</td></tr>`).join('');
-    pick(id||'fastball');missions();new ResizeObserver(()=>{if(box.isConnected)draw()}).observe(front);document.fonts?.ready.then(()=>{if(box.isConnected&&!raf)draw()}); // 손글씨를 받은 뒤 그림 속 글자를 다시 그림
+    pick(id||'fastball');missions();new ResizeObserver(()=>{if(box.isConnected)draw()}).observe(front);document.fonts?.ready.then(()=>{if(box.isConnected&&!raf)draw()});
     return{pick};
   }
 
-  /* 다른 화면에서 던져 보기로 가는 카드 */
   const card=()=>`<a class="lab-card" href="#/playbook/lab"><span><b>직접 던져 보기</b><small>나만의 마구 던지기</small></span>
     <svg viewBox="0 0 150 84" aria-hidden="true"><path d="M4 20C46 10 92 18 122 56" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M4 20C52 -8 104 6 118 44" fill="none" stroke="#ff7a70" stroke-width="3" stroke-linecap="round"/><g transform="translate(118 54) rotate(24)"><circle r="21" fill="#fff"/><path d="M-13 -16.5Q-3 0 -13 16.5M13 -16.5Q3 0 13 16.5" fill="none" stroke="#D7443E" stroke-width="1.4"/><path d="M-13 -16.5Q-3 0 -13 16.5M13 -16.5Q3 0 13 16.5" fill="none" stroke="#D7443E" stroke-width="4.6" stroke-dasharray="1.2 3.4"/></g></svg></a>`;
   return{html,mount,card,has};

@@ -1,21 +1,14 @@
-/* [HOME-13] 누르면 반응하는 홈 야구장. 그림은 js/crayon.js stadium, 전광판은 js/board.js
- * - 야구장을 누르면 투수가 공을 하나 던지고 타자가 치거나 헛스윙. 던진 구종 이름이 뜨고, 누르면 그 구종 화면으로 감
- * - 관중석을 누르면 누른 자리부터 파도타기. 관심 구단을 고르면 관중석이 그 구단 색으로 물듦
- * - 가만히 두면 움직이지 않음. 처음 한 번만 투수가 손을 흔들어 알려 줌(이 브라우저에 저장)
- * - 공이 휘는 방향과 크기, 빠르기는 js/data.js PITCH_AVG의 직구와의 차이를 그림에 맞게 키운 것. 치고 못 치고는 무작위 */
 const Ballpark=(()=>{
   const {make,seed,shape,ink,ell,ball,man,C}=Crayon.kit;
   const MIX=[C.red,C.blue,C.org,C.yel,C.pur,C.grn,'#86BCE6'];
-  // 관중석 색: 유니폼 색 둘과 흰옷을 섞음 (앞의 것이 많음)
   const FAN={lg:['#C30452','#3A3A3A'],doosan:['#26264F','#D7263D'],kia:['#EA0029','#2A2A2A'],samsung:['#1F63C6','#8FB4DE'],lotte:['#86C5EC','#1D3A66'],hanwha:['#FF6600','#3A3A3A'],ssg:['#CE0E2D','#F5C93B'],nc:['#315288','#C9A877'],kt:['#2A2A2A','#E2453C'],kiwoom:['#820024','#E58AA0']};
   const palette=t=>{const f=FAN[t];return f?[f[0],f[0],f[1],f[0],'#FFFFFF',f[0],f[1]]:MIX};
   const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,now=()=>performance.now(),clamp=t=>Math.min(1,Math.max(0,t));
   const dark=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<95};
-  let shown=null; // 지금 관중석 색의 구단. 화면을 다시 그려도 여기서부터 물듦
-  let bag=[];const nextPitch=()=>{if(!bag.length)bag=PITCH_AVG.types.slice().sort(()=>Math.random()-.5);return bag.pop()}; // 여덟 구종이 한 번씩 돌아가며 나옴
+  let shown=null;
+  let bag=[];const nextPitch=()=>{if(!bag.length)bag=PITCH_AVG.types.slice().sort(()=>Math.random()-.5);return bag.pop()};
   const store={get:()=>{try{return localStorage.getItem('park-hi')}catch(e){return 1}},set:()=>{try{localStorage.setItem('park-hi','1')}catch(e){}}};
 
-  // 관중 한 명씩의 그림: 색마다 얼굴 셋 × (팔 내림, 팔 듦)
   const sheets={};
   function sheet(team,r,k){const key=[team,r,k].join();if(sheets[key])return sheets[key];
     const S=r*4.4,cols=palette(team),[c,x]=make(S*6,S*7,k);seed(17);
@@ -36,7 +29,7 @@ const Ballpark=(()=>{
     const say=document.createElement('div');say.className='pk-say';say.setAttribute('aria-live','polite');
     box.append(bStand,bField,say);
 
-    const men={}; // 자세마다 한 번만 그려 두는 투수와 타자
+    const men={};
     const pose=(who,ps)=>men[who+ps]??=(()=>{const h=P.mh*(who==='p'?1:1.12),[c,x]=make(h*2,h*1.5,P.k);seed(ps.length*7+(who==='p'?3:5));man(x,h,h*1.25,h,who==='p'?C.blue:C.red,ps);return{c,h}})();
     const stand=(who,ps,[x,y])=>{const m=pose(who,ps);pc.drawImage(m.c,x-m.h,y-m.h*1.25,m.h*2,m.h*1.5)};
 
@@ -51,7 +44,6 @@ const Ballpark=(()=>{
       if(tintAt!==null&&tint>W/2+span+40){from=shown=want;tintAt=null}
       return waves.length||tintAt!==null}
 
-    // 공이 가는 길. 직구는 곧게, 나머지는 직구와 다른 만큼 옆(hb·dir)과 아래(fall)로 휘어서 홈플레이트로 들어옴
     const FAST=PITCH_AVG.types.find(t=>t.id==='fastball'),sideOf=t=>Math.sign(Math.sin(t.dir*Math.PI/180))*t.hb;
     function road(t){const u=P.u,a=[P.mound[0]-P.mh*.2,P.mound[1]-P.mh*.86],b=[P.plate[0],P.plate[1]-P.mh*.42],side=(sideOf(t)-sideOf(FAST))*3.4*u,arc=(t.fall-FAST.fall)*1.1*u;
       return q=>[a[0]+(b[0]-a[0])*q+side*(q*q-q),a[1]+(b[1]-a[1])*q-arc*q*(1-q)*1.5,(2.4+3.4*q)*u]}
@@ -66,7 +58,7 @@ const Ballpark=(()=>{
           if(q<1)b=act.road(q);
           else{const z=(s-hit)/(act.home?950:760),e=act.road(1);
             if(!act.told){act.told=true;tell(act.type);word={t:act.out,at:t}}
-            if(act.out==='헛스윙!'){if(z<.35)b=[e[0]+6*u*z,e[1]+60*u*z,e[2]*(1+z)]} // 포수 쪽으로 빠짐
+            if(act.out==='헛스윙!'){if(z<.35)b=[e[0]+6*u*z,e[1]+60*u*z,e[2]*(1+z)]}
             else if(z<1){const g=act.goal;b=[e[0]+(g[0]-e[0])*z,e[1]+(g[1]-e[1])*z-(act.home?46:26)*u*Math.sin(z*Math.PI),e[2]*(1-.45*z)]}
             else if(!act.home)b=[...act.goal,e[2]*.55];
             if(z>=1&&act.home&&!act.cheer){act.cheer=true;waves.push({x:act.goal[0],t,a:1})}
@@ -89,7 +81,7 @@ const Ballpark=(()=>{
       const type=nextPitch(),z=Math.random(),home=z<.25,out=home?'홈런!':z<.55?'안타!':'헛스윙!',side=Math.random()<.5?-1:1;
       const goal=home?[P.m+side*P.W*(.12+Math.random()*.3),P.gy-P.r*3.2]:[P.m+side*P.hw*(.3+Math.random()*.25),P.f0+6*P.u];
       act={t:now(),type,road:road(type),ms:560*(95.3/type.mph)**3,home,out,goal};
-      if(calm()){trail={road:act.road,to:1,hue:HUE[type.id]};mood=['throw','follow'];word={t:out,at:-1e4};act=null;tell(type);return run()} // 움직임 줄이기: 결과만 보여 줌
+      if(calm()){trail={road:act.road,to:1,hue:HUE[type.id]};mood=['throw','follow'];word={t:out,at:-1e4};act=null;tell(type);return run()}
       busy=true;run()}
     bField.onclick=pitch;
     bStand.onclick=e=>{if(!P)return;if(calm())return;const b=box.getBoundingClientRect();waves.push({x:e.clientX?e.clientX-b.left:P.m,t:now(),a:1});if(waves.length>3)waves.shift();run()};

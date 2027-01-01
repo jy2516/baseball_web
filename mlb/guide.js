@@ -1,4 +1,4 @@
-/* [MLB-02] 구단·규칙 소개. 매일 수집하지 않고 직접 적는 글이에요. 2026 시즌 기준.
+/* 구단·규칙 소개. 매일 수집하지 않고 직접 적는 글이에요. 2026 시즌 기준.
    구장 이름·연고지: mlb.com/team, open은 그 구장에서 첫 정규시즌 경기를 한 해(mlb.com/news/mlb-parks-from-oldest-to-newest). 지붕도 같은 글. 한국 선수: 구단별 40인 명단과 mlb.com 이적 소식 (모두 2026-12-23 확인). 색: MLB 공식 로고 파일(mlbstatic.com/team-logos)에 쓰인 색 값, fg는 밝은 색 위의 글자색, 규칙: 항목마다 MLB.com 출처. 한국 선수·구장은 바뀌면 직접 고쳐요 */
 const MLB_TEAMS=[{"id":"nyy","ab":"NYY","full":"뉴욕 양키스","en":"New York Yankees","name":"양키스","home":"뉴욕주 뉴욕","park":"양키 스타디움","open":2009,"roof":"없음","color":"#132448","div":"AE","x":306,"y":77.3},
 {"id":"bos","ab":"BOS","full":"보스턴 레드삭스","en":"Boston Red Sox","name":"레드삭스","home":"매사추세츠주 보스턴","park":"펜웨이 파크","open":1912,"roof":"없음","color":"#BD3039","div":"AE","x":321.6,"y":66.1},

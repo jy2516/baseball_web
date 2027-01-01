@@ -1,4 +1,4 @@
-"""[HOME-08] 홈 '주요 뉴스' 카드용 뉴스를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 적어요.
+"""홈 '주요 뉴스' 카드용 뉴스를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 적어요.
 이 파일은 저장소에 커밋하지 않고 사이트에만 배포해요. 새로 받을 때마다 통째로 바뀌어서 지난 목록은 남지 않아요.
 
 GitHub Actions(.github/workflows/news.yml → deploy-pages.yml)가 한국 시간 낮(8시~23시)에 한 시간마다 실행해요.
@@ -66,14 +66,12 @@ def queries(now):
 
 
 KEEP = 5       # 파일에 남길 개수 = 홈에 보여 주는 개수. 실행할 때마다 파일을 통째로 새로 써서 지난 뉴스는 남지 않음
-MAX_AGE_H = 72  # 이보다 오래된 기사는 뺌
+MAX_AGE_H = 72
 
-# 메이저리그 기사인지 알아보는 말
 MLB_MARK = ['MLB', '메이저리그', '빅리그', '빅리거', '코리안리거', '마이너리그', '다저스', '자이언츠', '파드리스', '브레이브스',
             '양키스', '메츠', '컵스', '레드삭스', '블루제이스', '에인절스', '매리너스', '파이리츠', '타이거스', '애스트로스', '레인저스']
 # KBO 구단 이름에도 있는 말은 메이저리그 표시에서 뺄 때 씀 (롯데 자이언츠, KIA 타이거즈와 헷갈리지 않게)
 KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG', 'NC', 'KT', '키움']
-# 다른 리그(메이저리그 말 + 일본·대만 리그). 요약문에서 찾을 때 씀
 OTHER_LEAGUE = MLB_MARK + ['미국 프로야구', '일본 프로야구', '일본프로야구', 'NPB', '대만 프로야구', '대만프로야구', 'CPBL']
 # KBO 기사라는 표시. 제목이나 요약에 하나는 있어야 남김
 # 타이거즈(한신)·이글스(라쿠텐)·라이온즈(세이부)·자이언츠(요미우리)는 일본 구단 이름이기도 해서 이것만으로는 KBO 기사로 보지 않음
@@ -89,9 +87,7 @@ JAPAN = re.compile(r'NPB|일본\s*프로야구|일본\s*시리즈|재팬\s*시�
                    r'|(?<![가-힣])한신(?!대|공영|더휴|포차)(\s*타이거[즈스])?|요미우리(\s*자이언츠)?|주니치(\s*드래곤[즈스])?|야쿠르트(\s*스왈로[즈스])?'
                    r'|요코하마|DeNA|히로시마(\s*도요)?(\s*카프)?|소프트뱅크(\s*호크스)?|라쿠텐(\s*(골든)?\s*이글스)?|세이부(\s*라이온[즈스])?'
                    r'|[지치]바\s*롯데(\s*마린[즈스])?|오릭스(\s*버팔로[즈스])?|(닛폰|니혼|닛)햄(\s*파이터[즈스])?')
-# 메이저리그 기사 중 남길 주요 소식
 MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적
-# 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
 MLB_GAME = ['홈런', '안타', '무안타', '멀티히트', '타점', '득점', '도루', '볼넷', '삼진', '등판', '선발 출전', '선발출전',
             '호투', '무실점', '세이브', '연속 경기', '경기 연속', '끝내기', '타율', '복귀전', '시즌 첫']
 
@@ -176,7 +172,6 @@ def no_exclude_ok(text):
 
 
 def keep(item, exclude, players, mlb=False, kbo=()):
-    """이 기사를 남길지, 뺀다면 왜 빼는지."""
     t, d = item['title'], item.get('desc', '')
     if not (urlparse(item['link']).hostname or '') in NAVER_HOSTS:
         return '제휴 언론사 아님'
@@ -277,7 +272,7 @@ def main():
         for q, mlb in queries(datetime.now(KST)):
             try:
                 items = fetch(q)
-            except Exception as e:  # 하나가 실패해도 나머지로 만듦
+            except Exception as e:
                 print(f'검색 실패: {q}: {e}', file=sys.stderr)
                 continue
             raw += [dict(i, _mlb=mlb) for i in items]
@@ -308,7 +303,6 @@ def main():
         cand.append({'title': item['title'], 'press': press, 'url': item['url'], 'time': when.isoformat(timespec='minutes'),
                      '_score': score(item['title'], press, (now - when).total_seconds() / 3600, kbo) - (MLB_PENALTY if mlb else 0)})
 
-    # 점수 높은 순으로 고르고, 비슷한 기사는 점수 높은 하나만 (홈에도 이 순서대로 보여 줌)
     cand.sort(key=lambda x: (x['_score'], x['time']), reverse=True)
     out = []
     for c in cand:

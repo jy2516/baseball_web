@@ -1,5 +1,4 @@
-// [DOODLE-04] 구단 유니폼 그림을 다시 그려 assets/teams/에 저장. 색을 바꿀 때만 손으로 돌림 (사이트에서는 저장된 그림만 씀)
-// 공식 로고나 실제 유니폼을 옮긴 것이 아니라, 열 구단이 서로 구분되게 색과 무늬를 정해 큐런이 그린 그림
+// 구단 유니폼 그림을 다시 그려 assets/teams/에 저장. 색을 바꿀 때만 손으로 돌림 (사이트에서는 저장된 그림만 씀)
 // 쓰는 법: node scripts/draw_teams.js   (playwright 필요)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');

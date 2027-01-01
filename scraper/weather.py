@@ -1,4 +1,4 @@
-"""[GAME-04] 경기 탭 '구장 날씨'용 날씨를 기상청 단기예보 조회서비스(공공데이터포털)로 받아 data/weather.json에 저장해요.
+"""경기 탭 '구장 날씨'용 날씨를 기상청 단기예보 조회서비스(공공데이터포털)로 받아 data/weather.json에 저장해요.
 
 GitHub Actions(.github/workflows/weather.yml)가 실행해요.
   - 시즌 중(3~10월) 한국 시간 10시~23시: 매시간
@@ -37,20 +37,20 @@ API = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/'
 # 구장 이름은 data/schedule.json의 stadium 값과 같게. (위도, 경도)
 PARKS = {
     '잠실': (37.5122, 127.0719),
-    '문학': (37.4370, 126.6932),   # 인천 SSG랜더스필드
+    '문학': (37.4370, 126.6932),
     '고척': None,                  # 돔 구장: 날씨를 받지 않음
-    '수원': (37.2997, 127.0097),   # 수원 KT위즈파크
-    '대전': (36.3166, 127.4293),   # 대전 한화생명볼파크
-    '대구': (35.8411, 128.6815),   # 대구 삼성라이온즈파크
-    '광주': (35.1682, 126.8891),   # 광주-기아 챔피언스필드
-    '창원': (35.2225, 128.5822),   # 창원NC파크
-    '사직': (35.1940, 129.0615),   # 부산 사직야구장
+    '수원': (37.2997, 127.0097),
+    '대전': (36.3166, 127.4293),
+    '대구': (35.8411, 128.6815),
+    '광주': (35.1682, 126.8891),
+    '창원': (35.2225, 128.5822),
+    '사직': (35.1940, 129.0615),
     # 제2구장 (가끔 열리는 경기용, 구장 날씨 카드에는 안 보임)
     '포항': (36.0081, 129.3592),
     '울산': (35.5321, 129.2655),
     '청주': (36.6385, 127.4704),
 }
-KEEP_HOURS = 72  # 지금부터 3일 뒤까지만 남겨요
+KEEP_HOURS = 72
 # 파일에는 시간마다 이 순서의 배열로 저장 (기온 ℃, 하늘 1맑음·3구름많음·4흐림, 강수형태 0없음·1비·2비/눈·3눈·4소나기, 강수확률 %, 풍속 m/s, 풍향 °)
 FIELDS = ('tmp', 'sky', 'pty', 'pop', 'wsd', 'vec')
 
@@ -75,7 +75,6 @@ def to_grid(lat, lon):
 
 
 def base_times(now):
-    """지금 받을 수 있는 가장 최근 발표 시각 (단기예보, 초단기예보, 초단기실황)."""
     v = now - timedelta(minutes=15)  # 단기예보: 02시부터 3시간마다, 10분쯤 뒤 공개
     h = v.hour - (v.hour - 2) % 3
     vil = v.replace(hour=h, minute=0, second=0, microsecond=0) if v.hour >= 2 else (v - timedelta(days=1)).replace(hour=23, minute=0, second=0, microsecond=0)
@@ -112,12 +111,11 @@ def num(v):
     try:
         f = float(v)
     except (TypeError, ValueError):
-        return v  # '강수없음', '1mm 미만' 같은 글자
+        return v
     return int(f) if f == int(f) else round(f, 1)
 
 
 def build_park(vil, ultra, ncst):
-    """세 응답을 시간별 표로 합쳐요. h: {'YYYYMMDDHH': {tmp, sky, pty, pop, wsd, vec}}"""
     h = {}
     for it in vil or []:
         k = it['fcstDate'] + it['fcstTime'][:2]
@@ -182,7 +180,6 @@ def main():
             print(f'[{name}] {e}', file=sys.stderr)
             fail.append(name)
             p = old.get(name) or {'h': {}, 'now': None}
-        # 지난 시간은 빼고 3일 뒤까지만
         start = (now - timedelta(hours=1)).strftime('%Y%m%d%H')
         end = (now + timedelta(hours=KEEP_HOURS)).strftime('%Y%m%d%H')
         p['h'] = {k: v for k, v in sorted(p.get('h', {}).items()) if start <= k <= end}
@@ -201,7 +198,7 @@ def main():
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     key = now.strftime('%Y%m%d%H')
-    for name, p in parks.items():  # Actions 기록에서 값이 이상하지 않은지 바로 보이게
+    for name, p in parks.items():
         if not p.get('dome'):
             print(f"  {name} 격자{p['grid']} 실황 {(p.get('now') or {}).get('tmp')}℃ · 이번 시간 {p['h'].get(key)} · 예보 {len(p['h'])}시간")
     print(f'구장 {ok}곳 저장' + (f', 실패 {len(fail)}곳: {", ".join(fail)}' if fail else ''))

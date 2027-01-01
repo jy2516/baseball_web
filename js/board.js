@@ -1,12 +1,9 @@
-/* [HOME-02] 홈 맨 위 야구장 그림과 전광판(관심 구단). 휴대폰과 PC가 같이 씀. 모양은 css/style.css [HOME-02], PC 크기는 css/pc.css [PC-02]
- * 전광판: 관심 구단이 없으면 고르는 창. 다음 경기·캠프·스토브리그 값은 js/app.js favSlotHtml에서 꺼내 씀 */
 const Board=(()=>{
-  let sel=null, stove=null, park=null; // 전광판에서 보고 있는 구단, 펼친 스토브리그 탭(in·out·st)
+  let sel=null, stove=null, park=null;
   const logo=(c,big)=>jersey(c,'',big);
   const wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
   const flip=v=>`<span class="pch-flip">${[...String(v)].map(c=>`<i${/\d/.test(c)?'':' class="dot"'}>${c}</i>`).join('')}</span>`;
 
-  /* 전광판 시계: 한국 시간. 바뀐 숫자만 한 장 넘어가요 */
   const now=()=>kstNow().toISOString().slice(11,16);
   function tick(){
     const e=document.querySelector('.pch-clock');if(!e)return;
@@ -16,7 +13,7 @@ const Board=(()=>{
   }
   setInterval(tick,1000);
 
-  function dday(){ // 다음 개막일이 발표됐을 때만
+  function dday(){
     const s=nextSeason(),o=regOpening(s),n=o?Math.round((new Date(o)-new Date(kstToday()))/864e5):0;
     return n>0?`<span class="pch-dd">${s} 개막까지 D-${flip(n)}</span>`:'';
   }
@@ -28,7 +25,6 @@ const Board=(()=>{
   function teamHtml(c,cs,pc){
     const t=team(c),card=`${logo(c,true)}<b>${t.full}</b>`;
     const up=tsData(c,String(nextSeason())).filter(o=>o.d>=kstToday()),n=up[0];
-    // 비시즌 칸(캠프·스토브리그)은 휴대폰 관심 구단 칸에서 꺼내 씀. 시즌 중엔 그 칸에 없어서 저절로 빠지고 다음 경기들을 보여 줌
     const slot=document.createElement('template');slot.innerHTML=favSlotHtml(c);const q=s=>[...slot.content.querySelectorAll(s)];
     const camp=q('.fo-top .fo-box')[1],tabs=q('.fo-tabs button');
     if(tabs.length&&!q(`.fo-r[data-g="${stove}"]`).length) stove=FO_TABS[tabs.findIndex(b=>!b.disabled)]?.[0]||null;
@@ -39,19 +35,18 @@ const Board=(()=>{
     const game=`<div><small>${n?.d===kstToday()?'오늘 경기':'다음 경기'}</small>${n?`<a class="pch-g" href="#/games/team/${c}">${logo(n.op)}<b>${team(n.op)?.name||esc(n.op)}</b> <span>${day(n)} ${esc(n.x.time||'')} ${esc(n.x.stadium||'')}</span></a>`:'<b>남은 일정 발표 전</b>'}</div>`;
     const place=camp?.querySelector('.v')?.innerHTML.replace('<br>',' ')||'';
     const st=tabs.length?`<div class="pch-st">${tabs.map((b,k)=>{const g=FO_TABS[k][0],on=stove===g;return `<button type="button" data-stove="${g}" class="${on?'on':''}" aria-pressed="${on}"${b.disabled?' disabled':''}>${b.innerHTML}</button>`}).join('')}</div>`:'';
-    // PC는 스토브리그 단추가 실선 아래 한 줄에, 휴대폰은 폭이 좁아 명단 바로 위에. 휴대폰의 실선 아래는 다음 경기와 스프링캠프만
     return `<div class="pch-h"><div class="pch-tabs">${cs.map(x=>`<button type="button" data-team="${x}" class="${x===c?'on':''}" aria-pressed="${x===c}">${team(x).name}</button>`).join('')}<a href="#/more/fav">편집</a></div>${dday()}</div>
       <div class="pch-main"><a class="pch-team" href="#/games/team/${c}">${card}<span>전체 일정 ›</span></a>
         ${st&&!pc?`<div class="pch-sl"><small>스토브리그<i>${q('.fo-h span')[0]?.textContent||''}</i></small>${st}</div>`:''}<div class="pch-side"><div class="pch-list mv">${moves.length?moves.map(e=>e.outerHTML).join(''):games}</div><button type="button" class="pch-more" hidden></button></div></div>
       <div class="pch-ft">${game}${camp?`<div><small>스프링캠프</small><b>${place}</b>${pc?'':`<span>${camp.querySelector('small')?.innerHTML||''}</span>`}</div>`:''}
         ${st&&pc?`<div><small>스토브리그</small>${st}</div>`:''}</div>`;
   }
-  function more(b){ // 칸보다 명단이 길면 남은 수를 알려 줌
+  function more(b){
     const l=b.querySelector('.pch-list'),m=b.querySelector('.pch-more');if(!l)return;
     const mark=()=>{const end=l.scrollTop+l.clientHeight,under=[...l.children].filter(e=>e.offsetTop+e.offsetHeight/2>end),n=under.length;m.hidden=!n;m.textContent=l.querySelector('.fo-r')?`${n}명 더 ⌄`:'더 보기 ⌄'};
     l.addEventListener('scroll',mark,{passive:true});m.onclick=()=>l.scrollBy({top:l.clientHeight,behavior:'smooth'});mark();
   }
-  function draw(b,turn=''){ // turn: [MOTION-01] 넘어갈 칸. 'all' 구단 바꿈, 'list' 스토브리그 명단만
+  function draw(b,turn=''){
     b.dataset.turn=turn;
     const cs=fav.get().teams.filter(team);
     if(cs.length&&!dataOk()) b.innerHTML=dataMsg('관심 구단');
@@ -63,16 +58,16 @@ const Board=(()=>{
   }
   function onClick(e){
     const b=e.target.closest('button');if(!b)return;const box=e.currentTarget,d=b.dataset;
-    if(d.pick){fav.toggle('teams',d.pick);sel=d.pick;const y=scrollY;route();scrollTo(0,y)} // 순위표의 관심 구단 표시도 같이 바뀌게 전체를 다시 그림
+    if(d.pick){fav.toggle('teams',d.pick);sel=d.pick;const y=scrollY;route();scrollTo(0,y)}
     else if(d.team){const same=d.team===sel;sel=d.team;stove=null;draw(box,same?'':'all')}
     else if(d.stove){stove=d.stove;draw(box,'list')}
   }
 
-  function mount(box){ // box(.pch-scene) 안에 그림과 전광판을 새로 그림
+  function mount(box){
     const board=document.createElement('div');board.className='pch-board';
     box.replaceChildren(board);
     board.addEventListener('click',onClick);park=null;draw(board);
-    park=Ballpark.mount(box,board,fav.get().teams.some(team)?sel:null); // 전광판 아래로 야구장 (js/ballpark.js)
+    park=Ballpark.mount(box,board,fav.get().teams.some(team)?sel:null);
   }
   return{mount};
 })();

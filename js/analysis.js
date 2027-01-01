@@ -1,4 +1,4 @@
-/* [PB-10] 분석 글 목록. 플레이북 야구장 그림 바로 아래 분석 글 칸이 읽어요.
+/* 분석 글 목록. 플레이북 야구장 그림 바로 아래 분석 글 칸이 읽어요.
  * 글이 하나도 없으면 칸도, #/playbook/analysis 화면도 나오지 않아요.
  *
  * 글 하나의 모양:
@@ -11,7 +11,7 @@
  *   body    본문 HTML. 값의 출처(KBO 공식 값인지 직접 계산한 값인지)와 계산식을 꼭 적어요
  */
 
-/* [PB-11] '실력이었나, 운이었나'에 쓰는 숫자. 아래 { }는 JSON 형식으로만 써요.
+/* '실력이었나, 운이었나'에 쓰는 숫자. 아래 { }는 JSON 형식으로만 써요.
  *   KBO 정규시즌 경기 결과로 한 번 계산해 둔 값 (식은 js/metrics.js team). 끝난 시즌이라 바뀌지 않음
  *   w·l·d 승패무, rs 득점, ra 실점, g10 10점 이상 낸 경기, xw 계산 승수, xwdiff 실제 − 계산, by_margin 1점·2~4점·5점 이상 차이의 [승, 패] */
 window.LUCK =
@@ -63,7 +63,6 @@ const LUCK_LATE={"games": 720, "teams": {"doosan": {"n": 90, "rs": [117, 101, 14
 
 const LUCK_NM=c=>TEAMS.find(t=>t.code===c).name;
 const luckSign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
-/* 구단별 막대: 가운데가 0, 오른쪽이 계산보다 더 이긴 쪽 */
 function luckBars(y){
   const rows=Object.entries(LUCK[y]), max=Math.max(...rows.map(([,t])=>Math.abs(t.xwdiff)));
   return `<div class="lk" role="table" aria-label="${y}년 구단별 실제 승수와 계산 승수">
@@ -71,11 +70,10 @@ function luckBars(y){
     ${rows.map(([c,t])=>{const w=Math.abs(t.xwdiff)/max*50;
       return `<div class="lk-r" role="row"><b role="cell">${LUCK_NM(c)}</b><span role="cell">${t.w}</span><span role="cell">${t.xw.toFixed(1)}</span><span class="lk-bar" aria-hidden="true"><i class="${t.xwdiff<0?'dn':'up'}" style="width:${w.toFixed(1)}%"></i></span><b role="cell">${luckSign(t.xwdiff)}</b></div>`}).join('')}</div>`;
 }
-function luckThumb(y){ // 카드용 작은 그래프: 글자 없이 막대만
+function luckThumb(y){
   const v=Object.values(LUCK[y]).map(t=>t.xwdiff), k=60/(Math.max(...v)-Math.min(...v)), z=18+Math.max(...v)*k;
   return `<svg viewBox="0 0 104 96"><path d="M2 ${z.toFixed(1)}H102" stroke="#c9c9c9"/>${v.map((d,i)=>`<rect x="${4+i*10}" y="${(d<0?z:z-d*k).toFixed(1)}" width="7" height="${Math.max(1,Math.abs(d)*k).toFixed(1)}" rx="1.5" fill="${d<0?'#C4512D':'#3B63B8'}"/>`).join('')}</svg>`;
 }
-/* 점수 차별 승률: 구단마다 점 하나, 한화만 색으로 */
 function luckMargins(){
   const rows=['1점 차','2~4점 차','5점 차 이상'], X=p=>78+(p-.2)/.6*230;
   const pct=(t,i)=>t.by_margin[i][0]/(t.by_margin[i][0]+t.by_margin[i][1]);
@@ -86,7 +84,6 @@ function luckMargins(){
       return `<text x="0" y="${y+4}" class="k">${n}</text>${Object.entries(LUCK[2026]).filter(([c])=>c!=='hanwha').map(([,t])=>`<circle cx="${X(clamp(pct(t,i))).toFixed(1)}" cy="${y}" r="5" class="o"/>`).join('')}
         <circle cx="${X(pct(h,i)).toFixed(1)}" cy="${y}" r="7" class="h"/><text x="${X(pct(h,i)).toFixed(1)}" y="${y-13}" text-anchor="middle" class="b">${h.by_margin[i][0]}승 ${h.by_margin[i][1]}패</text>`}).join('')}</svg>`;
 }
-/* 4점 차 이내 경기의 이닝대별 경기당 득점·실점: 구단마다 점 하나, 한화만 색으로 */
 function luckLate(){
   const X=v=>88+(v-1)/1.25*226, T=LUCK_LATE.teams, h=T.hanwha;
   const rows=[['득점','rs'],['실점','ra']].flatMap(([n,k])=>['1~3회','4~6회','7회 이후'].map((q,i)=>({n:`${q} ${n}`,k,i})));
@@ -96,7 +93,6 @@ function luckLate(){
     ${rows.map((r,j)=>{const y=34+j*41+(j>2?6:0),v=h[r.k][r.i]/h.n;
       return `<text x="0" y="${y+4}" class="k">${r.n}</text>${Object.entries(T).filter(([c])=>c!=='hanwha').map(([,t])=>`<circle cx="${X(t[r.k][r.i]/t.n).toFixed(1)}" cy="${y}" r="5" class="o"/>`).join('')}<circle cx="${X(v).toFixed(1)}" cy="${y}" r="7" class="h"/><text x="${X(v).toFixed(1)}" y="${y-11}" text-anchor="middle" class="b">${v.toFixed(2)}</text>`}).join('')}</svg>`;
 }
-/* 무작위 짝짓기 결과 분포와 실제 승률 */
 function luckHist(){
   const S=LUCK_SIM, max=Math.max(...Object.values(S.hist)), X=p=>165+(p-48.5)*13.5;
   return `<svg class="lk-g" viewBox="0 0 330 170" role="img" aria-label="무작위로 다시 짝지은 한화 승률 분포. 실제 승률 ${S.pct}은 왼쪽 끝">
@@ -105,7 +101,6 @@ function luckHist(){
     <text x="${X(S.pct*100).toFixed(1)}" y="52" text-anchor="middle" class="b">실제 ${S.pct.toFixed(3)}</text>
     ${[40,44,48,52,56].map(p=>`<text x="${X(p)}" y="158" text-anchor="middle">${(p/100).toFixed(2)}</text>`).join('')}</svg>`;
 }
-/* 그해 차이와 다음 해 차이: 2024·2025년 구단 20번 모두. 그해 차이가 큰 셋만 색과 이름 */
 function luckNext(){
   const all=[2024,2025].flatMap(y=>Object.entries(LUCK[y]).map(([c,t])=>({y,c,a:t.xwdiff,b:LUCK[y+1][c].xwdiff}))).sort((p,q)=>Math.abs(p.a)-Math.abs(q.a));
   const Y=v=>100-v*7, top=all.slice(-3);
@@ -166,10 +161,9 @@ function luckBody(){
   <p>승률은 KBO와 같이 무승부를 빼고 승 ÷ (승 + 패)로 냈다.</p></div>`;
 }
 
-/* [PB-12] '308억은 누구의 이야기일까'. 그림에는 글에 적은 숫자만 두고, 점그림은 점 자리(가로, 세로)만 적음. 계산식은 js/metrics.js pay */
 const PAY_C={o:'#b9bdc6',h:'#C4512D',u:'#3B63B8',l:'#dfe2e8'};
 const payT=(x,y,s,c='',an='start')=>`<text x="${x}" y="${y}" text-anchor="${an}"${c?` class="${c}"`:''}>${s}</text>`;
-const payBar=(x,y,w,h,c)=>`<path d="M${x} ${y}h${(w-4).toFixed(1)}q4 0 4 4v${h-8}q0 4 -4 4h-${(w-4).toFixed(1)}z" fill="${PAY_C[c]}"/>`; // 오른쪽 끝만 둥글게
+const payBar=(x,y,w,h,c)=>`<path d="M${x} ${y}h${(w-4).toFixed(1)}q4 0 4 4v${h-8}q0 4 -4 4h-${(w-4).toFixed(1)}z" fill="${PAY_C[c]}"/>`;
 const payG=(h,label,g)=>`<div class="lk-c"><svg class="lk-g" viewBox="0 0 330 ${h}" role="img" aria-label="${label}">${g}</svg></div>`;
 /* 최근 5년 해마다 총액이 가장 컸던 FA 계약 (옵션 포함 최대액, 억 원) */
 function payTop(){
@@ -187,7 +181,6 @@ function payGrow(){
       return payT(0,q+15,n,'k')+payBar(66,q+1,w,20,c)+payT((72+w).toFixed(1),q+15,`+${v}%`,'b')}).join('')}).join('')
     +payT(0,222,'* 2026년 물가는 가장 최근 발표인 11월 지수'));
 }
-/* 한 줄을 둘로 나눈 막대. rows [이름, 전체 너비, 앞쪽 비율(%), 앞 글자, 뒤 글자] */
 const paySplit=(rows,top)=>rows.map(([n,w,p,a,b],i)=>{const y=top+i*40,u=w*p/100;
   return payT(0,y+18,n,'k')+`<rect x="60" y="${y}" width="${(u-1).toFixed(1)}" height="28" rx="3" fill="${PAY_C.h}"/><rect x="${(61+u).toFixed(1)}" y="${y}" width="${(w-u-1).toFixed(1)}" height="28" rx="3" fill="${PAY_C.l}"/>`
     +payT((60+u/2).toFixed(1),y+18,a,'w','middle')+payT((60+u+(w-u)/2).toFixed(1),y+18,b,'k','middle')}).join('');
@@ -209,7 +202,7 @@ const payOps=()=>payG(236,'FA 타자 12명의 최근 3년 OPS와 한 해 평균 
   +payDots([[74,'.700'],[151,'.800'],[228,'.900'],[305,'1.000']],[[26,'40억'],[69,'30억'],[111,'20억'],[154,'10억'],[196,'0',1]],36,214,[
     [51,176],[137,143],[81,149],[79,171],[81,161],[97,125],[88,180],[302,33,'구자욱',-10,4,'end'],[200,79,'양의지',10,4,'start'],[122,90,'홍창기',0,-10,'middle'],
     [94,138,'김호령 13.8억',11,-1,'start',1],[116,181,'전병우 3.5억',11,4,'start',1]]));
-const payThumb=()=>`<svg viewBox="0 0 104 96"><path d="M4 86H100" stroke="#c9c9c9"/>${[[27,'o'],[54,'h'],[74,'u']].map(([v,c],i)=>`<rect x="${12+i*30}" y="${86-v}" width="20" height="${v}" rx="2" fill="${PAY_C[c]}"/>`).join('')}</svg>`; // 2026년 물가·연봉·관중 증가율
+const payThumb=()=>`<svg viewBox="0 0 104 96"><path d="M4 86H100" stroke="#c9c9c9"/>${[[27,'o'],[54,'h'],[74,'u']].map(([v,c],i)=>`<rect x="${12+i*30}" y="${86-v}" width="20" height="${v}" rx="2" fill="${PAY_C[c]}"/>`).join('')}</svg>`;
 function payBody(){
   const P=(...t)=>t.map(x=>`<p>${x}</p>`).join(''), M=METRICS.pay;
   const fig=(t,s,g)=>`<p class="lk-t">${t}</p><p class="lk-s">${s}</p>${g}`;
